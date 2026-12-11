@@ -166,15 +166,42 @@
     return b;
   }
 
+  const base = (code) => String(code || '').toLowerCase().split(/[-_]/)[0];
+
+  // Reading aloud needs a voice for the language: the system's own, or Chrome's online ones.
+  // undefined: the voice list has not loaded yet; null: there is no voice for this language.
+  function voiceFor(code) {
+    let list = [];
+    try {
+      list = speechSynthesis.getVoices();
+    } catch {
+      return null;
+    }
+    if (!list.length) return undefined;
+    const lc = String(code).toLowerCase();
+    return list.find((v) => v.lang.toLowerCase() === lc) || list.find((v) => base(v.lang) === base(code)) || null;
+  }
+  try {
+    speechSynthesis.getVoices(); // starts loading the list
+  } catch {
+    /* no TTS available */
+  }
+
   function speak(text, lang) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
+      const voice = voiceFor(lang);
+      if (voice) u.voice = voice;
       speechSynthesis.speak(u);
     } catch {
       /* no TTS available */
     }
+  }
+
+  function speakButton(text, code) {
+    return voiceFor(code) === null ? null : iconButton('speak', t('speak'), () => speak(text, code));
   }
 
   async function copy(text, btn) {
@@ -231,10 +258,9 @@
         entry.append(alts);
       }
       const actions = el('div', 'pg-actions');
-      actions.append(
-        iconButton('speak', t('speak'), () => speak(item.text, item.code)),
-        iconButton('copy', t('copy'), (b) => copy(item.text, b)),
-      );
+      const say = speakButton(item.text, item.code);
+      if (say) actions.append(say);
+      actions.append(iconButton('copy', t('copy'), (b) => copy(item.text, b)));
       row.append(codeCell(item.code), entry, actions);
       list.append(row);
     }
