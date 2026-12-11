@@ -11,10 +11,10 @@ style.textContent = UI.CSS;
 document.head.prepend(style);
 
 const PROVIDER_INFO = {
-  gemini: { tag: t('tagFree'), free: true, hint: t('hintGemini') },
+  gemini: { tag: t('tagFree'), hint: t('hintGemini') },
   openai: { tag: t('tagPaid'), hint: t('hintOpenai') },
   anthropic: { tag: t('tagPaid'), hint: t('hintAnthropic') },
-  custom: { label: t('providerCustom'), tag: t('tagCustom'), free: true, hint: t('hintCustom') },
+  custom: { label: t('providerCustom'), tag: t('tagCustom'), hint: t('hintCustom') },
 };
 
 const PRESETS = [
@@ -60,7 +60,6 @@ function renderProviders() {
     title.textContent = PROVIDER_INFO[id].label || p.label;
     const tag = document.createElement('span');
     tag.textContent = PROVIDER_INFO[id].tag;
-    if (PROVIDER_INFO[id].free) tag.className = 'free';
     b.append(title, tag);
     b.addEventListener('click', async () => {
       await update({ provider: id });
@@ -213,10 +212,11 @@ function renderLangs() {
     name.textContent = UI.langName(code);
     const c = document.createElement('code');
     c.textContent = code;
-    const up = smallButton('↑', t('moveUp'), i === 0, () => move(i, -1));
-    const down = smallButton('↓', t('moveDown'), i === codes.length - 1, () => move(i, 1));
-    const del = smallButton('✕', t('remove'), false, () => update({ targetLangs: codes.filter((x) => x !== code) }).then(renderLangs));
-    li.append(name, c, up, down, del);
+    c.title = UI.langName(code);
+    const up = smallButton('up', t('moveUp'), i === 0, () => move(i, -1));
+    const down = smallButton('down', t('moveDown'), i === codes.length - 1, () => move(i, 1));
+    const del = smallButton('close', t('remove'), false, () => update({ targetLangs: codes.filter((x) => x !== code) }).then(renderLangs));
+    li.append(c, name, up, down, del);
     list.append(li);
   });
 
@@ -228,11 +228,12 @@ function renderLangs() {
   for (const { c, n } of options) select.append(new Option(`${n} (${c})`, c));
 }
 
-function smallButton(label, title, disabled, onClick) {
+function smallButton(icon, title, disabled, onClick) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'pg-icon-btn';
-  b.textContent = label;
+  b.innerHTML = UI.ICONS[icon];
+  b.setAttribute('aria-label', title);
   b.title = title;
   b.disabled = disabled;
   b.addEventListener('click', onClick);
