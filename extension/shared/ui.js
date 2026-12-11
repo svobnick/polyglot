@@ -106,6 +106,16 @@
     translate: svg('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
   };
 
+  // Languages offered in the settings and in the source language picker.
+  const LANGUAGE_CODES = [
+    'en', 'ru', 'uk', 'be', 'de', 'fr', 'es', 'it', 'pt', 'pt-BR', 'pl', 'cs', 'sk', 'nl', 'sv', 'nb',
+    'da', 'fi', 'is', 'et', 'lv', 'lt', 'hu', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'el',
+    'tr', 'az', 'ka', 'hy', 'kk', 'uz', 'ky', 'tg', 'tk', 'mn', 'he', 'ar', 'fa', 'ur', 'hi', 'bn',
+    'pa', 'gu', 'mr', 'ta', 'te', 'kn', 'ml', 'si', 'ne', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'vi',
+    'th', 'lo', 'km', 'my', 'id', 'ms', 'tl', 'sw', 'am', 'af', 'zu', 'ca', 'eu', 'gl', 'ga', 'cy',
+    'la', 'eo', 'yi',
+  ];
+
   // Language names follow the language of the extension's own messages, not the browser's.
   const uiLocale = (() => {
     try {
@@ -245,5 +255,5 @@
     container.append(box);
   }
 
-  globalThis.PolyUI = { CSS, ICONS, t, localize, langName, renderLoading, renderResult, renderError, iconButton };
+  globalThis.PolyUI = { CSS, ICONS, LANGUAGE_CODES, t, localize, langName, renderLoading, renderResult, renderError, iconButton };
 })();

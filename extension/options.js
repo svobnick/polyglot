@@ -1,4 +1,4 @@
-import { PROVIDERS, LANGUAGE_CODES, loadSettings, saveSettings, loadKeys, saveKeys } from './shared/settings.js';
+import { PROVIDERS, loadSettings, saveSettings, loadKeys, saveKeys } from './shared/settings.js';
 
 const UI = globalThis.PolyUI;
 const t = UI.t;
@@ -222,7 +222,7 @@ function renderLangs() {
 
   const select = $('langAdd');
   select.replaceChildren();
-  const options = LANGUAGE_CODES.filter((c) => !codes.includes(c))
+  const options = UI.LANGUAGE_CODES.filter((c) => !codes.includes(c))
     .map((c) => ({ c, n: UI.langName(c) }))
     .sort((a, b) => a.n.localeCompare(b.n));
   for (const { c, n } of options) select.append(new Option(`${n} (${c})`, c));

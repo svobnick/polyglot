@@ -41,15 +41,6 @@ export const DEFAULT_SETTINGS = {
 
 export const DEFAULT_KEYS = { gemini: '', openai: '', anthropic: '', custom: '' };
 
-export const LANGUAGE_CODES = [
-  'en', 'ru', 'uk', 'be', 'de', 'fr', 'es', 'it', 'pt', 'pt-BR', 'pl', 'cs', 'sk', 'nl', 'sv', 'nb',
-  'da', 'fi', 'is', 'et', 'lv', 'lt', 'hu', 'ro', 'bg', 'sr', 'hr', 'bs', 'sl', 'mk', 'sq', 'el',
-  'tr', 'az', 'ka', 'hy', 'kk', 'uz', 'ky', 'tg', 'tk', 'mn', 'he', 'ar', 'fa', 'ur', 'hi', 'bn',
-  'pa', 'gu', 'mr', 'ta', 'te', 'kn', 'ml', 'si', 'ne', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'vi',
-  'th', 'lo', 'km', 'my', 'id', 'ms', 'tl', 'sw', 'am', 'af', 'zu', 'ca', 'eu', 'gl', 'ga', 'cy',
-  'la', 'eo', 'yi',
-];
-
 export async function loadSettings() {
   const stored = await chrome.storage.sync.get('settings');
   const s = stored.settings || {};
