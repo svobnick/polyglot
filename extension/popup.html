@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Polyglot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="pg-root">
+  <header>
+    <strong>Polyglot</strong>
+    <div id="langs" class="langs"></div>
+    <button id="settings" class="pg-icon-btn" type="button" title="Настройки" aria-label="Настройки"></button>
+  </header>
+  <form id="form">
+    <textarea id="input" rows="4" placeholder="Введите или вставьте текст…" autofocus></textarea>
+    <div class="actions">
+      <span id="src" class="muted"></span>
+      <button id="go" type="submit" class="primary">Перевести <kbd>⌘↵</kbd></button>
+    </div>
+  </form>
+  <section id="out" class="out" hidden></section>
+  <script src="shared/ui.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
