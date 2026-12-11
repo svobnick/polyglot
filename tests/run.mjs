@@ -156,6 +156,25 @@ await opt.click('#langAddBtn');
 await opt.waitForTimeout(200);
 const langs = await sw.evaluate(async () => (await chrome.storage.sync.get('settings')).settings.targetLangs);
 
+// 7) Gemini: the Google sign-in block; signed out it is greyed out until an OAuth client is set up,
+// signed in it replaces the key field
+await opt.click('.provider >> nth=0');
+await opt.waitForTimeout(200);
+await opt.screenshot({ path: OUT + '8-google.png' });
+if (await opt.isHidden('#googleSignIn')) errors.push('no Google sign-in button for Gemini');
+await sw.evaluate(() =>
+  chrome.storage.local.set({ googleAuth: { accessToken: 'test', expiresAt: Date.now() + 3600e3, email: 'reader@example.com' } }),
+);
+await opt.reload();
+await opt.waitForTimeout(300);
+if (!(await opt.textContent('#googleWho')).includes('reader@example.com')) errors.push('signed-in email not shown');
+if (!(await opt.isHidden('#keyField'))) errors.push('key field shown while signed in with Google');
+await opt.screenshot({ path: OUT + '9-google-signed-in.png' });
+await opt.route('https://oauth2.googleapis.com/**', (r) => r.fulfill({ status: 200, body: '' })); // the fake token's revoke
+await opt.click('#googleSignOut');
+await opt.waitForTimeout(200);
+if (await sw.evaluate(async () => (await chrome.storage.local.get('googleAuth')).googleAuth)) errors.push('sign out kept the session');
+
 console.log('models:', models);
 console.log('test status:', JSON.stringify(statusText));
 console.log('langs after add:', langs);
