@@ -114,7 +114,9 @@ await page.waitForTimeout(800);
 await page.screenshot({ path: OUT + '5-dark.png' });
 await page.emulateMedia({ colorScheme: 'light' });
 
-// 5) popup as a tab
+// 5) popup as a tab: Japanese gets a romanization, the input folds into the source row, and the
+// source language can be set by hand
+await setSettings({ ...base, targetLangs: ['ru', 'ja', 'en'] });
 const popup = await ctx.newPage();
 popup.on('console', (m) => m.type() === 'error' && errors.push('[popup] ' + m.text()));
 await popup.setViewportSize({ width: 380, height: 520 });
@@ -123,6 +125,17 @@ await popup.fill('#input', 'The quick brown fox jumps over the lazy dog.');
 await popup.keyboard.press('Meta+Enter');
 await popup.waitForTimeout(800);
 await popup.screenshot({ path: OUT + '6-popup.png' });
+if (!(await popup.isHidden('#form'))) errors.push('popup input did not fold after translating');
+if ((await popup.textContent('[lang=ja] .pg-roman').catch(() => '')) === '') errors.push('no romanization for Japanese');
+await popup.selectOption('.pg-pick select', 'de');
+await popup.waitForTimeout(500);
+const lastRequest = fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').pop();
+if (!lastRequest.includes('The source language is de')) errors.push('picking the source language did not reach the prompt');
+const shownCodes = await popup.$$eval('.pg-row:not(.pg-orig) .pg-code', (ns) => ns.map((n) => n.textContent));
+if (!shownCodes.includes('en')) errors.push(`after picking German, rows are ${shownCodes}`);
+await popup.click('.pg-orig button[aria-label]:last-child');
+if (await popup.isHidden('#form')) errors.push('the pencil did not bring the input back');
+await setSettings(base);
 
 // 6) options page: list models + test
 const opt = await ctx.newPage();
