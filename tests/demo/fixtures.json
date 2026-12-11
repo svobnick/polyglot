@@ -1,0 +1,41 @@
+{
+  "delay_ms": 900,
+  "translations": {
+    "Slow travel is less about distance and more about attention. You stay longer, walk more, and let a place reveal itself at its own pace.": {
+      "source": "en",
+      "langs": {
+        "ru": { "text": "Медленные путешествия — это не столько про расстояние, сколько про внимание. Вы остаётесь дольше, больше ходите пешком и позволяете месту раскрыться в своём собственном темпе.", "alts": [] },
+        "de": { "text": "Beim langsamen Reisen geht es weniger um Entfernung als um Aufmerksamkeit. Man bleibt länger, geht mehr zu Fuß und lässt einen Ort sich in seinem eigenen Tempo zeigen.", "alts": [] },
+        "es": { "text": "Viajar despacio tiene menos que ver con la distancia y más con la atención. Te quedas más tiempo, caminas más y dejas que un lugar se revele a su propio ritmo.", "alts": [] },
+        "en": { "text": "Slow travel is less about distance and more about attention. You stay longer, walk more, and let a place reveal itself at its own pace.", "alts": [] }
+      }
+    },
+    "serendipity": {
+      "source": "en",
+      "langs": {
+        "ru": { "text": "счастливая случайность", "alts": ["удачное стечение обстоятельств", "интуитивная прозорливость"] },
+        "de": { "text": "glücklicher Zufall", "alts": ["Serendipität", "Glücksfund"] },
+        "es": { "text": "serendipia", "alts": ["feliz casualidad", "hallazgo afortunado"] },
+        "en": { "text": "serendipity", "alts": [] }
+      }
+    },
+    "Am Ende zählt nicht, wie viele Orte man gesehen hat, sondern wie viele man wirklich erlebt hat.": {
+      "source": "de",
+      "langs": {
+        "ru": { "text": "В конце концов важно не то, сколько мест ты увидел, а сколько из них ты по-настоящему прожил.", "alts": [] },
+        "en": { "text": "In the end, what counts is not how many places you have seen, but how many you have truly experienced.", "alts": [] },
+        "es": { "text": "Al final, no importa cuántos lugares hayas visto, sino cuántos hayas vivido de verdad.", "alts": [] },
+        "de": { "text": "Am Ende zählt nicht, wie viele Orte man gesehen hat, sondern wie viele man wirklich erlebt hat.", "alts": [] }
+      }
+    },
+    "See you at the station at nine.": {
+      "source": "en",
+      "langs": {
+        "ru": { "text": "Увидимся на вокзале в девять.", "alts": [] },
+        "de": { "text": "Wir sehen uns um neun am Bahnhof.", "alts": [] },
+        "es": { "text": "Nos vemos en la estación a las nueve.", "alts": [] },
+        "en": { "text": "See you at the station at nine.", "alts": [] }
+      }
+    }
+  }
+}
