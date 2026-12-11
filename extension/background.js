@@ -1,5 +1,6 @@
 import { loadSettings, loadKeys, langName } from './shared/settings.js';
 import { complete, listModels, ProviderError } from './shared/providers.js';
+import { GOOGLE_OAUTH, accessToken, GoogleAuthError } from './shared/google-auth.js';
 
 const MAX_CHARS = 5000;
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String));
@@ -54,6 +55,20 @@ const base = (code) => String(code || '').toLowerCase().split(/[-_]/)[0];
 
 // ---------- translate ----------
 
+// The Google sign-in for Gemini, if there is one: it wins over a pasted key.
+async function googleAuth(provider) {
+  if (provider !== 'gemini') return null;
+  try {
+    const token = await accessToken();
+    return token ? { token, projectId: GOOGLE_OAUTH.projectId } : null;
+  } catch (e) {
+    if (e instanceof GoogleAuthError) {
+      throw new ProviderError(t('errGoogleSession'), { hint: t('hintGoogleSession'), status: 'config' });
+    }
+    throw e;
+  }
+}
+
 async function translate(text, forcedSource = '') {
   text = String(text || '').trim();
   if (!text) throw new ProviderError(t('errNoText'));
@@ -68,7 +83,7 @@ async function translate(text, forcedSource = '') {
   let parsed = cache.get(cacheKey);
   if (!parsed) {
     const { system, user } = buildPrompt(text, targets, settings.dictionary, forcedSource);
-    parsed = parseReply(await complete(settings, keys, system, user));
+    parsed = parseReply(await complete(settings, keys, system, user, await googleAuth(settings.provider)));
     cache.set(cacheKey, parsed);
     if (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value);
   }
@@ -112,10 +127,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg?.type === 'list-models') {
-    listModels(msg.provider, msg.key, msg.baseUrl).then(
-      (models) => sendResponse({ ok: true, models: [...new Set(models)].sort() }),
-      (e) => sendResponse(toError(e)),
-    );
+    googleAuth(msg.provider)
+      .then((google) => listModels(msg.provider, msg.key, msg.baseUrl, google))
+      .then(
+        (models) => sendResponse({ ok: true, models: [...new Set(models)].sort() }),
+        (e) => sendResponse(toError(e)),
+      );
     return true;
   }
   if (msg?.type === 'open-options') {

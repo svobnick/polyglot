@@ -48,11 +48,18 @@ async function request(url, init) {
 
 // ---- chat completions ----
 
-async function gemini({ model, key, system, user, json }) {
+// Gemini takes either an API key or a Google sign-in (an OAuth token billed to the project).
+function geminiHeaders(key, google) {
+  return google?.token
+    ? { authorization: `Bearer ${google.token}`, 'x-goog-user-project': google.projectId }
+    : { 'x-goog-api-key': key };
+}
+
+async function gemini({ model, key, google, system, user, json }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const data = await request(url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+    headers: { 'content-type': 'application/json', ...geminiHeaders(key, google) },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
@@ -109,17 +116,18 @@ async function anthropic({ model, key, system, user }) {
   return text;
 }
 
-export async function complete(settings, keys, system, user) {
+// google: { token, projectId } when the person signed in with Google instead of pasting a key.
+export async function complete(settings, keys, system, user, google = null) {
   const provider = settings.provider;
   const model = (settings.models?.[provider] || '').trim();
   const key = (keys[provider] || '').trim();
   if (!model) throw new ProviderError(t('errNoModel'), { hint: t('hintNoModel'), status: 'config' });
-  if (provider !== 'custom' && !key) {
+  if (provider !== 'custom' && !key && !(provider === 'gemini' && google?.token)) {
     throw new ProviderError(t('errNoKey'), { hint: t('hintNoKey'), status: 'config' });
   }
   switch (provider) {
     case 'gemini':
-      return gemini({ model, key, system, user, json: true });
+      return gemini({ model, key, google, system, user, json: true });
     case 'openai':
       return openaiLike({ baseUrl: 'https://api.openai.com/v1', model, key, system, user, json: true });
     case 'anthropic':
@@ -134,12 +142,12 @@ export async function complete(settings, keys, system, user) {
 
 // ---- model listing (for the options page) ----
 
-export async function listModels(provider, key, baseUrl) {
+export async function listModels(provider, key, baseUrl, google = null) {
   key = (key || '').trim();
   switch (provider) {
     case 'gemini': {
       const data = await request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
-        headers: { 'x-goog-api-key': key },
+        headers: geminiHeaders(key, google),
       });
       return (data?.models || [])
         .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
