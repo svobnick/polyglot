@@ -1,0 +1,51 @@
+# Polyglot
+
+A Chrome extension that translates the selected text on a page through an LLM, into every saved
+language at once — the old Google Translate bubble, with your own model behind it.
+
+> "Polyglot" is a working name.
+
+## Features
+
+- Select text and a button appears beside it; click it for a bubble with the translations into
+  all your languages. It can also open right after selecting.
+- One request covers every language. The translation into the source language is hidden.
+- For single words and short phrases, other translations are shown, as in a dictionary.
+- Listen and copy buttons on every translation.
+- Context menu "Translate «…»" and the `Alt+Shift+T` shortcut.
+- The toolbar popup translates typed text, and picks up the page selection by itself.
+
+## Providers
+
+| Provider | Price | Key |
+|---|---|---|
+| Google Gemini | free tier | https://aistudio.google.com/apikey |
+| OpenRouter | free `:free` models | https://openrouter.ai/keys |
+| Groq | free tier | https://console.groq.com/keys |
+| Ollama, LM Studio | local, no key | — |
+| OpenAI | paid API | https://platform.openai.com/api-keys |
+| Anthropic | paid API | https://console.anthropic.com/settings/keys |
+
+A ChatGPT or Claude subscription (free or paid) does not include an API key; the API is a separate
+product. The easiest free option is Gemini.
+
+Ollama answers the extension only when started as
+`OLLAMA_ORIGINS="chrome-extension://*" ollama serve`.
+
+## Install for development
+
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Load unpacked → choose the `extension/` folder.
+3. The settings page opens by itself: pick a provider, paste the key, press "Проверить" (Check).
+
+## Test
+
+```sh
+cd tests && npm install && npm run e2e
+```
+
+Runs Playwright's Chromium (`npx playwright install chromium`, or set `CHROME_PATH`) with the
+extension against a mock OpenAI-compatible server, walks through the bubble, the popup and the
+settings page, and saves screenshots to `tests/shots/`.
+
+The layout of the repo and the working rules are in `CLAUDE.md`.
