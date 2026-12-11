@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Polyglot — настройки</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="pg-root">
+  <main>
+    <h1>Polyglot <span class="muted">настройки</span></h1>
+
+    <section>
+      <h2>Модель</h2>
+      <div id="providers" class="providers" role="radiogroup" aria-label="Провайдер"></div>
+      <p id="providerHint" class="hint"></p>
+
+      <div id="customBlock" class="field" hidden>
+        <label for="baseUrl">Адрес сервера (OpenAI-совместимый API)</label>
+        <input id="baseUrl" type="url" spellcheck="false" placeholder="https://openrouter.ai/api/v1">
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="field">
+        <label for="apiKey">API-ключ <a id="keyLink" target="_blank" rel="noopener">получить ключ</a></label>
+        <div class="row">
+          <input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Вставьте ключ">
+          <button id="toggleKey" type="button" class="secondary">Показать</button>
+        </div>
+        <p class="hint">Ключ хранится только в этом браузере и отправляется только выбранному провайдеру.</p>
+      </div>
+
+      <div class="field">
+        <label for="model">Модель</label>
+        <div class="row">
+          <input id="model" list="modelList" spellcheck="false">
+          <datalist id="modelList"></datalist>
+          <button id="loadModels" type="button" class="secondary">Загрузить список</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="test" type="button" class="primary">Проверить</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Языки перевода</h2>
+      <p class="hint">Текст переводится сразу на все языки из списка, в этом порядке.</p>
+      <ol id="langList" class="lang-list"></ol>
+      <div class="row">
+        <select id="langAdd" aria-label="Добавить язык"></select>
+        <button id="langAddBtn" type="button" class="secondary">Добавить</button>
+      </div>
+      <label class="check"><input id="hideSource" type="checkbox"> Не показывать перевод на язык оригинала</label>
+      <label class="check"><input id="dictionary" type="checkbox"> Для слов и коротких фраз показывать другие варианты перевода</label>
+    </section>
+
+    <section>
+      <h2>Когда показывать перевод</h2>
+      <label class="check"><input type="radio" name="trigger" value="icon"> Кнопка рядом с выделенным текстом</label>
+      <label class="check"><input type="radio" name="trigger" value="instant"> Сразу после выделения</label>
+      <label class="check"><input type="radio" name="trigger" value="off"> Только из контекстного меню и по сочетанию клавиш</label>
+      <p class="hint">Сочетание клавиш по умолчанию — <kbd>Alt+Shift+T</kbd>.
+        <a href="#" id="shortcuts">Изменить</a></p>
+    </section>
+  </main>
+  <script src="shared/ui.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
