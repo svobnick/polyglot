@@ -18,18 +18,6 @@ $('go').querySelector('kbd').textContent = isMac ? '⌘↵' : 'Ctrl+↵';
 
 let settings = await loadSettings();
 
-function renderLangs() {
-  const box = $('langs');
-  box.replaceChildren();
-  for (const code of settings.targetLangs) {
-    const chip = document.createElement('span');
-    chip.className = 'chip';
-    chip.textContent = code;
-    chip.title = UI.langName(code);
-    box.append(chip);
-  }
-}
-renderLangs();
 
 const input = $('input');
 input.addEventListener('keydown', (e) => {
@@ -83,6 +71,5 @@ $('form').addEventListener('submit', async (e) => {
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'sync' && changes.settings) {
     settings = await loadSettings();
-    renderLangs();
   }
 });
