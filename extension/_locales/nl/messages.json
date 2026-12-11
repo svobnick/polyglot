@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "nl"
+  },
+  "extName": {
+    "message": "Polyglot — vertaler met LLM"
+  },
+  "extDescription": {
+    "message": "Selecteer tekst en krijg in één keer een vertaling in al je talen via Gemini, ChatGPT, Claude of elk OpenAI-compatibel model."
+  },
+  "actionTitle": {
+    "message": "Polyglot — vertalen"
+  },
+  "commandTranslate": {
+    "message": "Geselecteerde tekst vertalen"
+  },
+  "contextMenu": {
+    "message": "“%s” vertalen"
+  },
+  "errTimeout": {
+    "message": "Het model heeft niet binnen 45 seconden geantwoord."
+  },
+  "errConnect": {
+    "message": "Kan geen verbinding maken met $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Controleer het serveradres en het netwerk. Start Ollama met OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "De API-sleutel lijkt onjuist of heeft geen toegang tot dit model."
+  },
+  "hintRateLimit": {
+    "message": "Te veel verzoeken (het gratis abonnement staat er weinig toe). Wacht een minuut."
+  },
+  "hintNotFound": {
+    "message": "Model niet gevonden. Klik in de instellingen op ‘Lijst laden’ en kies een ander."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini gaf geen tekst terug ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "leeg antwoord"
+  },
+  "errEmptyReply": {
+    "message": "Het model gaf een leeg antwoord."
+  },
+  "errNoModel": {
+    "message": "Geen model gekozen."
+  },
+  "hintNoModel": {
+    "message": "Stel een model in bij de instellingen."
+  },
+  "errNoKey": {
+    "message": "Geen API-sleutel."
+  },
+  "hintNoKey": {
+    "message": "Open de instellingen en plak de sleutel."
+  },
+  "errNoServer": {
+    "message": "Geen serveradres."
+  },
+  "errUnknownProvider": {
+    "message": "Onbekende provider: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Het model antwoordde niet in JSON."
+  },
+  "hintOtherModel": {
+    "message": "Probeer een ander model."
+  },
+  "errBadJson": {
+    "message": "Het model gaf ongeldige JSON terug."
+  },
+  "hintRetry": {
+    "message": "Probeer het opnieuw of kies een ander model."
+  },
+  "errNoText": {
+    "message": "Niets om te vertalen."
+  },
+  "speak": {
+    "message": "Beluisteren"
+  },
+  "copy": {
+    "message": "Kopiëren"
+  },
+  "errTranslation": {
+    "message": "Vertalen mislukt"
+  },
+  "openSettings": {
+    "message": "Instellingen openen"
+  },
+  "translate": {
+    "message": "Vertalen"
+  },
+  "translateSelection": {
+    "message": "Selectie vertalen"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "translating": {
+    "message": "Vertalen…"
+  },
+  "errExtensionUpdated": {
+    "message": "De extensie is bijgewerkt."
+  },
+  "hintReloadPage": {
+    "message": "Laad de pagina opnieuw."
+  },
+  "errNoResponse": {
+    "message": "Geen antwoord van de extensie."
+  },
+  "translationTitle": {
+    "message": "Vertaling"
+  },
+  "failed": {
+    "message": "Er ging iets mis"
+  },
+  "popupPlaceholder": {
+    "message": "Typ of plak tekst…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — instellingen"
+  },
+  "optionsHeading": {
+    "message": "instellingen"
+  },
+  "sectionModel": {
+    "message": "Model"
+  },
+  "providerGroup": {
+    "message": "Provider"
+  },
+  "providerCustom": {
+    "message": "Andere server"
+  },
+  "tagFree": {
+    "message": "gratis"
+  },
+  "tagPaid": {
+    "message": "betaalde API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Gratis sleutel: log in bij Google AI Studio met je Google-account en klik op ‘Create API key’. Geen creditcard nodig."
+  },
+  "hintOpenai": {
+    "message": "Een ChatGPT-abonnement (Free of Plus) geeft geen API-sleutel: de API heeft een eigen tegoed nodig op platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "Een Claude-abonnement (Free of Pro) geeft geen API-sleutel: de API heeft een eigen tegoed nodig op console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Elke server met een OpenAI-compatibele API. OpenRouter heeft gratis modellen (eindigend op :free), Groq heeft een gratis abonnement, Ollama en LM Studio draaien lokaal zonder sleutel."
+  },
+  "baseUrlLabel": {
+    "message": "Serveradres (OpenAI-compatibele API)"
+  },
+  "apiKeyLabel": {
+    "message": "API-sleutel"
+  },
+  "getKey": {
+    "message": "sleutel aanvragen"
+  },
+  "show": {
+    "message": "Tonen"
+  },
+  "hide": {
+    "message": "Verbergen"
+  },
+  "keyPlaceholder": {
+    "message": "Plak de sleutel"
+  },
+  "keyNotNeeded": {
+    "message": "Niet nodig voor lokale servers"
+  },
+  "keyNote": {
+    "message": "De sleutel blijft alleen in deze browser en gaat alleen naar de gekozen provider."
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "modelExample": {
+    "message": "bijv. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Lijst laden"
+  },
+  "check": {
+    "message": "Testen"
+  },
+  "saved": {
+    "message": "Opgeslagen"
+  },
+  "loadingModels": {
+    "message": "Modellen laden…"
+  },
+  "noServerAccess": {
+    "message": "Geen toegang tot het serveradres."
+  },
+  "modelsFound": {
+    "message": "Modellen gevonden: $ARG1$. Klik op het veld Model om er een te kiezen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Testen…"
+  },
+  "works": {
+    "message": "Werkt ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Doeltalen"
+  },
+  "langsNote": {
+    "message": "Tekst wordt vertaald in elke taal op de lijst, in deze volgorde."
+  },
+  "addLang": {
+    "message": "Taal toevoegen"
+  },
+  "add": {
+    "message": "Toevoegen"
+  },
+  "langsEmpty": {
+    "message": "Voeg minstens één taal toe"
+  },
+  "moveUp": {
+    "message": "Omhoog"
+  },
+  "moveDown": {
+    "message": "Omlaag"
+  },
+  "remove": {
+    "message": "Verwijderen"
+  },
+  "hideSource": {
+    "message": "Vertaling in de brontaal verbergen"
+  },
+  "dictionary": {
+    "message": "Andere vertalingen tonen voor woorden en korte zinnen"
+  },
+  "sectionTrigger": {
+    "message": "Wanneer de vertaling tonen"
+  },
+  "triggerIcon": {
+    "message": "Een knop naast de geselecteerde tekst"
+  },
+  "triggerInstant": {
+    "message": "Direct na het selecteren"
+  },
+  "triggerOff": {
+    "message": "Alleen via het contextmenu en de sneltoets"
+  },
+  "shortcutDefault": {
+    "message": "Standaardsneltoets:"
+  },
+  "change": {
+    "message": "Wijzigen"
+  },
+  "sourceLangPick": {
+    "message": "Brontaal: $ARG1$. Kies een andere als die verkeerd is herkend",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Tekst bewerken"
+  }
+}

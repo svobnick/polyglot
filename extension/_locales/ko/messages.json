@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "ko"
+  },
+  "extName": {
+    "message": "Polyglot — LLM 번역기"
+  },
+  "extDescription": {
+    "message": "텍스트를 선택하면 Gemini, ChatGPT, Claude 또는 OpenAI 호환 모델로 등록한 모든 언어로 한 번에 번역해요."
+  },
+  "actionTitle": {
+    "message": "Polyglot — 번역"
+  },
+  "commandTranslate": {
+    "message": "선택한 텍스트 번역"
+  },
+  "contextMenu": {
+    "message": "“%s” 번역"
+  },
+  "errTimeout": {
+    "message": "모델이 45초 안에 응답하지 않았어요."
+  },
+  "errConnect": {
+    "message": "$ARG1$에 연결할 수 없어요.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "서버 주소와 네트워크를 확인해 주세요. Ollama는 OLLAMA_ORIGINS=\"chrome-extension://*\"로 실행해 주세요."
+  },
+  "hintAuth": {
+    "message": "API 키가 잘못되었거나 이 모델에 접근할 권한이 없어요."
+  },
+  "hintRateLimit": {
+    "message": "요청이 너무 많아요(무료 등급은 한도가 낮아요). 1분 정도 기다려 주세요."
+  },
+  "hintNotFound": {
+    "message": "모델을 찾을 수 없어요. 설정에서 “목록 불러오기”를 누르고 다른 모델을 선택해 주세요."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini가 텍스트를 반환하지 않았어요($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "빈 응답"
+  },
+  "errEmptyReply": {
+    "message": "모델이 빈 응답을 반환했어요."
+  },
+  "errNoModel": {
+    "message": "선택된 모델이 없어요."
+  },
+  "hintNoModel": {
+    "message": "설정에서 모델을 지정해 주세요."
+  },
+  "errNoKey": {
+    "message": "API 키가 없어요."
+  },
+  "hintNoKey": {
+    "message": "설정을 열고 키를 붙여 넣어 주세요."
+  },
+  "errNoServer": {
+    "message": "서버 주소가 없어요."
+  },
+  "errUnknownProvider": {
+    "message": "알 수 없는 제공업체: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "모델이 JSON 형식으로 응답하지 않았어요."
+  },
+  "hintOtherModel": {
+    "message": "다른 모델을 사용해 보세요."
+  },
+  "errBadJson": {
+    "message": "모델이 손상된 JSON을 반환했어요."
+  },
+  "hintRetry": {
+    "message": "다시 시도하거나 다른 모델을 선택해 주세요."
+  },
+  "errNoText": {
+    "message": "번역할 텍스트가 없어요."
+  },
+  "speak": {
+    "message": "듣기"
+  },
+  "copy": {
+    "message": "복사"
+  },
+  "errTranslation": {
+    "message": "번역하지 못했어요"
+  },
+  "openSettings": {
+    "message": "설정 열기"
+  },
+  "translate": {
+    "message": "번역"
+  },
+  "translateSelection": {
+    "message": "선택한 텍스트 번역"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "translating": {
+    "message": "번역 중…"
+  },
+  "errExtensionUpdated": {
+    "message": "확장 프로그램이 업데이트되었어요."
+  },
+  "hintReloadPage": {
+    "message": "페이지를 새로고침해 주세요."
+  },
+  "errNoResponse": {
+    "message": "확장 프로그램이 응답하지 않아요."
+  },
+  "translationTitle": {
+    "message": "번역"
+  },
+  "failed": {
+    "message": "문제가 발생했어요"
+  },
+  "popupPlaceholder": {
+    "message": "텍스트를 입력하거나 붙여 넣으세요…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — 설정"
+  },
+  "optionsHeading": {
+    "message": "설정"
+  },
+  "sectionModel": {
+    "message": "모델"
+  },
+  "providerGroup": {
+    "message": "제공업체"
+  },
+  "providerCustom": {
+    "message": "기타 서버"
+  },
+  "tagFree": {
+    "message": "무료"
+  },
+  "tagPaid": {
+    "message": "유료 API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "무료 키: Google 계정으로 Google AI Studio에 로그인하고 “Create API key”를 누르세요. 카드는 필요 없어요."
+  },
+  "hintOpenai": {
+    "message": "ChatGPT 구독(Free 또는 Plus)으로는 API 키를 받을 수 없어요. API를 쓰려면 platform.openai.com에 별도 잔액이 필요해요."
+  },
+  "hintAnthropic": {
+    "message": "Claude 구독(Free 또는 Pro)으로는 API 키를 받을 수 없어요. API를 쓰려면 console.anthropic.com에 별도 잔액이 필요해요."
+  },
+  "hintCustom": {
+    "message": "OpenAI 호환 API를 제공하는 서버라면 무엇이든 쓸 수 있어요. OpenRouter에는 무료 모델(:free로 끝나는 모델)이 있고, Groq에는 무료 등급이 있으며, Ollama와 LM Studio는 키 없이 로컬에서 실행돼요."
+  },
+  "baseUrlLabel": {
+    "message": "서버 주소(OpenAI 호환 API)"
+  },
+  "apiKeyLabel": {
+    "message": "API 키"
+  },
+  "getKey": {
+    "message": "키 받기"
+  },
+  "show": {
+    "message": "표시"
+  },
+  "hide": {
+    "message": "숨기기"
+  },
+  "keyPlaceholder": {
+    "message": "키 붙여 넣기"
+  },
+  "keyNotNeeded": {
+    "message": "로컬 서버에는 필요 없음"
+  },
+  "keyNote": {
+    "message": "키는 이 브라우저에만 저장되며 선택한 제공업체로만 전송돼요."
+  },
+  "modelLabel": {
+    "message": "모델"
+  },
+  "modelExample": {
+    "message": "예: meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "목록 불러오기"
+  },
+  "check": {
+    "message": "확인"
+  },
+  "saved": {
+    "message": "저장됨"
+  },
+  "loadingModels": {
+    "message": "모델 불러오는 중…"
+  },
+  "noServerAccess": {
+    "message": "서버 주소에 접근할 수 없어요."
+  },
+  "modelsFound": {
+    "message": "모델 $ARG1$개를 찾았어요. “모델” 입력란을 클릭해 선택하세요.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "확인 중…"
+  },
+  "works": {
+    "message": "작동함($ARG1$초)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "번역할 언어"
+  },
+  "langsNote": {
+    "message": "텍스트는 목록의 모든 언어로 이 순서대로 번역돼요."
+  },
+  "addLang": {
+    "message": "언어 추가"
+  },
+  "add": {
+    "message": "추가"
+  },
+  "langsEmpty": {
+    "message": "언어를 하나 이상 추가해 주세요"
+  },
+  "moveUp": {
+    "message": "위로"
+  },
+  "moveDown": {
+    "message": "아래로"
+  },
+  "remove": {
+    "message": "삭제"
+  },
+  "hideSource": {
+    "message": "원문과 같은 언어로의 번역 숨기기"
+  },
+  "dictionary": {
+    "message": "단어와 짧은 구문에는 다른 번역도 표시"
+  },
+  "sectionTrigger": {
+    "message": "번역 표시 시점"
+  },
+  "triggerIcon": {
+    "message": "선택한 텍스트 옆에 버튼 표시"
+  },
+  "triggerInstant": {
+    "message": "선택하자마자 표시"
+  },
+  "triggerOff": {
+    "message": "컨텍스트 메뉴와 단축키로만"
+  },
+  "shortcutDefault": {
+    "message": "기본 단축키:"
+  },
+  "change": {
+    "message": "변경"
+  },
+  "sourceLangPick": {
+    "message": "원문 언어: $ARG1$. 잘못 감지되었다면 다른 언어를 선택하세요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "텍스트 편집"
+  }
+}

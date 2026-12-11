@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "Polyglot — LLM 翻訳"
+  },
+  "extDescription": {
+    "message": "テキストを選択すると、Gemini、ChatGPT、Claude、または OpenAI 互換のモデルで、登録したすべての言語に一度に翻訳します。"
+  },
+  "actionTitle": {
+    "message": "Polyglot — 翻訳"
+  },
+  "commandTranslate": {
+    "message": "選択したテキストを翻訳"
+  },
+  "contextMenu": {
+    "message": "「%s」を翻訳"
+  },
+  "errTimeout": {
+    "message": "モデルから 45 秒以内に応答がありませんでした。"
+  },
+  "errConnect": {
+    "message": "$ARG1$ に接続できませんでした。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "サーバーのアドレスとネットワークを確認してください。Ollama は OLLAMA_ORIGINS=\"chrome-extension://*\" を付けて起動してください。"
+  },
+  "hintAuth": {
+    "message": "API キーが間違っているか、このモデルへのアクセス権がありません。"
+  },
+  "hintRateLimit": {
+    "message": "リクエストが多すぎます（無料枠では上限が少なめです）。1 分ほど待ってください。"
+  },
+  "hintNotFound": {
+    "message": "モデルが見つかりません。設定で「リストを読み込む」を押して、別のモデルを選んでください。"
+  },
+  "errGeminiNoText": {
+    "message": "Gemini からテキストが返されませんでした（$ARG1$）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "空の応答"
+  },
+  "errEmptyReply": {
+    "message": "モデルから空の応答が返されました。"
+  },
+  "errNoModel": {
+    "message": "モデルが選択されていません。"
+  },
+  "hintNoModel": {
+    "message": "設定でモデルを指定してください。"
+  },
+  "errNoKey": {
+    "message": "API キーがありません。"
+  },
+  "hintNoKey": {
+    "message": "設定を開いてキーを貼り付けてください。"
+  },
+  "errNoServer": {
+    "message": "サーバーのアドレスがありません。"
+  },
+  "errUnknownProvider": {
+    "message": "不明なプロバイダ: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "モデルが JSON 形式で応答しませんでした。"
+  },
+  "hintOtherModel": {
+    "message": "別のモデルを試してください。"
+  },
+  "errBadJson": {
+    "message": "モデルが壊れた JSON を返しました。"
+  },
+  "hintRetry": {
+    "message": "もう一度試すか、別のモデルを選んでください。"
+  },
+  "errNoText": {
+    "message": "翻訳するテキストがありません。"
+  },
+  "speak": {
+    "message": "読み上げ"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "errTranslation": {
+    "message": "翻訳に失敗しました"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "translate": {
+    "message": "翻訳"
+  },
+  "translateSelection": {
+    "message": "選択範囲を翻訳"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "translating": {
+    "message": "翻訳中…"
+  },
+  "errExtensionUpdated": {
+    "message": "拡張機能が更新されました。"
+  },
+  "hintReloadPage": {
+    "message": "ページを再読み込みしてください。"
+  },
+  "errNoResponse": {
+    "message": "拡張機能から応答がありません。"
+  },
+  "translationTitle": {
+    "message": "翻訳"
+  },
+  "failed": {
+    "message": "問題が発生しました"
+  },
+  "popupPlaceholder": {
+    "message": "テキストを入力または貼り付け…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — 設定"
+  },
+  "optionsHeading": {
+    "message": "設定"
+  },
+  "sectionModel": {
+    "message": "モデル"
+  },
+  "providerGroup": {
+    "message": "プロバイダ"
+  },
+  "providerCustom": {
+    "message": "その他のサーバー"
+  },
+  "tagFree": {
+    "message": "無料"
+  },
+  "tagPaid": {
+    "message": "有料 API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "無料のキー: Google アカウントで Google AI Studio にログインし、「Create API key」を押します。カードは不要です。"
+  },
+  "hintOpenai": {
+    "message": "ChatGPT のサブスクリプション（Free・Plus）では API キーは発行されません。API には platform.openai.com で別途残高が必要です。"
+  },
+  "hintAnthropic": {
+    "message": "Claude のサブスクリプション（Free・Pro）では API キーは発行されません。API には console.anthropic.com で別途残高が必要です。"
+  },
+  "hintCustom": {
+    "message": "OpenAI 互換 API を備えた任意のサーバーを使えます。OpenRouter には無料モデル（末尾が :free）があり、Groq には無料枠があります。Ollama と LM Studio はキーなしでローカルで動作します。"
+  },
+  "baseUrlLabel": {
+    "message": "サーバーのアドレス（OpenAI 互換 API）"
+  },
+  "apiKeyLabel": {
+    "message": "API キー"
+  },
+  "getKey": {
+    "message": "キーを取得"
+  },
+  "show": {
+    "message": "表示"
+  },
+  "hide": {
+    "message": "非表示"
+  },
+  "keyPlaceholder": {
+    "message": "キーを貼り付け"
+  },
+  "keyNotNeeded": {
+    "message": "ローカルサーバーでは不要"
+  },
+  "keyNote": {
+    "message": "キーはこのブラウザにのみ保存され、選択したプロバイダにのみ送信されます。"
+  },
+  "modelLabel": {
+    "message": "モデル"
+  },
+  "modelExample": {
+    "message": "例: meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "リストを読み込む"
+  },
+  "check": {
+    "message": "確認"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "loadingModels": {
+    "message": "モデルを読み込み中…"
+  },
+  "noServerAccess": {
+    "message": "サーバーのアドレスにアクセスできません。"
+  },
+  "modelsFound": {
+    "message": "$ARG1$ 件のモデルが見つかりました。「モデル」欄をクリックして選択してください。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "確認中…"
+  },
+  "works": {
+    "message": "動作しています（$ARG1$ 秒）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "翻訳先の言語"
+  },
+  "langsNote": {
+    "message": "テキストはリスト内のすべての言語に、この順番で翻訳されます。"
+  },
+  "addLang": {
+    "message": "言語を追加"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "langsEmpty": {
+    "message": "言語を 1 つ以上追加してください"
+  },
+  "moveUp": {
+    "message": "上へ"
+  },
+  "moveDown": {
+    "message": "下へ"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "hideSource": {
+    "message": "原文と同じ言語への翻訳を表示しない"
+  },
+  "dictionary": {
+    "message": "単語や短いフレーズでは別の訳語も表示する"
+  },
+  "sectionTrigger": {
+    "message": "翻訳を表示するタイミング"
+  },
+  "triggerIcon": {
+    "message": "選択したテキストの横にボタンを表示"
+  },
+  "triggerInstant": {
+    "message": "選択したらすぐに表示"
+  },
+  "triggerOff": {
+    "message": "コンテキストメニューとショートカットからのみ"
+  },
+  "shortcutDefault": {
+    "message": "デフォルトのショートカット:"
+  },
+  "change": {
+    "message": "変更"
+  },
+  "sourceLangPick": {
+    "message": "原文の言語: $ARG1$。正しく検出されていない場合は別の言語を選んでください",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "テキストを編集"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "tr"
+  },
+  "extName": {
+    "message": "Polyglot — LLM çevirmeni"
+  },
+  "extDescription": {
+    "message": "Metni seçin, Gemini, ChatGPT, Claude veya OpenAI uyumlu herhangi bir modelle tüm dillerinize aynı anda çevirisini alın."
+  },
+  "actionTitle": {
+    "message": "Polyglot — çevir"
+  },
+  "commandTranslate": {
+    "message": "Seçili metni çevir"
+  },
+  "contextMenu": {
+    "message": "“%s” metnini çevir"
+  },
+  "errTimeout": {
+    "message": "Model 45 saniye içinde yanıt vermedi."
+  },
+  "errConnect": {
+    "message": "$ARG1$ adresine bağlanılamadı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Sunucu adresini ve ağı kontrol edin. Ollama'yı OLLAMA_ORIGINS=\"chrome-extension://*\" ile başlatın."
+  },
+  "hintAuth": {
+    "message": "API anahtarı hatalı görünüyor ya da bu modele erişimi yok."
+  },
+  "hintRateLimit": {
+    "message": "Çok fazla istek (ücretsiz plan az isteğe izin verir). Bir dakika bekleyin."
+  },
+  "hintNotFound": {
+    "message": "Model bulunamadı. Ayarlarda “Listeyi yükle”ye basıp başka bir model seçin."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini metin döndürmedi ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "boş yanıt"
+  },
+  "errEmptyReply": {
+    "message": "Model boş bir yanıt döndürdü."
+  },
+  "errNoModel": {
+    "message": "Model seçilmedi."
+  },
+  "hintNoModel": {
+    "message": "Ayarlardan bir model belirleyin."
+  },
+  "errNoKey": {
+    "message": "API anahtarı yok."
+  },
+  "hintNoKey": {
+    "message": "Ayarları açıp anahtarı yapıştırın."
+  },
+  "errNoServer": {
+    "message": "Sunucu adresi yok."
+  },
+  "errUnknownProvider": {
+    "message": "Bilinmeyen sağlayıcı: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Model JSON biçiminde yanıt vermedi."
+  },
+  "hintOtherModel": {
+    "message": "Başka bir model deneyin."
+  },
+  "errBadJson": {
+    "message": "Model bozuk JSON döndürdü."
+  },
+  "hintRetry": {
+    "message": "Tekrar deneyin veya başka bir model seçin."
+  },
+  "errNoText": {
+    "message": "Çevrilecek bir şey yok."
+  },
+  "speak": {
+    "message": "Dinle"
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "errTranslation": {
+    "message": "Çeviri başarısız"
+  },
+  "openSettings": {
+    "message": "Ayarları aç"
+  },
+  "translate": {
+    "message": "Çevir"
+  },
+  "translateSelection": {
+    "message": "Seçimi çevir"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "translating": {
+    "message": "Çevriliyor…"
+  },
+  "errExtensionUpdated": {
+    "message": "Uzantı güncellendi."
+  },
+  "hintReloadPage": {
+    "message": "Sayfayı yeniden yükleyin."
+  },
+  "errNoResponse": {
+    "message": "Uzantıdan yanıt yok."
+  },
+  "translationTitle": {
+    "message": "Çeviri"
+  },
+  "failed": {
+    "message": "Bir sorun oluştu"
+  },
+  "popupPlaceholder": {
+    "message": "Metin yazın veya yapıştırın…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — ayarlar"
+  },
+  "optionsHeading": {
+    "message": "ayarlar"
+  },
+  "sectionModel": {
+    "message": "Model"
+  },
+  "providerGroup": {
+    "message": "Sağlayıcı"
+  },
+  "providerCustom": {
+    "message": "Başka sunucu"
+  },
+  "tagFree": {
+    "message": "ücretsiz"
+  },
+  "tagPaid": {
+    "message": "ücretli API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Ücretsiz anahtar: Google hesabınızla Google AI Studio'ya giriş yapın ve “Create API key”e basın. Kart gerekmez."
+  },
+  "hintOpenai": {
+    "message": "ChatGPT aboneliği (Free veya Plus) API anahtarı vermez: API için platform.openai.com üzerinde ayrı bakiye gerekir."
+  },
+  "hintAnthropic": {
+    "message": "Claude aboneliği (Free veya Pro) API anahtarı vermez: API için console.anthropic.com üzerinde ayrı bakiye gerekir."
+  },
+  "hintCustom": {
+    "message": "OpenAI uyumlu API'ye sahip herhangi bir sunucu. OpenRouter'da ücretsiz modeller (:free ile biten) var, Groq'un ücretsiz planı var, Ollama ve LM Studio anahtarsız olarak yerelde çalışır."
+  },
+  "baseUrlLabel": {
+    "message": "Sunucu adresi (OpenAI uyumlu API)"
+  },
+  "apiKeyLabel": {
+    "message": "API anahtarı"
+  },
+  "getKey": {
+    "message": "anahtar al"
+  },
+  "show": {
+    "message": "Göster"
+  },
+  "hide": {
+    "message": "Gizle"
+  },
+  "keyPlaceholder": {
+    "message": "Anahtarı yapıştırın"
+  },
+  "keyNotNeeded": {
+    "message": "Yerel sunucular için gerekmez"
+  },
+  "keyNote": {
+    "message": "Anahtar yalnızca bu tarayıcıda saklanır ve yalnızca seçilen sağlayıcıya gönderilir."
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "modelExample": {
+    "message": "ör. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Listeyi yükle"
+  },
+  "check": {
+    "message": "Kontrol et"
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "loadingModels": {
+    "message": "Modeller yükleniyor…"
+  },
+  "noServerAccess": {
+    "message": "Sunucu adresine erişim yok."
+  },
+  "modelsFound": {
+    "message": "Bulunan model sayısı: $ARG1$. Seçmek için Model alanına tıklayın.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "works": {
+    "message": "Çalışıyor ($ARG1$ sn)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Çeviri dilleri"
+  },
+  "langsNote": {
+    "message": "Metin, listedeki her dile bu sırayla çevrilir."
+  },
+  "addLang": {
+    "message": "Dil ekle"
+  },
+  "add": {
+    "message": "Ekle"
+  },
+  "langsEmpty": {
+    "message": "En az bir dil ekleyin"
+  },
+  "moveUp": {
+    "message": "Yukarı"
+  },
+  "moveDown": {
+    "message": "Aşağı"
+  },
+  "remove": {
+    "message": "Kaldır"
+  },
+  "hideSource": {
+    "message": "Kaynak dile yapılan çeviriyi gizle"
+  },
+  "dictionary": {
+    "message": "Sözcükler ve kısa ifadeler için diğer çevirileri göster"
+  },
+  "sectionTrigger": {
+    "message": "Çeviri ne zaman gösterilsin"
+  },
+  "triggerIcon": {
+    "message": "Seçili metnin yanında bir düğme"
+  },
+  "triggerInstant": {
+    "message": "Seçimden hemen sonra"
+  },
+  "triggerOff": {
+    "message": "Yalnızca bağlam menüsünden ve kısayolla"
+  },
+  "shortcutDefault": {
+    "message": "Varsayılan kısayol:"
+  },
+  "change": {
+    "message": "Değiştir"
+  },
+  "sourceLangPick": {
+    "message": "Kaynak dil: $ARG1$. Yanlış algılandıysa başka bir dil seçin",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Metni düzenle"
+  }
+}

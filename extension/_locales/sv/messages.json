@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "sv"
+  },
+  "extName": {
+    "message": "Polyglot — LLM-översättare"
+  },
+  "extDescription": {
+    "message": "Markera text och få den översatt till alla dina språk på en gång med Gemini, ChatGPT, Claude eller valfri OpenAI-kompatibel modell."
+  },
+  "actionTitle": {
+    "message": "Polyglot — översätt"
+  },
+  "commandTranslate": {
+    "message": "Översätt markerad text"
+  },
+  "contextMenu": {
+    "message": "Översätt ”%s”"
+  },
+  "errTimeout": {
+    "message": "Modellen svarade inte inom 45 sekunder."
+  },
+  "errConnect": {
+    "message": "Kunde inte ansluta till $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Kontrollera serveradressen och nätverket. Starta Ollama med OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "API-nyckeln verkar vara fel, eller så har den inte åtkomst till den här modellen."
+  },
+  "hintRateLimit": {
+    "message": "För många förfrågningar (gratisnivån tillåter få). Vänta en minut."
+  },
+  "hintNotFound": {
+    "message": "Modellen hittades inte. Tryck på ”Hämta lista” i inställningarna och välj en annan."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini returnerade ingen text ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "tomt svar"
+  },
+  "errEmptyReply": {
+    "message": "Modellen returnerade ett tomt svar."
+  },
+  "errNoModel": {
+    "message": "Ingen modell vald."
+  },
+  "hintNoModel": {
+    "message": "Välj en modell i inställningarna."
+  },
+  "errNoKey": {
+    "message": "Ingen API-nyckel."
+  },
+  "hintNoKey": {
+    "message": "Öppna inställningarna och klistra in nyckeln."
+  },
+  "errNoServer": {
+    "message": "Ingen serveradress."
+  },
+  "errUnknownProvider": {
+    "message": "Okänd leverantör: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Modellen svarade inte i JSON."
+  },
+  "hintOtherModel": {
+    "message": "Prova en annan modell."
+  },
+  "errBadJson": {
+    "message": "Modellen returnerade trasig JSON."
+  },
+  "hintRetry": {
+    "message": "Försök igen eller välj en annan modell."
+  },
+  "errNoText": {
+    "message": "Inget att översätta."
+  },
+  "speak": {
+    "message": "Lyssna"
+  },
+  "copy": {
+    "message": "Kopiera"
+  },
+  "errTranslation": {
+    "message": "Översättningen misslyckades"
+  },
+  "openSettings": {
+    "message": "Öppna inställningar"
+  },
+  "translate": {
+    "message": "Översätt"
+  },
+  "translateSelection": {
+    "message": "Översätt markeringen"
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "close": {
+    "message": "Stäng"
+  },
+  "translating": {
+    "message": "Översätter…"
+  },
+  "errExtensionUpdated": {
+    "message": "Tillägget har uppdaterats."
+  },
+  "hintReloadPage": {
+    "message": "Ladda om sidan."
+  },
+  "errNoResponse": {
+    "message": "Inget svar från tillägget."
+  },
+  "translationTitle": {
+    "message": "Översättning"
+  },
+  "failed": {
+    "message": "Något gick fel"
+  },
+  "popupPlaceholder": {
+    "message": "Skriv eller klistra in text…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — inställningar"
+  },
+  "optionsHeading": {
+    "message": "inställningar"
+  },
+  "sectionModel": {
+    "message": "Modell"
+  },
+  "providerGroup": {
+    "message": "Leverantör"
+  },
+  "providerCustom": {
+    "message": "Annan server"
+  },
+  "tagFree": {
+    "message": "gratis"
+  },
+  "tagPaid": {
+    "message": "betalt API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Gratis nyckel: logga in på Google AI Studio med ditt Google-konto och tryck på ”Create API key”. Inget kort behövs."
+  },
+  "hintOpenai": {
+    "message": "En ChatGPT-prenumeration (Free eller Plus) ger ingen API-nyckel: API:et kräver ett eget saldo på platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "En Claude-prenumeration (Free eller Pro) ger ingen API-nyckel: API:et kräver ett eget saldo på console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Valfri server med ett OpenAI-kompatibelt API. OpenRouter har gratismodeller (som slutar på :free), Groq har en gratisnivå, Ollama och LM Studio körs lokalt utan nyckel."
+  },
+  "baseUrlLabel": {
+    "message": "Serveradress (OpenAI-kompatibelt API)"
+  },
+  "apiKeyLabel": {
+    "message": "API-nyckel"
+  },
+  "getKey": {
+    "message": "skaffa en nyckel"
+  },
+  "show": {
+    "message": "Visa"
+  },
+  "hide": {
+    "message": "Dölj"
+  },
+  "keyPlaceholder": {
+    "message": "Klistra in nyckeln"
+  },
+  "keyNotNeeded": {
+    "message": "Behövs inte för lokala servrar"
+  },
+  "keyNote": {
+    "message": "Nyckeln sparas bara i den här webbläsaren och skickas bara till vald leverantör."
+  },
+  "modelLabel": {
+    "message": "Modell"
+  },
+  "modelExample": {
+    "message": "t.ex. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Hämta lista"
+  },
+  "check": {
+    "message": "Testa"
+  },
+  "saved": {
+    "message": "Sparat"
+  },
+  "loadingModels": {
+    "message": "Hämtar modeller…"
+  },
+  "noServerAccess": {
+    "message": "Ingen åtkomst till serveradressen."
+  },
+  "modelsFound": {
+    "message": "Hittade modeller: $ARG1$. Klicka i fältet Modell för att välja en.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Testar…"
+  },
+  "works": {
+    "message": "Fungerar ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Översättningsspråk"
+  },
+  "langsNote": {
+    "message": "Texten översätts till alla språk i listan, i den här ordningen."
+  },
+  "addLang": {
+    "message": "Lägg till ett språk"
+  },
+  "add": {
+    "message": "Lägg till"
+  },
+  "langsEmpty": {
+    "message": "Lägg till minst ett språk"
+  },
+  "moveUp": {
+    "message": "Upp"
+  },
+  "moveDown": {
+    "message": "Ned"
+  },
+  "remove": {
+    "message": "Ta bort"
+  },
+  "hideSource": {
+    "message": "Dölj översättningen till källspråket"
+  },
+  "dictionary": {
+    "message": "Visa andra översättningar för ord och korta fraser"
+  },
+  "sectionTrigger": {
+    "message": "När översättningen ska visas"
+  },
+  "triggerIcon": {
+    "message": "En knapp bredvid den markerade texten"
+  },
+  "triggerInstant": {
+    "message": "Direkt efter markering"
+  },
+  "triggerOff": {
+    "message": "Bara från snabbmenyn och kortkommandot"
+  },
+  "shortcutDefault": {
+    "message": "Standardkortkommando:"
+  },
+  "change": {
+    "message": "Ändra"
+  },
+  "sourceLangPick": {
+    "message": "Källspråk: $ARG1$. Välj ett annat om det identifierades fel",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Redigera texten"
+  }
+}

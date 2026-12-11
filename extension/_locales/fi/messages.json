@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "fi"
+  },
+  "extName": {
+    "message": "Polyglot — LLM-kääntäjä"
+  },
+  "extDescription": {
+    "message": "Valitse tekstiä ja saat sen käännettynä kaikille kielillesi kerralla Geminin, ChatGPT:n, Clauden tai minkä tahansa OpenAI-yhteensopivan mallin avulla."
+  },
+  "actionTitle": {
+    "message": "Polyglot — käännä"
+  },
+  "commandTranslate": {
+    "message": "Käännä valittu teksti"
+  },
+  "contextMenu": {
+    "message": "Käännä ”%s”"
+  },
+  "errTimeout": {
+    "message": "Malli ei vastannut 45 sekunnin kuluessa."
+  },
+  "errConnect": {
+    "message": "Yhteys kohteeseen $ARG1$ epäonnistui.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Tarkista palvelimen osoite ja verkkoyhteys. Käynnistä Ollama asetuksella OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "API-avain näyttää virheelliseltä, tai sillä ei ole pääsyä tähän malliin."
+  },
+  "hintRateLimit": {
+    "message": "Liikaa pyyntöjä (ilmaistaso sallii vain vähän). Odota hetki."
+  },
+  "hintNotFound": {
+    "message": "Mallia ei löytynyt. Paina asetuksissa ”Lataa luettelo” ja valitse toinen."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini ei palauttanut tekstiä ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "tyhjä vastaus"
+  },
+  "errEmptyReply": {
+    "message": "Malli palautti tyhjän vastauksen."
+  },
+  "errNoModel": {
+    "message": "Mallia ei ole valittu."
+  },
+  "hintNoModel": {
+    "message": "Valitse malli asetuksissa."
+  },
+  "errNoKey": {
+    "message": "API-avain puuttuu."
+  },
+  "hintNoKey": {
+    "message": "Avaa asetukset ja liitä avain."
+  },
+  "errNoServer": {
+    "message": "Palvelimen osoite puuttuu."
+  },
+  "errUnknownProvider": {
+    "message": "Tuntematon palveluntarjoaja: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Malli ei vastannut JSON-muodossa."
+  },
+  "hintOtherModel": {
+    "message": "Kokeile toista mallia."
+  },
+  "errBadJson": {
+    "message": "Malli palautti virheellistä JSONia."
+  },
+  "hintRetry": {
+    "message": "Yritä uudelleen tai valitse toinen malli."
+  },
+  "errNoText": {
+    "message": "Ei käännettävää."
+  },
+  "speak": {
+    "message": "Kuuntele"
+  },
+  "copy": {
+    "message": "Kopioi"
+  },
+  "errTranslation": {
+    "message": "Käännös epäonnistui"
+  },
+  "openSettings": {
+    "message": "Avaa asetukset"
+  },
+  "translate": {
+    "message": "Käännä"
+  },
+  "translateSelection": {
+    "message": "Käännä valinta"
+  },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "close": {
+    "message": "Sulje"
+  },
+  "translating": {
+    "message": "Käännetään…"
+  },
+  "errExtensionUpdated": {
+    "message": "Laajennus on päivitetty."
+  },
+  "hintReloadPage": {
+    "message": "Lataa sivu uudelleen."
+  },
+  "errNoResponse": {
+    "message": "Laajennus ei vastannut."
+  },
+  "translationTitle": {
+    "message": "Käännös"
+  },
+  "failed": {
+    "message": "Jokin meni vikaan"
+  },
+  "popupPlaceholder": {
+    "message": "Kirjoita tai liitä tekstiä…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — asetukset"
+  },
+  "optionsHeading": {
+    "message": "asetukset"
+  },
+  "sectionModel": {
+    "message": "Malli"
+  },
+  "providerGroup": {
+    "message": "Palveluntarjoaja"
+  },
+  "providerCustom": {
+    "message": "Muu palvelin"
+  },
+  "tagFree": {
+    "message": "ilmainen"
+  },
+  "tagPaid": {
+    "message": "maksullinen API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Ilmainen avain: kirjaudu Google AI Studioon Google-tililläsi ja paina ”Create API key”. Korttia ei tarvita."
+  },
+  "hintOpenai": {
+    "message": "ChatGPT-tilaus (Free tai Plus) ei anna API-avainta: API vaatii oman saldon osoitteessa platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "Claude-tilaus (Free tai Pro) ei anna API-avainta: API vaatii oman saldon osoitteessa console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Mikä tahansa palvelin, jossa on OpenAI-yhteensopiva API. OpenRouterissa on ilmaisia malleja (päätteellä :free), Groqilla on ilmaistaso, Ollama ja LM Studio toimivat paikallisesti ilman avainta."
+  },
+  "baseUrlLabel": {
+    "message": "Palvelimen osoite (OpenAI-yhteensopiva API)"
+  },
+  "apiKeyLabel": {
+    "message": "API-avain"
+  },
+  "getKey": {
+    "message": "hanki avain"
+  },
+  "show": {
+    "message": "Näytä"
+  },
+  "hide": {
+    "message": "Piilota"
+  },
+  "keyPlaceholder": {
+    "message": "Liitä avain"
+  },
+  "keyNotNeeded": {
+    "message": "Ei tarvita paikallisille palvelimille"
+  },
+  "keyNote": {
+    "message": "Avain tallennetaan vain tähän selaimeen ja lähetetään vain valitulle palveluntarjoajalle."
+  },
+  "modelLabel": {
+    "message": "Malli"
+  },
+  "modelExample": {
+    "message": "esim. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Lataa luettelo"
+  },
+  "check": {
+    "message": "Testaa"
+  },
+  "saved": {
+    "message": "Tallennettu"
+  },
+  "loadingModels": {
+    "message": "Ladataan malleja…"
+  },
+  "noServerAccess": {
+    "message": "Ei pääsyä palvelimen osoitteeseen."
+  },
+  "modelsFound": {
+    "message": "Malleja löytyi: $ARG1$. Valitse malli napsauttamalla Malli-kenttää.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Testataan…"
+  },
+  "works": {
+    "message": "Toimii ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Käännöskielet"
+  },
+  "langsNote": {
+    "message": "Teksti käännetään kaikille luettelon kielille tässä järjestyksessä."
+  },
+  "addLang": {
+    "message": "Lisää kieli"
+  },
+  "add": {
+    "message": "Lisää"
+  },
+  "langsEmpty": {
+    "message": "Lisää vähintään yksi kieli"
+  },
+  "moveUp": {
+    "message": "Ylös"
+  },
+  "moveDown": {
+    "message": "Alas"
+  },
+  "remove": {
+    "message": "Poista"
+  },
+  "hideSource": {
+    "message": "Piilota käännös lähdekielelle"
+  },
+  "dictionary": {
+    "message": "Näytä muita käännöksiä sanoille ja lyhyille ilmauksille"
+  },
+  "sectionTrigger": {
+    "message": "Milloin käännös näytetään"
+  },
+  "triggerIcon": {
+    "message": "Painike valitun tekstin vieressä"
+  },
+  "triggerInstant": {
+    "message": "Heti valinnan jälkeen"
+  },
+  "triggerOff": {
+    "message": "Vain pikavalikosta ja pikanäppäimellä"
+  },
+  "shortcutDefault": {
+    "message": "Oletuspikanäppäin:"
+  },
+  "change": {
+    "message": "Muuta"
+  },
+  "sourceLangPick": {
+    "message": "Lähdekieli: $ARG1$. Valitse toinen, jos se tunnistettiin väärin",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Muokkaa tekstiä"
+  }
+}

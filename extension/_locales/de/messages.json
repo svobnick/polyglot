@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Polyglot — Übersetzer mit LLM"
+  },
+  "extDescription": {
+    "message": "Markiere Text und erhalte die Übersetzung in alle deine Sprachen auf einmal – über Gemini, ChatGPT, Claude oder ein beliebiges OpenAI-kompatibles Modell."
+  },
+  "actionTitle": {
+    "message": "Polyglot — übersetzen"
+  },
+  "commandTranslate": {
+    "message": "Markierten Text übersetzen"
+  },
+  "contextMenu": {
+    "message": "„%s“ übersetzen"
+  },
+  "errTimeout": {
+    "message": "Das Modell hat nicht innerhalb von 45 Sekunden geantwortet."
+  },
+  "errConnect": {
+    "message": "Keine Verbindung zu $ARG1$ möglich.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Prüfe die Serveradresse und das Netzwerk. Starte Ollama mit OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "Der API-Schlüssel scheint falsch zu sein oder hat keinen Zugriff auf dieses Modell."
+  },
+  "hintRateLimit": {
+    "message": "Zu viele Anfragen (der kostenlose Tarif erlaubt nur wenige). Warte eine Minute."
+  },
+  "hintNotFound": {
+    "message": "Modell nicht gefunden. Klicke in den Einstellungen auf „Liste laden“ und wähle ein anderes."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini hat keinen Text zurückgegeben ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "leere Antwort"
+  },
+  "errEmptyReply": {
+    "message": "Das Modell hat eine leere Antwort geliefert."
+  },
+  "errNoModel": {
+    "message": "Kein Modell ausgewählt."
+  },
+  "hintNoModel": {
+    "message": "Lege in den Einstellungen ein Modell fest."
+  },
+  "errNoKey": {
+    "message": "Kein API-Schlüssel."
+  },
+  "hintNoKey": {
+    "message": "Öffne die Einstellungen und füge den Schlüssel ein."
+  },
+  "errNoServer": {
+    "message": "Keine Serveradresse."
+  },
+  "errUnknownProvider": {
+    "message": "Unbekannter Anbieter: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Das Modell hat nicht im JSON-Format geantwortet."
+  },
+  "hintOtherModel": {
+    "message": "Probiere ein anderes Modell."
+  },
+  "errBadJson": {
+    "message": "Das Modell hat fehlerhaftes JSON geliefert."
+  },
+  "hintRetry": {
+    "message": "Versuche es erneut oder wähle ein anderes Modell."
+  },
+  "errNoText": {
+    "message": "Nichts zu übersetzen."
+  },
+  "speak": {
+    "message": "Anhören"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "errTranslation": {
+    "message": "Übersetzung fehlgeschlagen"
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "translate": {
+    "message": "Übersetzen"
+  },
+  "translateSelection": {
+    "message": "Auswahl übersetzen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "translating": {
+    "message": "Wird übersetzt…"
+  },
+  "errExtensionUpdated": {
+    "message": "Die Erweiterung wurde aktualisiert."
+  },
+  "hintReloadPage": {
+    "message": "Lade die Seite neu."
+  },
+  "errNoResponse": {
+    "message": "Keine Antwort von der Erweiterung."
+  },
+  "translationTitle": {
+    "message": "Übersetzung"
+  },
+  "failed": {
+    "message": "Etwas ist schiefgelaufen"
+  },
+  "popupPlaceholder": {
+    "message": "Text eingeben oder einfügen…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — Einstellungen"
+  },
+  "optionsHeading": {
+    "message": "Einstellungen"
+  },
+  "sectionModel": {
+    "message": "Modell"
+  },
+  "providerGroup": {
+    "message": "Anbieter"
+  },
+  "providerCustom": {
+    "message": "Anderer Server"
+  },
+  "tagFree": {
+    "message": "kostenlos"
+  },
+  "tagPaid": {
+    "message": "kostenpflichtige API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Kostenloser Schlüssel: Melde dich mit deinem Google-Konto bei Google AI Studio an und klicke auf „Create API key“. Keine Kreditkarte nötig."
+  },
+  "hintOpenai": {
+    "message": "Ein ChatGPT-Abo (Free oder Plus) enthält keinen API-Schlüssel: Die API braucht ein eigenes Guthaben auf platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "Ein Claude-Abo (Free oder Pro) enthält keinen API-Schlüssel: Die API braucht ein eigenes Guthaben auf console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Jeder Server mit OpenAI-kompatibler API. OpenRouter bietet kostenlose Modelle (mit der Endung :free), Groq hat einen kostenlosen Tarif, Ollama und LM Studio laufen lokal ohne Schlüssel."
+  },
+  "baseUrlLabel": {
+    "message": "Serveradresse (OpenAI-kompatible API)"
+  },
+  "apiKeyLabel": {
+    "message": "API-Schlüssel"
+  },
+  "getKey": {
+    "message": "Schlüssel holen"
+  },
+  "show": {
+    "message": "Anzeigen"
+  },
+  "hide": {
+    "message": "Ausblenden"
+  },
+  "keyPlaceholder": {
+    "message": "Schlüssel einfügen"
+  },
+  "keyNotNeeded": {
+    "message": "Für lokale Server nicht nötig"
+  },
+  "keyNote": {
+    "message": "Der Schlüssel bleibt nur in diesem Browser und wird nur an den gewählten Anbieter gesendet."
+  },
+  "modelLabel": {
+    "message": "Modell"
+  },
+  "modelExample": {
+    "message": "z. B. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Liste laden"
+  },
+  "check": {
+    "message": "Prüfen"
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "loadingModels": {
+    "message": "Modelle werden geladen…"
+  },
+  "noServerAccess": {
+    "message": "Kein Zugriff auf die Serveradresse."
+  },
+  "modelsFound": {
+    "message": "Gefundene Modelle: $ARG1$. Klicke in das Feld „Modell“, um eines auszuwählen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Wird geprüft…"
+  },
+  "works": {
+    "message": "Funktioniert ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Zielsprachen"
+  },
+  "langsNote": {
+    "message": "Der Text wird in jede Sprache der Liste übersetzt, in dieser Reihenfolge."
+  },
+  "addLang": {
+    "message": "Sprache hinzufügen"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "langsEmpty": {
+    "message": "Füge mindestens eine Sprache hinzu"
+  },
+  "moveUp": {
+    "message": "Nach oben"
+  },
+  "moveDown": {
+    "message": "Nach unten"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "hideSource": {
+    "message": "Übersetzung in die Ausgangssprache ausblenden"
+  },
+  "dictionary": {
+    "message": "Weitere Übersetzungen für Wörter und kurze Phrasen anzeigen"
+  },
+  "sectionTrigger": {
+    "message": "Wann die Übersetzung erscheint"
+  },
+  "triggerIcon": {
+    "message": "Eine Schaltfläche neben dem markierten Text"
+  },
+  "triggerInstant": {
+    "message": "Direkt nach dem Markieren"
+  },
+  "triggerOff": {
+    "message": "Nur über das Kontextmenü und das Tastenkürzel"
+  },
+  "shortcutDefault": {
+    "message": "Standard-Tastenkürzel:"
+  },
+  "change": {
+    "message": "Ändern"
+  },
+  "sourceLangPick": {
+    "message": "Ausgangssprache: $ARG1$. Wähle eine andere, falls sie falsch erkannt wurde",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Text bearbeiten"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "pl"
+  },
+  "extName": {
+    "message": "Polyglot — tłumacz z LLM"
+  },
+  "extDescription": {
+    "message": "Zaznacz tekst i otrzymaj tłumaczenie na wszystkie swoje języki naraz przez Gemini, ChatGPT, Claude lub dowolny model zgodny z OpenAI."
+  },
+  "actionTitle": {
+    "message": "Polyglot — tłumacz"
+  },
+  "commandTranslate": {
+    "message": "Przetłumacz zaznaczony tekst"
+  },
+  "contextMenu": {
+    "message": "Przetłumacz „%s”"
+  },
+  "errTimeout": {
+    "message": "Model nie odpowiedział w ciągu 45 sekund."
+  },
+  "errConnect": {
+    "message": "Nie udało się połączyć z $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Sprawdź adres serwera i sieć. Uruchom Ollama z OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "Klucz API wygląda na błędny albo nie ma dostępu do tego modelu."
+  },
+  "hintRateLimit": {
+    "message": "Za dużo zapytań (darmowy plan pozwala na niewiele). Odczekaj minutę."
+  },
+  "hintNotFound": {
+    "message": "Nie znaleziono modelu. Kliknij „Wczytaj listę” w ustawieniach i wybierz inny."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini nie zwrócił tekstu ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "pusta odpowiedź"
+  },
+  "errEmptyReply": {
+    "message": "Model zwrócił pustą odpowiedź."
+  },
+  "errNoModel": {
+    "message": "Nie wybrano modelu."
+  },
+  "hintNoModel": {
+    "message": "Ustaw model w ustawieniach."
+  },
+  "errNoKey": {
+    "message": "Brak klucza API."
+  },
+  "hintNoKey": {
+    "message": "Otwórz ustawienia i wklej klucz."
+  },
+  "errNoServer": {
+    "message": "Brak adresu serwera."
+  },
+  "errUnknownProvider": {
+    "message": "Nieznany dostawca: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Model nie odpowiedział w formacie JSON."
+  },
+  "hintOtherModel": {
+    "message": "Spróbuj innego modelu."
+  },
+  "errBadJson": {
+    "message": "Model zwrócił uszkodzony JSON."
+  },
+  "hintRetry": {
+    "message": "Spróbuj ponownie lub wybierz inny model."
+  },
+  "errNoText": {
+    "message": "Nie ma czego tłumaczyć."
+  },
+  "speak": {
+    "message": "Odsłuchaj"
+  },
+  "copy": {
+    "message": "Kopiuj"
+  },
+  "errTranslation": {
+    "message": "Błąd tłumaczenia"
+  },
+  "openSettings": {
+    "message": "Otwórz ustawienia"
+  },
+  "translate": {
+    "message": "Przetłumacz"
+  },
+  "translateSelection": {
+    "message": "Przetłumacz zaznaczenie"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "translating": {
+    "message": "Tłumaczę…"
+  },
+  "errExtensionUpdated": {
+    "message": "Rozszerzenie zostało zaktualizowane."
+  },
+  "hintReloadPage": {
+    "message": "Odśwież stronę."
+  },
+  "errNoResponse": {
+    "message": "Brak odpowiedzi od rozszerzenia."
+  },
+  "translationTitle": {
+    "message": "Tłumaczenie"
+  },
+  "failed": {
+    "message": "Coś poszło nie tak"
+  },
+  "popupPlaceholder": {
+    "message": "Wpisz lub wklej tekst…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — ustawienia"
+  },
+  "optionsHeading": {
+    "message": "ustawienia"
+  },
+  "sectionModel": {
+    "message": "Model"
+  },
+  "providerGroup": {
+    "message": "Dostawca"
+  },
+  "providerCustom": {
+    "message": "Inny serwer"
+  },
+  "tagFree": {
+    "message": "za darmo"
+  },
+  "tagPaid": {
+    "message": "płatne API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Darmowy klucz: zaloguj się do Google AI Studio kontem Google i kliknij „Create API key”. Karta nie jest potrzebna."
+  },
+  "hintOpenai": {
+    "message": "Subskrypcja ChatGPT (Free lub Plus) nie daje klucza API: API wymaga osobnego salda na platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "Subskrypcja Claude (Free lub Pro) nie daje klucza API: API wymaga osobnego salda w console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Dowolny serwer z API zgodnym z OpenAI. OpenRouter ma darmowe modele (z końcówką :free), Groq ma darmowy plan, a Ollama i LM Studio działają lokalnie bez klucza."
+  },
+  "baseUrlLabel": {
+    "message": "Adres serwera (API zgodne z OpenAI)"
+  },
+  "apiKeyLabel": {
+    "message": "Klucz API"
+  },
+  "getKey": {
+    "message": "zdobądź klucz"
+  },
+  "show": {
+    "message": "Pokaż"
+  },
+  "hide": {
+    "message": "Ukryj"
+  },
+  "keyPlaceholder": {
+    "message": "Wklej klucz"
+  },
+  "keyNotNeeded": {
+    "message": "Niepotrzebny dla serwerów lokalnych"
+  },
+  "keyNote": {
+    "message": "Klucz jest przechowywany tylko w tej przeglądarce i wysyłany tylko do wybranego dostawcy."
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "modelExample": {
+    "message": "np. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Wczytaj listę"
+  },
+  "check": {
+    "message": "Sprawdź"
+  },
+  "saved": {
+    "message": "Zapisano"
+  },
+  "loadingModels": {
+    "message": "Wczytuję modele…"
+  },
+  "noServerAccess": {
+    "message": "Brak dostępu do adresu serwera."
+  },
+  "modelsFound": {
+    "message": "Znalezione modele: $ARG1$. Kliknij pole Model, aby wybrać.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Sprawdzam…"
+  },
+  "works": {
+    "message": "Działa ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Języki tłumaczenia"
+  },
+  "langsNote": {
+    "message": "Tekst jest tłumaczony na każdy język z listy, w tej kolejności."
+  },
+  "addLang": {
+    "message": "Dodaj język"
+  },
+  "add": {
+    "message": "Dodaj"
+  },
+  "langsEmpty": {
+    "message": "Dodaj co najmniej jeden język"
+  },
+  "moveUp": {
+    "message": "W górę"
+  },
+  "moveDown": {
+    "message": "W dół"
+  },
+  "remove": {
+    "message": "Usuń"
+  },
+  "hideSource": {
+    "message": "Ukryj tłumaczenie na język źródłowy"
+  },
+  "dictionary": {
+    "message": "Pokazuj inne tłumaczenia słów i krótkich wyrażeń"
+  },
+  "sectionTrigger": {
+    "message": "Kiedy pokazywać tłumaczenie"
+  },
+  "triggerIcon": {
+    "message": "Przycisk obok zaznaczonego tekstu"
+  },
+  "triggerInstant": {
+    "message": "Od razu po zaznaczeniu"
+  },
+  "triggerOff": {
+    "message": "Tylko z menu kontekstowego i skrótem klawiszowym"
+  },
+  "shortcutDefault": {
+    "message": "Domyślny skrót:"
+  },
+  "change": {
+    "message": "Zmień"
+  },
+  "sourceLangPick": {
+    "message": "Język źródłowy: $ARG1$. Wybierz inny, jeśli został źle rozpoznany",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Edytuj tekst"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "locale": {
+    "message": "zh-Hans"
+  },
+  "extName": {
+    "message": "Polyglot — LLM 翻译"
+  },
+  "extDescription": {
+    "message": "选中文本，即可通过 Gemini、ChatGPT、Claude 或任何兼容 OpenAI 的模型，一次翻译成你的所有语言。"
+  },
+  "actionTitle": {
+    "message": "Polyglot — 翻译"
+  },
+  "commandTranslate": {
+    "message": "翻译所选文本"
+  },
+  "contextMenu": {
+    "message": "翻译“%s”"
+  },
+  "errTimeout": {
+    "message": "模型在 45 秒内没有响应。"
+  },
+  "errConnect": {
+    "message": "无法连接到 $ARG1$。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "请检查服务器地址和网络。启动 Ollama 时请设置 OLLAMA_ORIGINS=\"chrome-extension://*\"。"
+  },
+  "hintAuth": {
+    "message": "API 密钥可能有误，或无权访问此模型。"
+  },
+  "hintRateLimit": {
+    "message": "请求过多（免费额度的限制较低）。请稍等一分钟。"
+  },
+  "hintNotFound": {
+    "message": "未找到模型。请在设置中点击“加载列表”，然后选择其他模型。"
+  },
+  "errGeminiNoText": {
+    "message": "Gemini 未返回文本（$ARG1$）。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "响应为空"
+  },
+  "errEmptyReply": {
+    "message": "模型返回了空回答。"
+  },
+  "errNoModel": {
+    "message": "未选择模型。"
+  },
+  "hintNoModel": {
+    "message": "请在设置中指定模型。"
+  },
+  "errNoKey": {
+    "message": "未填写 API 密钥。"
+  },
+  "hintNoKey": {
+    "message": "请打开设置并粘贴密钥。"
+  },
+  "errNoServer": {
+    "message": "未填写服务器地址。"
+  },
+  "errUnknownProvider": {
+    "message": "未知的服务商：$ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "模型没有以 JSON 格式回答。"
+  },
+  "hintOtherModel": {
+    "message": "请尝试其他模型。"
+  },
+  "errBadJson": {
+    "message": "模型返回的 JSON 已损坏。"
+  },
+  "hintRetry": {
+    "message": "请重试或选择其他模型。"
+  },
+  "errNoText": {
+    "message": "没有可翻译的内容。"
+  },
+  "speak": {
+    "message": "朗读"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "errTranslation": {
+    "message": "翻译失败"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "translate": {
+    "message": "翻译"
+  },
+  "translateSelection": {
+    "message": "翻译所选内容"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "translating": {
+    "message": "正在翻译…"
+  },
+  "errExtensionUpdated": {
+    "message": "扩展程序已更新。"
+  },
+  "hintReloadPage": {
+    "message": "请重新加载页面。"
+  },
+  "errNoResponse": {
+    "message": "扩展程序没有响应。"
+  },
+  "translationTitle": {
+    "message": "翻译"
+  },
+  "failed": {
+    "message": "出了点问题"
+  },
+  "popupPlaceholder": {
+    "message": "输入或粘贴文本…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — 设置"
+  },
+  "optionsHeading": {
+    "message": "设置"
+  },
+  "sectionModel": {
+    "message": "模型"
+  },
+  "providerGroup": {
+    "message": "服务商"
+  },
+  "providerCustom": {
+    "message": "其他服务器"
+  },
+  "tagFree": {
+    "message": "免费"
+  },
+  "tagPaid": {
+    "message": "付费 API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "免费密钥：用 Google 账号登录 Google AI Studio，点击“Create API key”。无需绑定银行卡。"
+  },
+  "hintOpenai": {
+    "message": "ChatGPT 订阅（Free 或 Plus）不提供 API 密钥：使用 API 需要在 platform.openai.com 单独充值。"
+  },
+  "hintAnthropic": {
+    "message": "Claude 订阅（Free 或 Pro）不提供 API 密钥：使用 API 需要在 console.anthropic.com 单独充值。"
+  },
+  "hintCustom": {
+    "message": "任何提供兼容 OpenAI 的 API 的服务器均可。OpenRouter 有免费模型（以 :free 结尾），Groq 有免费额度，Ollama 和 LM Studio 在本地运行，无需密钥。"
+  },
+  "baseUrlLabel": {
+    "message": "服务器地址（兼容 OpenAI 的 API）"
+  },
+  "apiKeyLabel": {
+    "message": "API 密钥"
+  },
+  "getKey": {
+    "message": "获取密钥"
+  },
+  "show": {
+    "message": "显示"
+  },
+  "hide": {
+    "message": "隐藏"
+  },
+  "keyPlaceholder": {
+    "message": "粘贴密钥"
+  },
+  "keyNotNeeded": {
+    "message": "本地服务器无需密钥"
+  },
+  "keyNote": {
+    "message": "密钥仅保存在此浏览器中，且只发送给所选服务商。"
+  },
+  "modelLabel": {
+    "message": "模型"
+  },
+  "modelExample": {
+    "message": "例如 meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "加载列表"
+  },
+  "check": {
+    "message": "检查"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "loadingModels": {
+    "message": "正在加载模型…"
+  },
+  "noServerAccess": {
+    "message": "无权访问该服务器地址。"
+  },
+  "modelsFound": {
+    "message": "找到 $ARG1$ 个模型。点击“模型”字段即可选择。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "正在检查…"
+  },
+  "works": {
+    "message": "运行正常（$ARG1$ 秒）",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "翻译语言"
+  },
+  "langsNote": {
+    "message": "文本会按此顺序翻译成列表中的所有语言。"
+  },
+  "addLang": {
+    "message": "添加语言"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "langsEmpty": {
+    "message": "请至少添加一种语言"
+  },
+  "moveUp": {
+    "message": "上移"
+  },
+  "moveDown": {
+    "message": "下移"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "hideSource": {
+    "message": "隐藏译成原文语言的结果"
+  },
+  "dictionary": {
+    "message": "为单词和短语显示其他译法"
+  },
+  "sectionTrigger": {
+    "message": "何时显示翻译"
+  },
+  "triggerIcon": {
+    "message": "在所选文本旁显示按钮"
+  },
+  "triggerInstant": {
+    "message": "选中后立即显示"
+  },
+  "triggerOff": {
+    "message": "仅通过右键菜单和快捷键"
+  },
+  "shortcutDefault": {
+    "message": "默认快捷键："
+  },
+  "change": {
+    "message": "更改"
+  },
+  "sourceLangPick": {
+    "message": "原文语言：$ARG1$。如果识别有误，请选择其他语言",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "编辑文本"
+  }
+}
