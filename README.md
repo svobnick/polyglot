@@ -14,6 +14,7 @@ language at once — the old Google Translate bubble, with your own model behind
 - Listen and copy buttons on every translation.
 - Context menu "Translate «…»" and the `Alt+Shift+T` shortcut.
 - The toolbar popup translates typed text, and picks up the page selection by itself.
+- The interface is in English and Russian, following the browser's language.
 
 ## Providers
 
@@ -36,7 +37,7 @@ Ollama answers the extension only when started as
 
 1. Open `chrome://extensions` and turn on Developer mode.
 2. Load unpacked → choose the `extension/` folder.
-3. The settings page opens by itself: pick a provider, paste the key, press "Проверить" (Check).
+3. The settings page opens by itself: pick a provider, paste the key, press "Check".
 
 ## Test
 
@@ -46,6 +47,6 @@ cd tests && npm install && npm run e2e
 
 Runs Playwright's Chromium (`npx playwright install chromium`, or set `CHROME_PATH`) with the
 extension against a mock OpenAI-compatible server, walks through the bubble, the popup and the
-settings page, and saves screenshots to `tests/shots/`.
+settings page in English and in Russian, and saves screenshots to `tests/shots/<locale>/`.
 
 The layout of the repo and the working rules are in `CLAUDE.md`.
