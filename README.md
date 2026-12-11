@@ -49,4 +49,7 @@ Runs Playwright's Chromium (`npx playwright install chromium`, or set `CHROME_PA
 extension against a mock OpenAI-compatible server, walks through the bubble, the popup and the
 settings page in English and in Russian, and saves screenshots to `tests/shots/<locale>/`.
 
+`npm run demo` records a short captioned video of the extension on the same mock to
+`tests/shots/demo/polyglot-demo.mp4` (needs `ffmpeg`; `LOCALE=en` for English).
+
 The layout of the repo and the working rules are in `CLAUDE.md`.
