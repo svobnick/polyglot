@@ -1,68 +1,68 @@
 <!doctype html>
-<html lang="ru">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>Polyglot — настройки</title>
+  <title data-i18n="optionsTitle"></title>
   <link rel="stylesheet" href="options.css">
 </head>
 <body class="pg-root">
   <main>
-    <h1>Polyglot <span class="muted">настройки</span></h1>
+    <h1>Polyglot <span class="muted" data-i18n="optionsHeading"></span></h1>
 
     <section>
-      <h2>Модель</h2>
-      <div id="providers" class="providers" role="radiogroup" aria-label="Провайдер"></div>
+      <h2 data-i18n="sectionModel"></h2>
+      <div id="providers" class="providers" role="radiogroup" data-i18n-aria-label="providerGroup"></div>
       <p id="providerHint" class="hint"></p>
 
       <div id="customBlock" class="field" hidden>
-        <label for="baseUrl">Адрес сервера (OpenAI-совместимый API)</label>
+        <label for="baseUrl" data-i18n="baseUrlLabel"></label>
         <input id="baseUrl" type="url" spellcheck="false" placeholder="https://openrouter.ai/api/v1">
         <div class="presets" id="presets"></div>
       </div>
 
       <div class="field">
-        <label for="apiKey">API-ключ <a id="keyLink" target="_blank" rel="noopener">получить ключ</a></label>
+        <label for="apiKey"><span data-i18n="apiKeyLabel"></span> <a id="keyLink" target="_blank" rel="noopener" data-i18n="getKey"></a></label>
         <div class="row">
-          <input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Вставьте ключ">
-          <button id="toggleKey" type="button" class="secondary">Показать</button>
+          <input id="apiKey" type="password" spellcheck="false" autocomplete="off" >
+          <button id="toggleKey" type="button" class="secondary" data-i18n="show"></button>
         </div>
-        <p class="hint">Ключ хранится только в этом браузере и отправляется только выбранному провайдеру.</p>
+        <p class="hint" data-i18n="keyNote"></p>
       </div>
 
       <div class="field">
-        <label for="model">Модель</label>
+        <label for="model" data-i18n="modelLabel"></label>
         <div class="row">
           <input id="model" list="modelList" spellcheck="false">
           <datalist id="modelList"></datalist>
-          <button id="loadModels" type="button" class="secondary">Загрузить список</button>
+          <button id="loadModels" type="button" class="secondary" data-i18n="loadList"></button>
         </div>
       </div>
 
       <div class="row">
-        <button id="test" type="button" class="primary">Проверить</button>
+        <button id="test" type="button" class="primary" data-i18n="check"></button>
         <span id="status" class="status" role="status"></span>
       </div>
     </section>
 
     <section>
-      <h2>Языки перевода</h2>
-      <p class="hint">Текст переводится сразу на все языки из списка, в этом порядке.</p>
+      <h2 data-i18n="sectionLangs"></h2>
+      <p class="hint" data-i18n="langsNote"></p>
       <ol id="langList" class="lang-list"></ol>
       <div class="row">
-        <select id="langAdd" aria-label="Добавить язык"></select>
-        <button id="langAddBtn" type="button" class="secondary">Добавить</button>
+        <select id="langAdd" data-i18n-aria-label="addLang"></select>
+        <button id="langAddBtn" type="button" class="secondary" data-i18n="add"></button>
       </div>
-      <label class="check"><input id="hideSource" type="checkbox"> Не показывать перевод на язык оригинала</label>
-      <label class="check"><input id="dictionary" type="checkbox"> Для слов и коротких фраз показывать другие варианты перевода</label>
+      <label class="check"><input id="hideSource" type="checkbox"> <span data-i18n="hideSource"></span></label>
+      <label class="check"><input id="dictionary" type="checkbox"> <span data-i18n="dictionary"></span></label>
     </section>
 
     <section>
-      <h2>Когда показывать перевод</h2>
-      <label class="check"><input type="radio" name="trigger" value="icon"> Кнопка рядом с выделенным текстом</label>
-      <label class="check"><input type="radio" name="trigger" value="instant"> Сразу после выделения</label>
-      <label class="check"><input type="radio" name="trigger" value="off"> Только из контекстного меню и по сочетанию клавиш</label>
-      <p class="hint">Сочетание клавиш по умолчанию — <kbd>Alt+Shift+T</kbd>.
-        <a href="#" id="shortcuts">Изменить</a></p>
+      <h2 data-i18n="sectionTrigger"></h2>
+      <label class="check"><input type="radio" name="trigger" value="icon"> <span data-i18n="triggerIcon"></span></label>
+      <label class="check"><input type="radio" name="trigger" value="instant"> <span data-i18n="triggerInstant"></span></label>
+      <label class="check"><input type="radio" name="trigger" value="off"> <span data-i18n="triggerOff"></span></label>
+      <p class="hint"><span data-i18n="shortcutDefault"></span> <kbd>Alt+Shift+T</kbd>.
+        <a href="#" id="shortcuts" data-i18n="change"></a></p>
     </section>
   </main>
   <script src="shared/ui.js"></script>

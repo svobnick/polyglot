@@ -22,7 +22,7 @@ export const PROVIDERS = {
     needsKey: true,
   },
   custom: {
-    label: 'OpenAI-совместимый',
+    label: 'OpenAI-compatible', // shown localized by the options page
     defaultModel: '',
     keyUrl: 'https://openrouter.ai/keys',
     needsKey: false,

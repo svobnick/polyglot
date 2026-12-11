@@ -4,6 +4,7 @@
   window.__polyglotContentLoaded = true;
 
   const UI = globalThis.PolyUI;
+  const t = UI.t;
   const MAX_CHARS = 5000;
   const FAB_SIZE = 28;
   const BUBBLE_WIDTH = 340;
@@ -33,8 +34,8 @@
     fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'pg-fab';
-    fab.title = 'Перевести';
-    fab.setAttribute('aria-label', 'Перевести выделенное');
+    fab.title = t('translate');
+    fab.setAttribute('aria-label', t('translateSelection'));
     fab.innerHTML = UI.ICONS.translate;
     fab.hidden = true;
     fab.addEventListener('mousedown', (e) => e.preventDefault()); // keep the page selection
@@ -51,8 +52,8 @@
     srcLabel.className = 'pg-src';
     head.append(
       srcLabel,
-      UI.iconButton('gear', 'Настройки', () => chrome.runtime.sendMessage({ type: 'open-options' })),
-      UI.iconButton('close', 'Закрыть', hideAll),
+      UI.iconButton('gear', t('settings'), () => chrome.runtime.sendMessage({ type: 'open-options' })),
+      UI.iconButton('close', t('close'), hideAll),
     );
     body = document.createElement('div');
     body.className = 'pg-body';
@@ -201,7 +202,7 @@
     ensureHost();
     fab.hidden = true;
     const id = ++requestId;
-    srcLabel.textContent = 'Перевожу…';
+    srcLabel.textContent = t('translating');
     footer.textContent = '';
     UI.renderLoading(body, settings.targetLangs?.length ? settings.targetLangs : ['en']);
     bubble.hidden = false;
@@ -211,17 +212,17 @@
     try {
       res = await chrome.runtime.sendMessage({ type: 'translate', text });
     } catch (e) {
-      res = { ok: false, error: 'Расширение было обновлено.', hint: 'Перезагрузите страницу.' };
+      res = { ok: false, error: t('errExtensionUpdated'), hint: t('hintReloadPage') };
     }
     if (id !== requestId) return;
-    if (!res) res = { ok: false, error: 'Нет ответа от расширения.' };
+    if (!res) res = { ok: false, error: t('errNoResponse') };
 
     if (res.ok) {
-      srcLabel.textContent = res.source ? `Оригинал: ${UI.langName(res.source)}` : 'Перевод';
+      srcLabel.textContent = res.source ? t('sourceLang', UI.langName(res.source)) : t('translationTitle');
       footer.textContent = res.model || '';
       UI.renderResult(body, res);
     } else {
-      srcLabel.textContent = 'Не получилось';
+      srcLabel.textContent = t('failed');
       UI.renderError(body, res, () => chrome.runtime.sendMessage({ type: 'open-options' }));
     }
     placeBubble(anchor);

@@ -1,6 +1,7 @@
 // LLM provider adapters. Each one turns (system, user) into the model's text reply.
 
 const TIMEOUT_MS = 45_000;
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String));
 
 export class ProviderError extends Error {
   constructor(message, { status, hint } = {}) {
@@ -21,10 +22,8 @@ async function request(url, init) {
   try {
     res = await fetch(url, { ...init, signal: ctrl.signal });
   } catch (e) {
-    if (e.name === 'AbortError') throw new ProviderError('Модель не ответила за 45 секунд.');
-    throw new ProviderError(`Не удалось подключиться к ${new URL(url).host}.`, {
-      hint: 'Проверьте адрес сервера и сеть. Для Ollama запустите его с OLLAMA_ORIGINS="chrome-extension://*".',
-    });
+    if (e.name === 'AbortError') throw new ProviderError(t('errTimeout'));
+    throw new ProviderError(t('errConnect', new URL(url).host), { hint: t('hintConnect') });
   } finally {
     clearTimeout(timer);
   }
@@ -39,9 +38,9 @@ async function request(url, init) {
     const apiMsg =
       data?.error?.message || data?.error?.type || data?.message || (typeof data?.error === 'string' ? data.error : '') || raw.slice(0, 200);
     let hint;
-    if (res.status === 401 || res.status === 403) hint = 'Похоже, API-ключ неверный или у него нет доступа к этой модели.';
-    else if (res.status === 429) hint = 'Превышен лимит запросов (на бесплатном тарифе он небольшой). Подождите минуту.';
-    else if (res.status === 404) hint = 'Модель не найдена. Нажмите «Загрузить список» в настройках и выберите другую.';
+    if (res.status === 401 || res.status === 403) hint = t('hintAuth');
+    else if (res.status === 429) hint = t('hintRateLimit');
+    else if (res.status === 404) hint = t('hintNotFound');
     throw new ProviderError(`${res.status}: ${apiMsg || res.statusText}`, { status: res.status, hint });
   }
   return data;
@@ -63,8 +62,8 @@ async function gemini({ model, key, system, user, json }) {
   const cand = data?.candidates?.[0];
   const text = (cand?.content?.parts || []).map((p) => p.text || '').join('');
   if (!text) {
-    const reason = cand?.finishReason || data?.promptFeedback?.blockReason || 'пустой ответ';
-    throw new ProviderError(`Gemini не вернул текст (${reason}).`);
+    const reason = cand?.finishReason || data?.promptFeedback?.blockReason || t('reasonEmpty');
+    throw new ProviderError(t('errGeminiNoText', reason));
   }
   return text;
 }
@@ -85,7 +84,7 @@ async function openaiLike({ baseUrl, model, key, system, user, json }) {
     }),
   });
   const text = data?.choices?.[0]?.message?.content;
-  if (!text) throw new ProviderError('Модель вернула пустой ответ.');
+  if (!text) throw new ProviderError(t('errEmptyReply'));
   return text;
 }
 
@@ -106,7 +105,7 @@ async function anthropic({ model, key, system, user }) {
     }),
   });
   const text = (data?.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
-  if (!text) throw new ProviderError('Claude вернул пустой ответ.');
+  if (!text) throw new ProviderError(t('errEmptyReply'));
   return text;
 }
 
@@ -114,9 +113,9 @@ export async function complete(settings, keys, system, user) {
   const provider = settings.provider;
   const model = (settings.models?.[provider] || '').trim();
   const key = (keys[provider] || '').trim();
-  if (!model) throw new ProviderError('Не выбрана модель.', { hint: 'Укажите модель в настройках.', status: 'config' });
+  if (!model) throw new ProviderError(t('errNoModel'), { hint: t('hintNoModel'), status: 'config' });
   if (provider !== 'custom' && !key) {
-    throw new ProviderError('Не указан API-ключ.', { hint: 'Откройте настройки и вставьте ключ.', status: 'config' });
+    throw new ProviderError(t('errNoKey'), { hint: t('hintNoKey'), status: 'config' });
   }
   switch (provider) {
     case 'gemini':
@@ -126,10 +125,10 @@ export async function complete(settings, keys, system, user) {
     case 'anthropic':
       return anthropic({ model, key, system, user });
     case 'custom':
-      if (!settings.customBaseUrl) throw new ProviderError('Не указан адрес сервера.', { status: 'config' });
+      if (!settings.customBaseUrl) throw new ProviderError(t('errNoServer'), { status: 'config' });
       return openaiLike({ baseUrl: settings.customBaseUrl, model, key, system, user, json: false });
     default:
-      throw new ProviderError(`Неизвестный провайдер: ${provider}`);
+      throw new ProviderError(t('errUnknownProvider', provider));
   }
 }
 

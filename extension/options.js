@@ -1,6 +1,9 @@
 import { PROVIDERS, LANGUAGE_CODES, loadSettings, saveSettings, loadKeys, saveKeys } from './shared/settings.js';
 
 const UI = globalThis.PolyUI;
+const t = UI.t;
+UI.localize();
+document.documentElement.lang = t('locale');
 const $ = (id) => document.getElementById(id);
 
 const style = document.createElement('style');
@@ -8,24 +11,10 @@ style.textContent = UI.CSS;
 document.head.prepend(style);
 
 const PROVIDER_INFO = {
-  gemini: {
-    tag: 'бесплатно',
-    free: true,
-    hint: 'Бесплатный ключ: войдите в Google AI Studio своим Google-аккаунтом и нажмите «Create API key». Карта не нужна.',
-  },
-  openai: {
-    tag: 'платный API',
-    hint: 'Подписка ChatGPT (Free или Plus) не даёт API-ключ: нужен отдельный баланс на platform.openai.com.',
-  },
-  anthropic: {
-    tag: 'платный API',
-    hint: 'Подписка Claude (Free или Pro) не даёт API-ключ: нужен отдельный баланс в console.anthropic.com.',
-  },
-  custom: {
-    tag: 'OpenRouter, Groq, Ollama',
-    free: true,
-    hint: 'Любой сервер с OpenAI-совместимым API. На OpenRouter есть бесплатные модели (с суффиксом :free), у Groq — бесплатный тариф, Ollama и LM Studio работают локально без ключа.',
-  },
+  gemini: { tag: t('tagFree'), free: true, hint: t('hintGemini') },
+  openai: { tag: t('tagPaid'), hint: t('hintOpenai') },
+  anthropic: { tag: t('tagPaid'), hint: t('hintAnthropic') },
+  custom: { label: t('providerCustom'), tag: t('tagCustom'), free: true, hint: t('hintCustom') },
 };
 
 const PRESETS = [
@@ -53,7 +42,7 @@ function status(text, kind = '') {
 
 async function update(patch) {
   settings = await saveSettings(patch);
-  status('Сохранено', 'saved');
+  status(t('saved'), 'saved');
 }
 
 // ---------- provider ----------
@@ -68,7 +57,7 @@ function renderProviders() {
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(settings.provider === id));
     const title = document.createElement('b');
-    title.textContent = p.label;
+    title.textContent = PROVIDER_INFO[id].label || p.label;
     const tag = document.createElement('span');
     tag.textContent = PROVIDER_INFO[id].tag;
     if (PROVIDER_INFO[id].free) tag.className = 'free';
@@ -91,9 +80,9 @@ function renderProviderFields() {
   $('keyLink').href = id === 'custom' ? keyUrlForCustom() : p.keyUrl;
   $('keyLink').hidden = id === 'custom' && !/openrouter|groq/.test(settings.customBaseUrl || '');
   $('apiKey').value = keys[id] || '';
-  $('apiKey').placeholder = p.needsKey ? 'Вставьте ключ' : 'Не нужен для локальных серверов';
+  $('apiKey').placeholder = p.needsKey ? t('keyPlaceholder') : t('keyNotNeeded');
   $('model').value = settings.models[id] || '';
-  $('model').placeholder = id === 'custom' ? 'например, meta-llama/llama-3.3-70b-instruct:free' : p.defaultModel;
+  $('model').placeholder = id === 'custom' ? t('modelExample') : p.defaultModel;
   $('modelList').replaceChildren();
   status('');
 }
@@ -123,14 +112,14 @@ $('baseUrl').addEventListener('change', async () => {
 
 $('apiKey').addEventListener('change', async () => {
   keys = await saveKeys({ [settings.provider]: $('apiKey').value.trim() });
-  status('Сохранено', 'saved');
+  status(t('saved'), 'saved');
 });
 
 $('toggleKey').addEventListener('click', () => {
   const input = $('apiKey');
   const show = input.type === 'password';
   input.type = show ? 'text' : 'password';
-  $('toggleKey').textContent = show ? 'Скрыть' : 'Показать';
+  $('toggleKey').textContent = show ? t('hide') : t('show');
 });
 
 $('model').addEventListener('change', async () => {
@@ -167,9 +156,9 @@ $('loadModels').addEventListener('click', async () => {
   const granted = ensureCustomPermission();
   const btn = $('loadModels');
   btn.disabled = true;
-  status('Загружаю список моделей…');
+  status(t('loadingModels'));
   try {
-    if (!(await granted)) return status('Нет доступа к адресу сервера.', 'err');
+    if (!(await granted)) return status(t('noServerAccess'), 'err');
     await flushFields();
     const res = await chrome.runtime.sendMessage({
       type: 'list-models',
@@ -180,7 +169,7 @@ $('loadModels').addEventListener('click', async () => {
     if (!res?.ok) return status([res?.error, res?.hint].filter(Boolean).join('\n'), 'err');
     const list = $('modelList');
     list.replaceChildren(...res.models.map((m) => Object.assign(document.createElement('option'), { value: m })));
-    status(`Найдено моделей: ${res.models.length}. Кликните в поле «Модель», чтобы выбрать.`, 'ok');
+    status(t('modelsFound', res.models.length), 'ok');
   } finally {
     btn.disabled = false;
   }
@@ -190,16 +179,16 @@ $('test').addEventListener('click', async () => {
   const granted = ensureCustomPermission();
   const btn = $('test');
   btn.disabled = true;
-  status('Проверяю…');
+  status(t('checking'));
   try {
-    if (!(await granted)) return status('Нет доступа к адресу сервера.', 'err');
+    if (!(await granted)) return status(t('noServerAccess'), 'err');
     await flushFields();
     const t0 = performance.now();
     const res = await chrome.runtime.sendMessage({ type: 'translate', text: 'The quick brown fox jumps over the lazy dog.' });
     const ms = Math.round(performance.now() - t0);
     if (!res?.ok) return status([res?.error, res?.hint].filter(Boolean).join('\n'), 'err');
     const sample = res.items.map((i) => `${i.code}: ${i.text}`).join('\n');
-    status(`Работает (${(ms / 1000).toFixed(1)} с)\n${sample}`, 'ok');
+    status(`${t('works', (ms / 1000).toFixed(1))}\n${sample}`, 'ok');
   } finally {
     btn.disabled = false;
   }
@@ -214,7 +203,7 @@ function renderLangs() {
   if (!codes.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Добавьте хотя бы один язык';
+    li.textContent = t('langsEmpty');
     list.append(li);
   }
   codes.forEach((code, i) => {
@@ -224,9 +213,9 @@ function renderLangs() {
     name.textContent = UI.langName(code);
     const c = document.createElement('code');
     c.textContent = code;
-    const up = smallButton('↑', 'Выше', i === 0, () => move(i, -1));
-    const down = smallButton('↓', 'Ниже', i === codes.length - 1, () => move(i, 1));
-    const del = smallButton('✕', 'Удалить', false, () => update({ targetLangs: codes.filter((x) => x !== code) }).then(renderLangs));
+    const up = smallButton('↑', t('moveUp'), i === 0, () => move(i, -1));
+    const down = smallButton('↓', t('moveDown'), i === codes.length - 1, () => move(i, 1));
+    const del = smallButton('✕', t('remove'), false, () => update({ targetLangs: codes.filter((x) => x !== code) }).then(renderLangs));
     li.append(name, c, up, down, del);
     list.append(li);
   });

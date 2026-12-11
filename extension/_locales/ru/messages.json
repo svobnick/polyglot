@@ -1,0 +1,296 @@
+{
+  "locale": {
+    "message": "ru"
+  },
+  "extName": {
+    "message": "Polyglot — перевод через LLM"
+  },
+  "extDescription": {
+    "message": "Выделите текст — и получите перевод сразу на все ваши языки через Gemini, ChatGPT, Claude или любую OpenAI-совместимую модель."
+  },
+  "actionTitle": {
+    "message": "Polyglot — перевести"
+  },
+  "commandTranslate": {
+    "message": "Перевести выделенный текст"
+  },
+  "contextMenu": {
+    "message": "Перевести «%s»"
+  },
+  "errTimeout": {
+    "message": "Модель не ответила за 45 секунд."
+  },
+  "errConnect": {
+    "message": "Не удалось подключиться к $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Проверьте адрес сервера и сеть. Для Ollama запустите его с OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "Похоже, API-ключ неверный или у него нет доступа к этой модели."
+  },
+  "hintRateLimit": {
+    "message": "Превышен лимит запросов (на бесплатном тарифе он небольшой). Подождите минуту."
+  },
+  "hintNotFound": {
+    "message": "Модель не найдена. Нажмите «Загрузить список» в настройках и выберите другую."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini не вернул текст ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "пустой ответ"
+  },
+  "errEmptyReply": {
+    "message": "Модель вернула пустой ответ."
+  },
+  "errNoModel": {
+    "message": "Не выбрана модель."
+  },
+  "hintNoModel": {
+    "message": "Укажите модель в настройках."
+  },
+  "errNoKey": {
+    "message": "Не указан API-ключ."
+  },
+  "hintNoKey": {
+    "message": "Откройте настройки и вставьте ключ."
+  },
+  "errNoServer": {
+    "message": "Не указан адрес сервера."
+  },
+  "errUnknownProvider": {
+    "message": "Неизвестный провайдер: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "Модель ответила не в формате JSON."
+  },
+  "hintOtherModel": {
+    "message": "Попробуйте другую модель."
+  },
+  "errBadJson": {
+    "message": "Модель вернула испорченный JSON."
+  },
+  "hintRetry": {
+    "message": "Попробуйте ещё раз или выберите другую модель."
+  },
+  "errNoText": {
+    "message": "Нечего переводить."
+  },
+  "speak": {
+    "message": "Озвучить"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "errTranslation": {
+    "message": "Ошибка перевода"
+  },
+  "openSettings": {
+    "message": "Открыть настройки"
+  },
+  "translate": {
+    "message": "Перевести"
+  },
+  "translateSelection": {
+    "message": "Перевести выделенное"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "translating": {
+    "message": "Перевожу…"
+  },
+  "errExtensionUpdated": {
+    "message": "Расширение было обновлено."
+  },
+  "hintReloadPage": {
+    "message": "Перезагрузите страницу."
+  },
+  "errNoResponse": {
+    "message": "Нет ответа от расширения."
+  },
+  "sourceLang": {
+    "message": "Оригинал: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "translationTitle": {
+    "message": "Перевод"
+  },
+  "failed": {
+    "message": "Не получилось"
+  },
+  "popupPlaceholder": {
+    "message": "Введите или вставьте текст…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — настройки"
+  },
+  "optionsHeading": {
+    "message": "настройки"
+  },
+  "sectionModel": {
+    "message": "Модель"
+  },
+  "providerGroup": {
+    "message": "Провайдер"
+  },
+  "providerCustom": {
+    "message": "OpenAI-совместимый"
+  },
+  "tagFree": {
+    "message": "бесплатно"
+  },
+  "tagPaid": {
+    "message": "платный API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Бесплатный ключ: войдите в Google AI Studio своим Google-аккаунтом и нажмите «Create API key». Карта не нужна."
+  },
+  "hintOpenai": {
+    "message": "Подписка ChatGPT (Free или Plus) не даёт API-ключ: нужен отдельный баланс на platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "Подписка Claude (Free или Pro) не даёт API-ключ: нужен отдельный баланс в console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Любой сервер с OpenAI-совместимым API. На OpenRouter есть бесплатные модели (с суффиксом :free), у Groq — бесплатный тариф, Ollama и LM Studio работают локально без ключа."
+  },
+  "baseUrlLabel": {
+    "message": "Адрес сервера (OpenAI-совместимый API)"
+  },
+  "apiKeyLabel": {
+    "message": "API-ключ"
+  },
+  "getKey": {
+    "message": "получить ключ"
+  },
+  "show": {
+    "message": "Показать"
+  },
+  "hide": {
+    "message": "Скрыть"
+  },
+  "keyPlaceholder": {
+    "message": "Вставьте ключ"
+  },
+  "keyNotNeeded": {
+    "message": "Не нужен для локальных серверов"
+  },
+  "keyNote": {
+    "message": "Ключ хранится только в этом браузере и отправляется только выбранному провайдеру."
+  },
+  "modelLabel": {
+    "message": "Модель"
+  },
+  "modelExample": {
+    "message": "например, meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Загрузить список"
+  },
+  "check": {
+    "message": "Проверить"
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "loadingModels": {
+    "message": "Загружаю список моделей…"
+  },
+  "noServerAccess": {
+    "message": "Нет доступа к адресу сервера."
+  },
+  "modelsFound": {
+    "message": "Найдено моделей: $ARG1$. Кликните в поле «Модель», чтобы выбрать.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Проверяю…"
+  },
+  "works": {
+    "message": "Работает ($ARG1$ с)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Языки перевода"
+  },
+  "langsNote": {
+    "message": "Текст переводится сразу на все языки из списка, в этом порядке."
+  },
+  "addLang": {
+    "message": "Добавить язык"
+  },
+  "add": {
+    "message": "Добавить"
+  },
+  "langsEmpty": {
+    "message": "Добавьте хотя бы один язык"
+  },
+  "moveUp": {
+    "message": "Выше"
+  },
+  "moveDown": {
+    "message": "Ниже"
+  },
+  "remove": {
+    "message": "Удалить"
+  },
+  "hideSource": {
+    "message": "Не показывать перевод на язык оригинала"
+  },
+  "dictionary": {
+    "message": "Для слов и коротких фраз показывать другие варианты перевода"
+  },
+  "sectionTrigger": {
+    "message": "Когда показывать перевод"
+  },
+  "triggerIcon": {
+    "message": "Кнопка рядом с выделенным текстом"
+  },
+  "triggerInstant": {
+    "message": "Сразу после выделения"
+  },
+  "triggerOff": {
+    "message": "Только из контекстного меню и по сочетанию клавиш"
+  },
+  "shortcutDefault": {
+    "message": "Сочетание клавиш по умолчанию:"
+  },
+  "change": {
+    "message": "Изменить"
+  }
+}

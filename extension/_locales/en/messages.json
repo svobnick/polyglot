@@ -1,0 +1,296 @@
+{
+  "locale": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "Polyglot — LLM translator"
+  },
+  "extDescription": {
+    "message": "Select text and get it translated into all your languages at once through Gemini, ChatGPT, Claude or any OpenAI-compatible model."
+  },
+  "actionTitle": {
+    "message": "Polyglot — translate"
+  },
+  "commandTranslate": {
+    "message": "Translate selected text"
+  },
+  "contextMenu": {
+    "message": "Translate “%s”"
+  },
+  "errTimeout": {
+    "message": "The model did not answer within 45 seconds."
+  },
+  "errConnect": {
+    "message": "Could not connect to $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Check the server address and the network. Start Ollama with OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "The API key looks wrong, or it has no access to this model."
+  },
+  "hintRateLimit": {
+    "message": "Too many requests (the free tier allows few). Wait a minute."
+  },
+  "hintNotFound": {
+    "message": "Model not found. Press “Load list” in the settings and pick another one."
+  },
+  "errGeminiNoText": {
+    "message": "Gemini returned no text ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "empty response"
+  },
+  "errEmptyReply": {
+    "message": "The model returned an empty answer."
+  },
+  "errNoModel": {
+    "message": "No model selected."
+  },
+  "hintNoModel": {
+    "message": "Set a model in the settings."
+  },
+  "errNoKey": {
+    "message": "No API key."
+  },
+  "hintNoKey": {
+    "message": "Open the settings and paste the key."
+  },
+  "errNoServer": {
+    "message": "No server address."
+  },
+  "errUnknownProvider": {
+    "message": "Unknown provider: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "The model did not answer in JSON."
+  },
+  "hintOtherModel": {
+    "message": "Try another model."
+  },
+  "errBadJson": {
+    "message": "The model returned broken JSON."
+  },
+  "hintRetry": {
+    "message": "Try again or pick another model."
+  },
+  "errNoText": {
+    "message": "Nothing to translate."
+  },
+  "speak": {
+    "message": "Listen"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "errTranslation": {
+    "message": "Translation failed"
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "translate": {
+    "message": "Translate"
+  },
+  "translateSelection": {
+    "message": "Translate the selection"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "translating": {
+    "message": "Translating…"
+  },
+  "errExtensionUpdated": {
+    "message": "The extension was updated."
+  },
+  "hintReloadPage": {
+    "message": "Reload the page."
+  },
+  "errNoResponse": {
+    "message": "No answer from the extension."
+  },
+  "sourceLang": {
+    "message": "Source: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "translationTitle": {
+    "message": "Translation"
+  },
+  "failed": {
+    "message": "Something went wrong"
+  },
+  "popupPlaceholder": {
+    "message": "Type or paste text…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — settings"
+  },
+  "optionsHeading": {
+    "message": "settings"
+  },
+  "sectionModel": {
+    "message": "Model"
+  },
+  "providerGroup": {
+    "message": "Provider"
+  },
+  "providerCustom": {
+    "message": "OpenAI-compatible"
+  },
+  "tagFree": {
+    "message": "free"
+  },
+  "tagPaid": {
+    "message": "paid API"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Free key: sign in to Google AI Studio with your Google account and press “Create API key”. No card needed."
+  },
+  "hintOpenai": {
+    "message": "A ChatGPT subscription (Free or Plus) does not give an API key: the API needs its own balance at platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "A Claude subscription (Free or Pro) does not give an API key: the API needs its own balance at console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Any server with an OpenAI-compatible API. OpenRouter has free models (ending in :free), Groq has a free tier, Ollama and LM Studio run locally without a key."
+  },
+  "baseUrlLabel": {
+    "message": "Server address (OpenAI-compatible API)"
+  },
+  "apiKeyLabel": {
+    "message": "API key"
+  },
+  "getKey": {
+    "message": "get a key"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "keyPlaceholder": {
+    "message": "Paste the key"
+  },
+  "keyNotNeeded": {
+    "message": "Not needed for local servers"
+  },
+  "keyNote": {
+    "message": "The key is kept only in this browser and sent only to the chosen provider."
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "modelExample": {
+    "message": "e.g. meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Load list"
+  },
+  "check": {
+    "message": "Check"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "loadingModels": {
+    "message": "Loading models…"
+  },
+  "noServerAccess": {
+    "message": "No access to the server address."
+  },
+  "modelsFound": {
+    "message": "Models found: $ARG1$. Click the Model field to pick one.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "works": {
+    "message": "Works ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Translation languages"
+  },
+  "langsNote": {
+    "message": "Text is translated into every language on the list, in this order."
+  },
+  "addLang": {
+    "message": "Add a language"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "langsEmpty": {
+    "message": "Add at least one language"
+  },
+  "moveUp": {
+    "message": "Up"
+  },
+  "moveDown": {
+    "message": "Down"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "hideSource": {
+    "message": "Hide the translation into the source language"
+  },
+  "dictionary": {
+    "message": "Show other translations for words and short phrases"
+  },
+  "sectionTrigger": {
+    "message": "When to show the translation"
+  },
+  "triggerIcon": {
+    "message": "A button next to the selected text"
+  },
+  "triggerInstant": {
+    "message": "Right after selecting"
+  },
+  "triggerOff": {
+    "message": "Only from the context menu and the shortcut"
+  },
+  "shortcutDefault": {
+    "message": "Default shortcut:"
+  },
+  "change": {
+    "message": "Change"
+  }
+}

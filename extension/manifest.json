@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Polyglot — перевод через LLM",
+  "name": "__MSG_extName__",
   "short_name": "Polyglot",
   "version": "1.0.0",
-  "description": "Выделите текст — и получите перевод сразу на все ваши языки через Gemini, ChatGPT, Claude или любую OpenAI-совместимую модель.",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -11,7 +12,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Polyglot — перевести",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -23,7 +24,12 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["storage", "contextMenus", "scripting", "activeTab"],
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting",
+    "activeTab"
+  ],
   "host_permissions": [
     "https://generativelanguage.googleapis.com/*",
     "https://api.openai.com/*",
@@ -33,19 +39,30 @@
     "http://localhost/*",
     "http://127.0.0.1/*"
   ],
-  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["shared/ui.js", "content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared/ui.js",
+        "content.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     }
   ],
   "commands": {
     "translate-selection": {
-      "suggested_key": { "default": "Alt+Shift+T", "mac": "Alt+Shift+T" },
-      "description": "Перевести выделенный текст"
+      "suggested_key": {
+        "default": "Alt+Shift+T",
+        "mac": "Alt+Shift+T"
+      },
+      "description": "__MSG_commandTranslate__"
     }
   }
 }

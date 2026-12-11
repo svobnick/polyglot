@@ -1,6 +1,9 @@
 import { loadSettings } from './shared/settings.js';
 
 const UI = globalThis.PolyUI;
+const t = UI.t;
+UI.localize();
+document.documentElement.lang = t('locale');
 const $ = (id) => document.getElementById(id);
 
 const style = document.createElement('style');
@@ -63,17 +66,17 @@ $('form').addEventListener('submit', async (e) => {
   const out = $('out');
   out.hidden = false;
   $('go').disabled = true;
-  $('src').textContent = 'Перевожу…';
+  $('src').textContent = t('translating');
   UI.renderLoading(out, settings.targetLangs);
   const res = await chrome.runtime.sendMessage({ type: 'translate', text });
   if (id !== req) return;
   $('go').disabled = false;
   if (res?.ok) {
-    $('src').textContent = res.source ? `Оригинал: ${UI.langName(res.source)}` : '';
+    $('src').textContent = res.source ? t('sourceLang', UI.langName(res.source)) : '';
     UI.renderResult(out, res);
   } else {
     $('src').textContent = '';
-    UI.renderError(out, res || { error: 'Нет ответа' }, () => chrome.runtime.openOptionsPage());
+    UI.renderError(out, res || { error: t('errNoResponse') }, () => chrome.runtime.openOptionsPage());
   }
 });
 

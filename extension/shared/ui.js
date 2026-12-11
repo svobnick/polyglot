@@ -70,11 +70,12 @@
     translate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.8 3.4 3 6 6 7.5M11 5c-.8 3.6-3.3 6.6-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>',
   };
 
+  // Language names follow the language of the extension's own messages, not the browser's.
   const uiLocale = (() => {
     try {
-      return chrome.i18n.getUILanguage();
+      return chrome.i18n.getMessage('locale') || 'en';
     } catch {
-      return navigator.language || 'en';
+      return 'en';
     }
   })();
 
@@ -85,6 +86,17 @@
       return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
     } catch {
       return code;
+    }
+  }
+
+  const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+
+  // Fill [data-i18n] text and [data-i18n-<attr>] attributes from _locales.
+  function localize(root = document) {
+    for (const n of root.querySelectorAll('[data-i18n]')) n.textContent = t(n.dataset.i18n);
+    for (const attr of ['placeholder', 'title', 'aria-label']) {
+      const key = `i18n${attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
+      for (const n of root.querySelectorAll(`[data-i18n-${attr}]`)) n.setAttribute(attr, t(n.dataset[key]));
     }
   }
 
@@ -161,8 +173,8 @@
       const head = el('div', 'pg-row-head');
       head.append(
         el('span', 'pg-lang', langName(item.code)),
-        iconButton('speak', 'Озвучить', () => speak(item.text, item.code)),
-        iconButton('copy', 'Копировать', (b) => copy(item.text, b)),
+        iconButton('speak', t('speak'), () => speak(item.text, item.code)),
+        iconButton('copy', t('copy'), (b) => copy(item.text, b)),
       );
       row.append(head, el('div', 'pg-text', item.text || '—'));
       if (item.alts?.length) {
@@ -178,10 +190,10 @@
   function renderError(container, res, onSetup) {
     container.replaceChildren();
     const box = el('div', 'pg-error');
-    box.append(el('div', 'pg-error-title', res.error || 'Ошибка перевода'));
+    box.append(el('div', 'pg-error-title', res.error || t('errTranslation')));
     if (res.hint) box.append(el('div', 'pg-error-hint', res.hint));
     if (res.needsSetup && onSetup) {
-      const b = el('button', 'pg-link-btn', 'Открыть настройки');
+      const b = el('button', 'pg-link-btn', t('openSettings'));
       b.type = 'button';
       b.addEventListener('click', onSetup);
       box.append(b);
@@ -189,5 +201,5 @@
     container.append(box);
   }
 
-  globalThis.PolyUI = { CSS, ICONS, langName, renderLoading, renderResult, renderError, iconButton };
+  globalThis.PolyUI = { CSS, ICONS, t, localize, langName, renderLoading, renderResult, renderError, iconButton };
 })();

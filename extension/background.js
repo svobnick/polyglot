@@ -2,6 +2,7 @@ import { loadSettings, loadKeys, langName } from './shared/settings.js';
 import { complete, listModels, ProviderError } from './shared/providers.js';
 
 const MAX_CHARS = 5000;
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String));
 const CACHE_LIMIT = 200;
 const cache = new Map();
 
@@ -31,11 +32,11 @@ export function parseReply(raw) {
   let s = String(raw).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
   const start = s.indexOf('{');
   const end = s.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new ProviderError('Модель ответила не в формате JSON.', { hint: 'Попробуйте другую модель.' });
+  if (start === -1 || end <= start) throw new ProviderError(t('errNotJson'), { hint: t('hintOtherModel') });
   try {
     return JSON.parse(s.slice(start, end + 1));
   } catch {
-    throw new ProviderError('Модель вернула испорченный JSON.', { hint: 'Попробуйте ещё раз или выберите другую модель.' });
+    throw new ProviderError(t('errBadJson'), { hint: t('hintRetry') });
   }
 }
 
@@ -45,7 +46,7 @@ const base = (code) => String(code || '').toLowerCase().split(/[-_]/)[0];
 
 async function translate(text) {
   text = String(text || '').trim();
-  if (!text) throw new ProviderError('Пустой текст.');
+  if (!text) throw new ProviderError(t('errNoText'));
   if (text.length > MAX_CHARS) text = text.slice(0, MAX_CHARS);
 
   const settings = await loadSettings();
@@ -116,7 +117,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.contextMenus.create({
     id: 'polyglot-translate',
-    title: 'Перевести «%s»',
+    title: t('contextMenu'),
     contexts: ['selection'],
   });
   if (details.reason === 'install') chrome.runtime.openOptionsPage();
