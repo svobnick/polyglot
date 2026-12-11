@@ -1,0 +1,11 @@
+{
+  "name": "polyglot-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "python3 mock_llm.py 8765 & PID=$!; sleep 1; rm -f requests.log; node run.mjs; STATUS=$?; kill $PID; exit $STATUS"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

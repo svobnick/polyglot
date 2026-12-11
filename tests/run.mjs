@@ -1,0 +1,137 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const EXT = path.resolve(HERE, '..', 'extension');
+const OUT = path.join(HERE, 'shots') + '/';
+const PORT = 8765;
+const BASE = `http://127.0.0.1:${PORT}`;
+fs.mkdirSync(OUT, { recursive: true });
+
+const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'polyglot-e2e-')), {
+  executablePath: process.env.CHROME_PATH || `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1217/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`,
+  headless: true,
+  args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
+  viewport: { width: 900, height: 700 },
+});
+const errors = [];
+ctx.on('weberror', (e) => errors.push(String(e.error())));
+
+let [sw] = ctx.serviceWorkers();
+if (!sw) sw = await ctx.waitForEvent('serviceworker');
+const id = sw.url().split('/')[2];
+console.log('extension id', id);
+sw.on('console', (m) => console.log('[sw]', m.text()));
+
+const setSettings = (s, keys = {}) =>
+  sw.evaluate(async ([s, keys]) => {
+    await chrome.storage.sync.set({ settings: s });
+    await chrome.storage.local.set({ keys });
+  }, [s, keys]);
+
+const base = {
+  provider: 'custom',
+  customBaseUrl: `${BASE}/v1`,
+  models: { gemini: 'gemini-2.5-flash-lite', openai: 'gpt-4.1-mini', anthropic: 'claude-haiku-5-5', custom: 'mock-1' },
+  targetLangs: ['ru', 'de', 'en'],
+  hideSourceLang: true,
+  dictionary: true,
+  trigger: 'icon',
+};
+await setSettings(base);
+
+// close the auto-opened options tab
+for (const p of ctx.pages()) if (p.url().includes('options.html')) await p.close();
+
+const page = await ctx.newPage();
+page.on('console', (m) => m.type() === 'error' && errors.push('[page] ' + m.text()));
+await page.goto(BASE + '/');
+await page.waitForTimeout(500);
+
+async function selRect() {
+  return page.evaluate(() => {
+    const r = getSelection().getRangeAt(0);
+    const rs = r.getClientRects();
+    const last = rs[rs.length - 1];
+    return { right: last.right, bottom: last.bottom };
+  });
+}
+
+// 1) sentence -> fab -> bubble
+await page.click('#p1', { clickCount: 3 });
+await page.waitForTimeout(200);
+await page.screenshot({ path: OUT + '1-fab.png' });
+let r = await selRect();
+await page.mouse.click(r.right + 4 + 14, r.bottom + 6 + 14);
+await page.waitForTimeout(800);
+await page.screenshot({ path: OUT + '2-bubble-sentence.png' });
+
+// 2) single word -> alternatives
+await page.mouse.click(10, 10);
+await page.dblclick('#w');
+await page.waitForTimeout(200);
+r = await selRect();
+await page.mouse.click(Math.min(r.right + 18, 900 - 18), r.bottom + 20);
+await page.waitForTimeout(800);
+await page.screenshot({ path: OUT + '3-bubble-word.png' });
+
+// 3) instant mode + error state (gemini without key)
+await page.keyboard.press('Escape');
+await setSettings({ ...base, provider: 'gemini', trigger: 'instant' });
+await page.waitForTimeout(200);
+await page.mouse.click(10, 10);
+await page.click('#p1', { clickCount: 3 });
+await page.waitForTimeout(800);
+await page.screenshot({ path: OUT + '4-error-instant.png' });
+await setSettings(base);
+
+// 4) dark mode bubble
+await page.emulateMedia({ colorScheme: 'dark' });
+await page.mouse.click(10, 10);
+await page.click('#p1', { clickCount: 3 });
+await page.waitForTimeout(200);
+r = await selRect();
+await page.mouse.click(r.right + 18, r.bottom + 20);
+await page.waitForTimeout(800);
+await page.screenshot({ path: OUT + '5-dark.png' });
+await page.emulateMedia({ colorScheme: 'light' });
+
+// 5) popup as a tab
+const popup = await ctx.newPage();
+popup.on('console', (m) => m.type() === 'error' && errors.push('[popup] ' + m.text()));
+await popup.setViewportSize({ width: 380, height: 520 });
+await popup.goto(`chrome-extension://${id}/popup.html`);
+await popup.fill('#input', 'The quick brown fox jumps over the lazy dog.');
+await popup.keyboard.press('Meta+Enter');
+await popup.waitForTimeout(800);
+await popup.screenshot({ path: OUT + '6-popup.png' });
+
+// 6) options page: list models + test
+const opt = await ctx.newPage();
+opt.on('console', (m) => m.type() === 'error' && errors.push('[options] ' + m.text()));
+await opt.setViewportSize({ width: 800, height: 1300 });
+await opt.goto(`chrome-extension://${id}/options.html`);
+await opt.waitForTimeout(300);
+await opt.click('#loadModels');
+await opt.waitForTimeout(600);
+const models = await opt.$$eval('#modelList option', (os) => os.map((o) => o.value));
+await opt.click('#test');
+await opt.waitForTimeout(800);
+await opt.screenshot({ path: OUT + '7-options.png', fullPage: true });
+const statusText = await opt.textContent('#status');
+// add a language through the UI
+await opt.selectOption('#langAdd', 'es');
+await opt.click('#langAddBtn');
+await opt.waitForTimeout(200);
+const langs = await sw.evaluate(async () => (await chrome.storage.sync.get('settings')).settings.targetLangs);
+
+console.log('models:', models);
+console.log('test status:', JSON.stringify(statusText));
+console.log('langs after add:', langs);
+console.log('requests to mock:', fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').length);
+console.log('errors:', errors);
+await ctx.close();
