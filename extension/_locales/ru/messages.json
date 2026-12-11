@@ -128,14 +128,6 @@
   "errNoResponse": {
     "message": "Нет ответа от расширения."
   },
-  "sourceLang": {
-    "message": "Оригинал: $ARG1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "translationTitle": {
     "message": "Перевод"
   },

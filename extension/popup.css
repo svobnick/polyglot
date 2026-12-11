@@ -33,3 +33,5 @@ kbd {
 @media (prefers-color-scheme: dark) { kbd { background: rgba(0, 0, 0, .14); } }
 
 .out { border-top: 1px solid var(--pg-line); max-height: 380px; overflow-y: auto; }
+form[hidden] + .out { border-top: 0; max-height: 520px; }
+[hidden] { display: none !important; }

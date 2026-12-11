@@ -128,14 +128,6 @@
   "errNoResponse": {
     "message": "No answer from the extension."
   },
-  "sourceLang": {
-    "message": "Source: $ARG1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "translationTitle": {
     "message": "Translation"
   },
