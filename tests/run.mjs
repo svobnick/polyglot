@@ -6,8 +6,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const EXT = path.resolve(HERE, '..', 'extension');
-const OUT = path.join(HERE, 'shots') + '/';
+const SRC = path.resolve(HERE, '..', 'extension');
+// LOCALE=ru runs the extension in Russian: Chromium on macOS ignores --lang, so the test loads a
+// copy whose only locale is the one asked for.
+const LOCALE = process.env.LOCALE || 'en';
+const EXT = fs.mkdtempSync(path.join(os.tmpdir(), 'polyglot-ext-'));
+fs.cpSync(SRC, EXT, { recursive: true });
+for (const l of fs.readdirSync(path.join(EXT, '_locales'))) {
+  if (l !== LOCALE) fs.rmSync(path.join(EXT, '_locales', l), { recursive: true });
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
+fs.writeFileSync(path.join(EXT, 'manifest.json'), JSON.stringify({ ...manifest, default_locale: LOCALE }));
+const EXPECT = {
+  en: { check: 'Check', placeholder: 'Type or paste text…' },
+  ru: { check: 'Проверить', placeholder: 'Введите или вставьте текст…' },
+}[LOCALE];
+const OUT = path.join(HERE, 'shots', LOCALE) + '/';
 const PORT = 8765;
 const BASE = `http://127.0.0.1:${PORT}`;
 fs.mkdirSync(OUT, { recursive: true });
@@ -133,5 +147,14 @@ console.log('models:', models);
 console.log('test status:', JSON.stringify(statusText));
 console.log('langs after add:', langs);
 console.log('requests to mock:', fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').length);
+const popupPlaceholder = await popup.getAttribute('#input', 'placeholder');
+const checkLabel = await opt.textContent('#test');
+if (checkLabel !== EXPECT.check) errors.push(`options "Check" button reads ${JSON.stringify(checkLabel)}`);
+if (popupPlaceholder !== EXPECT.placeholder) errors.push(`popup placeholder reads ${JSON.stringify(popupPlaceholder)}`);
+if (models.length !== 2) errors.push('model list did not load');
+if (!langs.includes('es')) errors.push('adding a language did not save');
+console.log('locale:', LOCALE);
 console.log('errors:', errors);
 await ctx.close();
+fs.rmSync(EXT, { recursive: true });
+process.exitCode = errors.length ? 1 : 0;
