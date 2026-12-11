@@ -14,7 +14,9 @@ language at once — the old Google Translate bubble, with your own model behind
 - Listen and copy buttons on every translation.
 - Context menu "Translate «…»" and the `Alt+Shift+T` shortcut.
 - The toolbar popup translates typed text, and picks up the page selection by itself.
-- The interface is in English and Russian, following the browser's language.
+- The interface follows the browser's language: English, Russian, German, French, Spanish,
+  Italian, Portuguese, Dutch, Polish, Turkish, Swedish, Danish, Norwegian, Finnish, Japanese,
+  Korean and Chinese (simplified and traditional).
 
 ## Providers
 
