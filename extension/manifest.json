@@ -3,6 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Polyglot",
   "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2G5VtmF/5A0A7H74d7+VoklAOwsf7eVl81qP0DcPWyt5+Q2Pd4S7fTxbZ8LekKrX48sNaKuqCtnLdNotUQ2Ae28OhouAO9kAfQ37h4VeFLaemIUSezhcx5Cb/hTqyCtZunL8isGCYh8hcPwccFrMAfVw72gBL69UisBXxA13xEL20SR2godPrZNUDhGgPMlr5rc5Pr32q3xAHSYQxm5+s1juGbSk5MiNCurijwzrD7mspuwNwO0XHuAlkP6c4BQMjYq8mjm6QKnbdGAjr9qGKASCKmPNtLLY4BtEcbRkB+zqh9IlfQ1kdhnjv3UXRXTNqRb0oo+M+4ou27++rh4A+wIDAQAB",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "icons": {
