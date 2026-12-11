@@ -158,7 +158,7 @@
     "message": "Провайдер"
   },
   "providerCustom": {
-    "message": "OpenAI-совместимый"
+    "message": "Другой сервер"
   },
   "tagFree": {
     "message": "бесплатно"
