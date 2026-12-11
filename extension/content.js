@@ -7,7 +7,7 @@
   const t = UI.t;
   const MAX_CHARS = 5000;
   const FAB_SIZE = 28;
-  const BUBBLE_WIDTH = 340;
+  const BUBBLE_WIDTH = 360;
 
   let settings = { trigger: 'icon', targetLangs: ['ru', 'en'] };
   chrome.storage.sync.get('settings').then(({ settings: s }) => Object.assign(settings, s || {}));
@@ -71,24 +71,31 @@
       position: absolute; width: ${FAB_SIZE}px; height: ${FAB_SIZE}px; padding: 0; border-radius: 8px;
       border: 1px solid var(--pg-line); background: var(--pg-bg); color: var(--pg-accent);
       box-shadow: var(--pg-shadow); cursor: pointer; display: grid; place-items: center;
-      animation: pg-in .12s ease-out;
+      transition: background-color .12s var(--pg-ease), transform .12s var(--pg-ease);
+      animation: pg-in .14s var(--pg-ease);
     }
-    .pg-fab:hover { background: var(--pg-accent-soft); }
-    .pg-fab svg { width: 17px; height: 17px; }
+    .pg-fab:hover { background: var(--pg-soft); }
+    .pg-fab:active { transform: scale(.94); }
+    .pg-fab svg { width: 16px; height: 16px; }
     .pg-bubble {
       position: absolute; width: ${BUBBLE_WIDTH}px; max-width: calc(100vw - 16px);
-      background: var(--pg-bg); border: 1px solid var(--pg-line); border-radius: 10px;
-      box-shadow: var(--pg-shadow); overflow: hidden; animation: pg-in .14s ease-out;
+      background: var(--pg-bg); border: 1px solid var(--pg-line); border-radius: 12px;
+      box-shadow: var(--pg-shadow); overflow: hidden; animation: pg-in .16s var(--pg-ease);
       text-align: left; direction: ltr;
     }
-    .pg-head { display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 14px;
-      border-bottom: 1px solid var(--pg-line); background: var(--pg-soft); }
-    .pg-src { flex: 1; font-size: 12px; color: var(--pg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pg-head {
+      display: flex; align-items: center; gap: 0; height: 40px; padding: 0 8px 0 16px;
+      border-bottom: 1px solid var(--pg-line);
+    }
+    .pg-src { flex: 1; font-size: 12px; color: var(--pg-fg2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pg-body { max-height: min(420px, 60vh); overflow-y: auto; overscroll-behavior: contain; }
-    .pg-foot { padding: 4px 14px 6px; font-size: 11px; color: var(--pg-muted); border-top: 1px solid var(--pg-line); }
+    .pg-foot {
+      padding: 8px 16px; font: 11px/16px var(--pg-mono); color: var(--pg-muted);
+      border-top: 1px solid var(--pg-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .pg-foot:empty { display: none; }
     [hidden] { display: none !important; }
-    @keyframes pg-in { from { opacity: 0; transform: translateY(-3px); } }
+    @keyframes pg-in { from { opacity: 0; transform: translateY(-4px); } }
   `;
 
   // ---------- selection ----------

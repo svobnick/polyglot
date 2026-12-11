@@ -3,71 +3,107 @@
 (() => {
   if (globalThis.PolyUI) return;
 
+  // Quiet chrome, bookish content: translations are set like dictionary entries, and each one
+  // carries its language code in a mono margin gutter.
   const CSS = `
     :host, .pg-root {
       --pg-bg: #ffffff;
-      --pg-fg: #1c1f23;
-      --pg-muted: #6b7280;
-      --pg-line: #e6e8eb;
-      --pg-soft: #f4f5f7;
-      --pg-accent: #0f766e;
-      --pg-accent-soft: #e6f4f2;
-      --pg-danger: #b42318;
-      --pg-shadow: 0 8px 28px rgba(15, 23, 42, .16), 0 1px 3px rgba(15, 23, 42, .10);
-      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --pg-soft: #f5f5f3;
+      --pg-fg: #1b1b1a;
+      --pg-fg2: #55555a;
+      --pg-muted: #8b8b90;
+      --pg-line: rgba(27, 27, 26, .09);
+      --pg-accent: #0c6b63;
+      --pg-on-accent: #ffffff;
+      --pg-ring: rgba(12, 107, 99, .14);
+      --pg-danger: #b4321f;
+      --pg-shadow: 0 12px 32px rgba(20, 20, 18, .10), 0 1px 2px rgba(20, 20, 18, .06);
+      --pg-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --pg-serif: "Iowan Old Style", Charter, Georgia, Cambria, "Times New Roman", serif;
+      --pg-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --pg-ease: cubic-bezier(.2, .7, .2, 1);
+      font: 13px/1.45 var(--pg-sans);
       color: var(--pg-fg);
     }
     @media (prefers-color-scheme: dark) {
       :host, .pg-root {
-        --pg-bg: #1f2226;
-        --pg-fg: #e8eaed;
-        --pg-muted: #9aa0a6;
-        --pg-line: #33373d;
-        --pg-soft: #2a2e33;
-        --pg-accent: #4fd1c0;
-        --pg-accent-soft: #1d3a37;
-        --pg-danger: #f97066;
-        --pg-shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+        --pg-bg: #1d1d1f;
+        --pg-soft: #262628;
+        --pg-fg: #ececec;
+        --pg-fg2: #b0b0b5;
+        --pg-muted: #85858b;
+        --pg-line: rgba(236, 236, 236, .10);
+        --pg-accent: #6cbcb2;
+        --pg-on-accent: #0f1e1c;
+        --pg-ring: rgba(108, 188, 178, .2);
+        --pg-danger: #e5806f;
+        --pg-shadow: 0 12px 32px rgba(0, 0, 0, .36), 0 1px 2px rgba(0, 0, 0, .3);
       }
     }
     * { box-sizing: border-box; }
     button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 1px; }
 
     .pg-results { display: flex; flex-direction: column; }
-    .pg-row { padding: 10px 14px; border-top: 1px solid var(--pg-line); }
+    .pg-row {
+      display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline;
+      padding: 12px 8px 12px 16px; border-top: 1px solid var(--pg-line);
+    }
     .pg-row:first-child { border-top: 0; }
-    .pg-row-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-    .pg-lang { font-size: 12px; font-weight: 600; color: var(--pg-accent); flex: 1; min-width: 0;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pg-text { white-space: pre-wrap; word-wrap: break-word; user-select: text; }
-    .pg-alts { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
-    .pg-alt { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--pg-soft); color: var(--pg-muted); }
-    .pg-icon-btn { border: 0; background: transparent; width: 24px; height: 24px; border-radius: 6px;
-      display: inline-grid; place-items: center; cursor: pointer; color: var(--pg-muted); padding: 0; }
+    .pg-code {
+      font: 11px/22px var(--pg-mono); color: var(--pg-muted); cursor: default;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pg-entry { min-width: 0; }
+    .pg-text {
+      font: 15px/22px var(--pg-serif); color: var(--pg-fg);
+      white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+    }
+    .pg-alts { margin-top: 4px; font: 13px/20px var(--pg-serif); color: var(--pg-fg2); user-select: text; }
+    .pg-alts span + span::before { content: " · "; color: var(--pg-muted); }
+    .pg-actions { display: flex; gap: 0; align-self: start; }
+    .pg-actions .pg-icon-btn { color: var(--pg-muted); opacity: .6; }
+    .pg-row:hover .pg-actions .pg-icon-btn, .pg-actions .pg-icon-btn:focus-visible { opacity: 1; }
+
+    .pg-icon-btn {
+      border: 0; background: transparent; width: 24px; height: 24px; border-radius: 6px; padding: 0;
+      display: inline-grid; place-items: center; cursor: pointer; color: var(--pg-fg2);
+      transition: background-color .12s var(--pg-ease), color .12s var(--pg-ease), opacity .12s var(--pg-ease);
+    }
     .pg-icon-btn:hover { background: var(--pg-soft); color: var(--pg-fg); }
-    .pg-icon-btn svg { width: 15px; height: 15px; }
-    .pg-icon-btn.pg-done { color: var(--pg-accent); }
+    .pg-icon-btn:disabled { opacity: .3; cursor: default; background: transparent; }
+    .pg-icon-btn svg { width: 16px; height: 16px; }
+    .pg-icon-btn.pg-done, .pg-actions .pg-icon-btn.pg-done { color: var(--pg-accent); opacity: 1; }
 
-    .pg-skel { height: 12px; border-radius: 4px; background: var(--pg-soft); margin-top: 6px;
-      animation: pg-pulse 1.2s ease-in-out infinite; }
-    .pg-skel.short { width: 55%; }
-    @keyframes pg-pulse { 50% { opacity: .45; } }
+    .pg-skel { height: 12px; border-radius: 4px; background: var(--pg-soft); margin-top: 5px;
+      animation: pg-pulse 1.4s ease-in-out infinite; }
+    .pg-skel.short { width: 55%; margin-top: 8px; }
+    @keyframes pg-pulse { 50% { opacity: .5; } }
 
-    .pg-error { padding: 12px 14px; }
-    .pg-error-title { color: var(--pg-danger); font-weight: 600; }
-    .pg-error-hint { color: var(--pg-muted); margin-top: 4px; font-size: 13px; }
-    .pg-link-btn { margin-top: 8px; border: 1px solid var(--pg-line); background: var(--pg-bg);
-      border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-    .pg-link-btn:hover { border-color: var(--pg-accent); color: var(--pg-accent); }
+    .pg-error { padding: 12px 16px 16px; }
+    .pg-error-title { color: var(--pg-danger); font-weight: 500; }
+    .pg-error-hint { color: var(--pg-fg2); margin-top: 4px; }
+    .pg-link-btn {
+      margin-top: 12px; height: 28px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--pg-line); background: var(--pg-bg); font-weight: 500;
+      transition: background-color .12s var(--pg-ease);
+    }
+    .pg-link-btn:hover { background: var(--pg-soft); }
   `;
 
+  const svg = (paths) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+  // Lucide icons, one size and stroke everywhere.
   const ICONS = {
-    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
-    speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    translate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.8 3.4 3 6 6 7.5M11 5c-.8 3.6-3.3 6.6-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>',
+    copy: svg('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
+    check: svg('<path d="M20 6 9 17l-5-5"/>'),
+    speak: svg('<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>'),
+    gear: svg('<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>'),
+    close: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+    up: svg('<path d="m18 15-6-6-6 6"/>'),
+    down: svg('<path d="m6 9 6 6 6-6"/>'),
+    translate: svg('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
   };
 
   // Language names follow the language of the extension's own messages, not the browser's.
@@ -151,14 +187,21 @@
     }, 1200);
   }
 
+  // The language code in the margin, with the full name on hover.
+  function codeCell(code) {
+    const c = el('span', 'pg-code', code);
+    c.title = langName(code);
+    return c;
+  }
+
   function renderLoading(container, codes) {
     container.replaceChildren();
     const list = el('div', 'pg-results');
     for (const code of codes) {
       const row = el('div', 'pg-row');
-      const head = el('div', 'pg-row-head');
-      head.append(el('span', 'pg-lang', langName(code)));
-      row.append(head, el('div', 'pg-skel'), el('div', 'pg-skel short'));
+      const entry = el('div', 'pg-entry');
+      entry.append(el('div', 'pg-skel'), el('div', 'pg-skel short'));
+      row.append(codeCell(code), entry, el('div', 'pg-actions'));
       list.append(row);
     }
     container.append(list);
@@ -169,19 +212,20 @@
     const list = el('div', 'pg-results');
     for (const item of result.items) {
       const row = el('div', 'pg-row');
-      row.lang = item.code;
-      const head = el('div', 'pg-row-head');
-      head.append(
-        el('span', 'pg-lang', langName(item.code)),
+      const entry = el('div', 'pg-entry');
+      entry.lang = item.code;
+      entry.append(el('div', 'pg-text', item.text || '—'));
+      if (item.alts?.length) {
+        const alts = el('div', 'pg-alts');
+        for (const a of item.alts) alts.append(el('span', null, a));
+        entry.append(alts);
+      }
+      const actions = el('div', 'pg-actions');
+      actions.append(
         iconButton('speak', t('speak'), () => speak(item.text, item.code)),
         iconButton('copy', t('copy'), (b) => copy(item.text, b)),
       );
-      row.append(head, el('div', 'pg-text', item.text || '—'));
-      if (item.alts?.length) {
-        const alts = el('div', 'pg-alts');
-        for (const a of item.alts) alts.append(el('span', 'pg-alt', a));
-        row.append(alts);
-      }
+      row.append(codeCell(item.code), entry, actions);
       list.append(row);
     }
     container.append(list);
