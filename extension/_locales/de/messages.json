@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Text bearbeiten"
+  },
+  "googleSignIn": {
+    "message": "Mit Google anmelden"
+  },
+  "googleSignedIn": {
+    "message": "Angemeldet als $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Abmelden"
+  },
+  "googleOrKey": {
+    "message": "Oder füge unten einen API-Schlüssel ein"
+  },
+  "googleNotConfigured": {
+    "message": "Die Google-Anmeldung ist in diesem Build noch nicht eingerichtet, siehe docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Anmeldung fehlgeschlagen: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Die Google-Anmeldung ist abgelaufen"
+  },
+  "hintGoogleSession": {
+    "message": "Öffne die Einstellungen und melde dich erneut mit Google an."
   }
 }

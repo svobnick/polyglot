@@ -53,7 +53,7 @@ button.primary, button.secondary {
 button.primary { border: 0; background: var(--pg-accent); color: var(--pg-on-accent); }
 button.secondary { border: 1px solid var(--pg-line); background: var(--pg-bg); }
 button.secondary:hover { background: var(--pg-soft); }
-button:disabled { opacity: .6; cursor: default; }
+button:disabled { opacity: .5; cursor: default; }
 
 .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .presets button {
@@ -65,6 +65,13 @@ button:disabled { opacity: .6; cursor: default; }
 
 .status { flex: 1; min-width: 0; font-size: 13px; color: var(--pg-fg2); white-space: pre-wrap; }
 .status.err { color: var(--pg-danger); }
+
+/* Google sign-in for Gemini. */
+.google .row { margin-top: 0; }
+.google .hint { margin: 0; }
+.google .hint.err { color: var(--pg-danger); }
+.who { flex: 1; min-width: 0; color: var(--pg-fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who b { font-weight: 500; color: var(--pg-fg); }
 
 /* Languages: the same margin code as in the bubble. */
 .lang-list { list-style: none; padding: 0; margin: 12px 0 0; border: 1px solid var(--pg-line); border-radius: 8px; }
@@ -83,3 +90,5 @@ kbd {
   font: 11px/16px var(--pg-mono); padding: 0 4px; border: 1px solid var(--pg-line); border-bottom-width: 2px;
   border-radius: 4px; background: var(--pg-bg);
 }
+
+[hidden] { display: none !important; }

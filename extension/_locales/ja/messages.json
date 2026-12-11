@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "テキストを編集"
+  },
+  "googleSignIn": {
+    "message": "Google でログイン"
+  },
+  "googleSignedIn": {
+    "message": "$ARG1$ でログイン中",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "ログアウト"
+  },
+  "googleOrKey": {
+    "message": "または下に API キーを貼り付けてください"
+  },
+  "googleNotConfigured": {
+    "message": "このビルドでは Google ログインがまだ設定されていません。docs/google-sign-in.md を参照してください"
+  },
+  "googleSignInFailed": {
+    "message": "ログインできませんでした: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Google ログインの有効期限が切れました"
+  },
+  "hintGoogleSession": {
+    "message": "設定を開いて、もう一度 Google でログインしてください。"
   }
 }

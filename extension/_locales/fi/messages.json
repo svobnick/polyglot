@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Muokkaa tekstiä"
+  },
+  "googleSignIn": {
+    "message": "Kirjaudu Googlella"
+  },
+  "googleSignedIn": {
+    "message": "Kirjautunut: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Kirjaudu ulos"
+  },
+  "googleOrKey": {
+    "message": "Tai liitä API-avain alle"
+  },
+  "googleNotConfigured": {
+    "message": "Google-kirjautumista ei ole vielä määritetty tähän versioon, katso docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Kirjautuminen epäonnistui: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Google-kirjautuminen on vanhentunut"
+  },
+  "hintGoogleSession": {
+    "message": "Avaa asetukset ja kirjaudu uudelleen Googlella."
   }
 }

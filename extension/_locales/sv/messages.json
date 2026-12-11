@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Redigera texten"
+  },
+  "googleSignIn": {
+    "message": "Logga in med Google"
+  },
+  "googleSignedIn": {
+    "message": "Inloggad som $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Logga ut"
+  },
+  "googleOrKey": {
+    "message": "Eller klistra in en API-nyckel nedan"
+  },
+  "googleNotConfigured": {
+    "message": "Inloggning med Google är inte konfigurerad i den här versionen än, se docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Det gick inte att logga in: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Google-inloggningen har gått ut"
+  },
+  "hintGoogleSession": {
+    "message": "Öppna inställningarna och logga in med Google igen."
   }
 }

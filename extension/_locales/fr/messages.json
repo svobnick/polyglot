@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Modifier le texte"
+  },
+  "googleSignIn": {
+    "message": "Se connecter avec Google"
+  },
+  "googleSignedIn": {
+    "message": "Connecté en tant que $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Se déconnecter"
+  },
+  "googleOrKey": {
+    "message": "Ou collez une clé API ci-dessous"
+  },
+  "googleNotConfigured": {
+    "message": "La connexion Google n’est pas encore configurée dans cette version, voir docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Connexion impossible : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "La connexion Google a expiré"
+  },
+  "hintGoogleSession": {
+    "message": "Ouvrez les paramètres et reconnectez-vous avec Google."
   }
 }

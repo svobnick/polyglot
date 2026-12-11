@@ -1,4 +1,5 @@
 import { PROVIDERS, loadSettings, saveSettings, loadKeys, saveKeys } from './shared/settings.js';
+import { isConfigured, loadSession, signIn, signOut } from './shared/google-auth.js';
 
 const UI = globalThis.PolyUI;
 const t = UI.t;
@@ -84,7 +85,52 @@ function renderProviderFields() {
   $('model').placeholder = id === 'custom' ? t('modelExample') : p.defaultModel;
   $('modelList').replaceChildren();
   status('');
+  renderGoogle();
 }
+
+// ---------- Google sign-in (Gemini only) ----------
+
+async function renderGoogle() {
+  const gemini = settings.provider === 'gemini';
+  $('googleBlock').hidden = !gemini;
+  const session = gemini ? await loadSession() : null;
+  $('googleOut').hidden = !!session;
+  $('googleIn').hidden = !session;
+  $('keyField').hidden = !!session;
+  if (session) {
+    const who = $('googleWho');
+    who.replaceChildren();
+    const [before, after] = t('googleSignedIn', '{email}').split('{email}');
+    const b = document.createElement('b');
+    b.textContent = session.email || 'Google';
+    who.append(before, b, after ?? '');
+    return;
+  }
+  $('googleSignIn').disabled = !isConfigured();
+  $('googleNote').textContent = isConfigured() ? t('googleOrKey') : t('googleNotConfigured');
+  $('googleNote').classList.remove('err');
+}
+
+$('googleSignIn').addEventListener('click', async () => {
+  $('googleSignIn').disabled = true;
+  let failure = '';
+  try {
+    await signIn();
+  } catch (e) {
+    // Closing Google's window is not an error worth showing.
+    if (!/cancel|closed|did not approve/i.test(e.message)) failure = t('googleSignInFailed', e.message);
+  }
+  await renderGoogle();
+  if (failure) {
+    $('googleNote').textContent = failure;
+    $('googleNote').classList.add('err');
+  }
+});
+
+$('googleSignOut').addEventListener('click', async () => {
+  await signOut();
+  renderGoogle();
+});
 
 function keyUrlForCustom() {
   const u = settings.customBaseUrl || '';

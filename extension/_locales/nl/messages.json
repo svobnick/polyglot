@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Tekst bewerken"
+  },
+  "googleSignIn": {
+    "message": "Inloggen met Google"
+  },
+  "googleSignedIn": {
+    "message": "Ingelogd als $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Uitloggen"
+  },
+  "googleOrKey": {
+    "message": "Of plak hieronder een API-sleutel"
+  },
+  "googleNotConfigured": {
+    "message": "Inloggen met Google is in deze versie nog niet ingesteld, zie docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Inloggen mislukt: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "De Google-login is verlopen"
+  },
+  "hintGoogleSession": {
+    "message": "Open de instellingen en log opnieuw in met Google."
   }
 }

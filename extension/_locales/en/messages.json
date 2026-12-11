@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Edit the text"
+  },
+  "googleSignIn": {
+    "message": "Sign in with Google"
+  },
+  "googleSignedIn": {
+    "message": "Signed in as $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Sign out"
+  },
+  "googleOrKey": {
+    "message": "Or paste an API key below"
+  },
+  "googleNotConfigured": {
+    "message": "Google sign-in is not set up in this build yet, see docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Could not sign in: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "The Google sign-in has expired"
+  },
+  "hintGoogleSession": {
+    "message": "Open the settings and sign in with Google again."
   }
 }

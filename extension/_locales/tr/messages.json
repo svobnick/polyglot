@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Metni düzenle"
+  },
+  "googleSignIn": {
+    "message": "Google ile oturum aç"
+  },
+  "googleSignedIn": {
+    "message": "$ARG1$ olarak oturum açıldı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Oturumu kapat"
+  },
+  "googleOrKey": {
+    "message": "Ya da aşağıya bir API anahtarı yapıştırın"
+  },
+  "googleNotConfigured": {
+    "message": "Google ile oturum açma bu sürümde henüz ayarlanmadı, bkz. docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Oturum açılamadı: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Google oturumunun süresi doldu"
+  },
+  "hintGoogleSession": {
+    "message": "Ayarları açın ve Google ile yeniden oturum açın."
   }
 }

@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Изменить текст"
+  },
+  "googleSignIn": {
+    "message": "Войти через Google"
+  },
+  "googleSignedIn": {
+    "message": "Вы вошли как $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Выйти"
+  },
+  "googleOrKey": {
+    "message": "Или вставьте API-ключ ниже"
+  },
+  "googleNotConfigured": {
+    "message": "Вход через Google в этой сборке ещё не настроен, см. docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Не удалось войти: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Вход через Google истёк"
+  },
+  "hintGoogleSession": {
+    "message": "Откройте настройки и снова войдите через Google."
   }
 }

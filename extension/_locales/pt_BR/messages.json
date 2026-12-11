@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Editar o texto"
+  },
+  "googleSignIn": {
+    "message": "Entrar com o Google"
+  },
+  "googleSignedIn": {
+    "message": "Conectado como $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Sair"
+  },
+  "googleOrKey": {
+    "message": "Ou cole uma chave de API abaixo"
+  },
+  "googleNotConfigured": {
+    "message": "O login com o Google ainda não está configurado nesta versão, veja docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Não foi possível entrar: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "O login com o Google expirou"
+  },
+  "hintGoogleSession": {
+    "message": "Abra as configurações e entre com o Google de novo."
   }
 }

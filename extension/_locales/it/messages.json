@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Modifica il testo"
+  },
+  "googleSignIn": {
+    "message": "Accedi con Google"
+  },
+  "googleSignedIn": {
+    "message": "Accesso effettuato come $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Esci"
+  },
+  "googleOrKey": {
+    "message": "Oppure incolla una chiave API qui sotto"
+  },
+  "googleNotConfigured": {
+    "message": "L’accesso con Google non è ancora configurato in questa versione, vedi docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Accesso non riuscito: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "L’accesso con Google è scaduto"
+  },
+  "hintGoogleSession": {
+    "message": "Apri le impostazioni e accedi di nuovo con Google."
   }
 }

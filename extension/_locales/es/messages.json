@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Editar el texto"
+  },
+  "googleSignIn": {
+    "message": "Iniciar sesión con Google"
+  },
+  "googleSignedIn": {
+    "message": "Sesión iniciada como $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Cerrar sesión"
+  },
+  "googleOrKey": {
+    "message": "O pega una clave de API abajo"
+  },
+  "googleNotConfigured": {
+    "message": "El inicio de sesión con Google aún no está configurado en esta versión, consulta docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "No se pudo iniciar sesión: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "La sesión de Google ha caducado"
+  },
+  "hintGoogleSession": {
+    "message": "Abre los ajustes y vuelve a iniciar sesión con Google."
   }
 }

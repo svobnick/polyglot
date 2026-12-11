@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Edytuj tekst"
+  },
+  "googleSignIn": {
+    "message": "Zaloguj się przez Google"
+  },
+  "googleSignedIn": {
+    "message": "Zalogowano jako $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Wyloguj"
+  },
+  "googleOrKey": {
+    "message": "Albo wklej poniżej klucz API"
+  },
+  "googleNotConfigured": {
+    "message": "Logowanie przez Google nie jest jeszcze skonfigurowane w tej wersji, zobacz docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Nie udało się zalogować: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Logowanie przez Google wygasło"
+  },
+  "hintGoogleSession": {
+    "message": "Otwórz ustawienia i zaloguj się ponownie przez Google."
   }
 }

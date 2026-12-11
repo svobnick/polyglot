@@ -295,5 +295,39 @@
   },
   "editText": {
     "message": "Redigér teksten"
+  },
+  "googleSignIn": {
+    "message": "Log ind med Google"
+  },
+  "googleSignedIn": {
+    "message": "Logget ind som $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Log ud"
+  },
+  "googleOrKey": {
+    "message": "Eller indsæt en API-nøgle nedenfor"
+  },
+  "googleNotConfigured": {
+    "message": "Login med Google er endnu ikke sat op i denne version, se docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Kunne ikke logge ind: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "Google-login er udløbet"
+  },
+  "hintGoogleSession": {
+    "message": "Åbn indstillingerne, og log ind med Google igen."
   }
 }
