@@ -22,7 +22,7 @@ language at once — the old Google Translate bubble, with your own model behind
 
 | Provider | Price | Key |
 |---|---|---|
-| Google Gemini | free tier | https://aistudio.google.com/apikey |
+| Google Gemini | free tier | https://aistudio.google.com/apikey, or "Sign in with Google" ([setup](docs/google-sign-in.md)) |
 | OpenRouter | free `:free` models | https://openrouter.ai/keys |
 | Groq | free tier | https://console.groq.com/keys |
 | Ollama, LM Studio | local, no key | — |
@@ -30,7 +30,7 @@ language at once — the old Google Translate bubble, with your own model behind
 | Anthropic | paid API | https://console.anthropic.com/settings/keys |
 
 A ChatGPT or Claude subscription (free or paid) does not include an API key; the API is a separate
-product. The easiest free option is Gemini.
+product, and their sites cannot be used by an extension. The easiest free option is Gemini.
 
 Ollama answers the extension only when started as
 `OLLAMA_ORIGINS="chrome-extension://*" ollama serve`.
