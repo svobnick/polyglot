@@ -205,8 +205,9 @@
 
   // ---------- translate ----------
 
-  async function openBubble(text, anchor) {
+  async function openBubble(text, anchor, source = '') {
     ensureHost();
+    const scrolled = { x: sx(), y: sy() };
     fab.hidden = true;
     const id = ++requestId;
     srcLabel.textContent = t('translating');
@@ -217,7 +218,7 @@
 
     let res;
     try {
-      res = await chrome.runtime.sendMessage({ type: 'translate', text });
+      res = await chrome.runtime.sendMessage({ type: 'translate', text, source });
     } catch (e) {
       res = { ok: false, error: t('errExtensionUpdated'), hint: t('hintReloadPage') };
     }
@@ -225,9 +226,18 @@
     if (!res) res = { ok: false, error: t('errNoResponse') };
 
     if (res.ok) {
-      srcLabel.textContent = res.source ? t('sourceLang', UI.langName(res.source)) : t('translationTitle');
+      srcLabel.textContent = t('translationTitle');
       footer.textContent = res.model || '';
-      UI.renderResult(body, res);
+      UI.renderResult(body, res, {
+        clamp: true,
+        // Same place on the page even if it was scrolled since.
+        onSource: (code) => {
+          const dx = scrolled.x - sx();
+          const dy = scrolled.y - sy();
+          const a = { left: anchor.left + dx, right: anchor.right + dx, top: anchor.top + dy, bottom: anchor.bottom + dy };
+          openBubble(text, a, code);
+        },
+      });
     } else {
       srcLabel.textContent = t('failed');
       UI.renderError(body, res, () => chrome.runtime.sendMessage({ type: 'open-options' }));

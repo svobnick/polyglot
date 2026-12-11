@@ -292,5 +292,16 @@
   },
   "change": {
     "message": "Изменить"
+  },
+  "sourceLangPick": {
+    "message": "Язык оригинала: $ARG1$. Выберите другой, если он определён неверно",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Изменить текст"
   }
 }

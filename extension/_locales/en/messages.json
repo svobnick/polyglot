@@ -292,5 +292,16 @@
   },
   "change": {
     "message": "Change"
+  },
+  "sourceLangPick": {
+    "message": "Source language: $ARG1$. Pick another one if it was detected wrong",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Edit the text"
   }
 }

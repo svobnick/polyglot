@@ -61,6 +61,14 @@
     }
     .pg-alts { margin-top: 4px; font: 13px/20px var(--pg-serif); color: var(--pg-fg2); user-select: text; }
     .pg-alts span + span::before { content: " · "; color: var(--pg-muted); }
+    .pg-roman { margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--pg-muted); user-select: text; }
+    .pg-orig .pg-text { color: var(--pg-fg2); }
+    .pg-clamp .pg-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pg-pick { position: relative; display: inline-flex; align-items: center; gap: 2px; max-width: 100%;
+      color: var(--pg-fg2); border-radius: 4px; transition: color .12s var(--pg-ease); }
+    .pg-pick svg { flex: none; width: 10px; height: 10px; }
+    .pg-pick:hover, .pg-pick:focus-within { color: var(--pg-accent); }
+    .pg-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 13px; }
     .pg-actions { display: flex; gap: 0; align-self: start; }
     .pg-actions .pg-icon-btn { color: var(--pg-muted); opacity: .6; }
     .pg-row:hover .pg-actions .pg-icon-btn, .pg-actions .pg-icon-btn:focus-visible { opacity: 1; }
@@ -101,6 +109,8 @@
     speak: svg('<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>'),
     gear: svg('<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>'),
     close: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+    edit: svg('<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>'),
+    chevron: svg('<path d="m6 9 6 6 6-6"/>'),
     up: svg('<path d="m18 15-6-6-6 6"/>'),
     down: svg('<path d="m6 9 6 6 6-6"/>'),
     translate: svg('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
@@ -244,24 +254,62 @@
     container.append(list);
   }
 
-  function renderResult(container, result) {
+  function entryCell(code, text, alts, roman) {
+    const entry = el('div', 'pg-entry');
+    if (code) entry.lang = code;
+    entry.append(el('div', 'pg-text', text || '—'));
+    if (roman) entry.append(el('div', 'pg-roman', roman));
+    if (alts?.length) {
+      const box = el('div', 'pg-alts');
+      for (const a of alts) box.append(el('span', null, a));
+      entry.append(box);
+    }
+    return entry;
+  }
+
+  // The source language in the margin, as a picker: the model may guess it wrong.
+  function sourcePicker(code, onSource) {
+    const pick = el('label', 'pg-code pg-pick');
+    pick.title = t('sourceLangPick', code ? langName(code) : '?');
+    const label = el('span', null, code || '?');
+    pick.append(label);
+    pick.insertAdjacentHTML('beforeend', ICONS.chevron);
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', pick.title);
+    const codes = LANGUAGE_CODES.includes(code) || !code ? LANGUAGE_CODES : [code, ...LANGUAGE_CODES];
+    const options = codes.map((c) => ({ c, n: langName(c) })).sort((a, b) => a.n.localeCompare(b.n));
+    if (!code) select.append(new Option('?', '', true, true));
+    for (const { c, n } of options) select.append(new Option(`${n} (${c})`, c, false, c === code));
+    select.addEventListener('change', () => select.value && onSource(select.value));
+    pick.append(select);
+    return pick;
+  }
+
+  // opts: onSource(code) re-translates from another source language, onEdit() returns to the
+  // input, clamp shortens a long original to two lines.
+  function renderResult(container, result, opts = {}) {
     container.replaceChildren();
     const list = el('div', 'pg-results');
+
+    const orig = result.original;
+    if (orig?.text) {
+      const row = el('div', `pg-row pg-orig${opts.clamp ? ' pg-clamp' : ''}`);
+      const code = opts.onSource ? sourcePicker(result.source, opts.onSource) : codeCell(result.source || '?');
+      const actions = el('div', 'pg-actions');
+      const say = result.source && speakButton(orig.text, result.source);
+      if (say) actions.append(say);
+      if (opts.onEdit) actions.append(iconButton('edit', t('editText'), opts.onEdit));
+      row.append(code, entryCell(result.source, orig.text, null, orig.roman), actions);
+      list.append(row);
+    }
+
     for (const item of result.items) {
       const row = el('div', 'pg-row');
-      const entry = el('div', 'pg-entry');
-      entry.lang = item.code;
-      entry.append(el('div', 'pg-text', item.text || '—'));
-      if (item.alts?.length) {
-        const alts = el('div', 'pg-alts');
-        for (const a of item.alts) alts.append(el('span', null, a));
-        entry.append(alts);
-      }
       const actions = el('div', 'pg-actions');
       const say = speakButton(item.text, item.code);
       if (say) actions.append(say);
       actions.append(iconButton('copy', t('copy'), (b) => copy(item.text, b)));
-      row.append(codeCell(item.code), entry, actions);
+      row.append(codeCell(item.code), entryCell(item.code, item.text, item.alts, item.roman), actions);
       list.append(row);
     }
     container.append(list);
