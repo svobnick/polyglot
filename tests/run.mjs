@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HERE, '..', 'extension');
-// LOCALE=ru runs the extension in Russian: Chromium on macOS ignores --lang, so the test loads a
+// LOCALE=ru runs the extension in Russian (any locale folder works; en and ru also check a few labels): Chromium on macOS ignores --lang, so the test loads a
 // copy whose only locale is the one asked for.
 const LOCALE = process.env.LOCALE || 'en';
 const EXT = fs.mkdtempSync(path.join(os.tmpdir(), 'polyglot-ext-'));
@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(EXT, 'manifest.json'), JSON.stringify({ ...manifest, 
 const EXPECT = {
   en: { check: 'Check', placeholder: 'Type or paste text…' },
   ru: { check: 'Проверить', placeholder: 'Введите или вставьте текст…' },
-}[LOCALE];
+}[LOCALE] || {};
 const OUT = path.join(HERE, 'shots', LOCALE) + '/';
 const PORT = 8765;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -162,8 +162,8 @@ console.log('langs after add:', langs);
 console.log('requests to mock:', fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').length);
 const popupPlaceholder = await popup.getAttribute('#input', 'placeholder');
 const checkLabel = await opt.textContent('#test');
-if (checkLabel !== EXPECT.check) errors.push(`options "Check" button reads ${JSON.stringify(checkLabel)}`);
-if (popupPlaceholder !== EXPECT.placeholder) errors.push(`popup placeholder reads ${JSON.stringify(popupPlaceholder)}`);
+if (EXPECT.check && checkLabel !== EXPECT.check) errors.push(`options "Check" button reads ${JSON.stringify(checkLabel)}`);
+if (EXPECT.placeholder && popupPlaceholder !== EXPECT.placeholder) errors.push(`popup placeholder reads ${JSON.stringify(popupPlaceholder)}`);
 if (models.length !== 2) errors.push('model list did not load');
 if (!langs.includes('es')) errors.push('adding a language did not save');
 console.log('locale:', LOCALE);
