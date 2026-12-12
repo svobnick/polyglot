@@ -95,6 +95,11 @@ async function openaiLike({ baseUrl, model, key, system, user, json }) {
   return text;
 }
 
+// Current Claude models think before answering by default, and Opus 5.5 and Fable cannot turn it
+// off: a few words then take tens of seconds. Low effort keeps the reply quick. Older models
+// (Sonnet 4.5, Haiku 4.5 and before) reject the field, and they do not think unless asked.
+const EFFORT_MODELS = /claude-(opus-4-[5-9]|sonnet-4-[6-9]|(opus|sonnet|haiku)-[5-9]|fable|mythos)/;
+
 async function anthropic({ model, key, system, user }) {
   const data = await request('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -106,7 +111,8 @@ async function anthropic({ model, key, system, user }) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: 4096,
+      max_tokens: 8192, // thinking counts toward it
+      ...(EFFORT_MODELS.test(model) ? { output_config: { effort: 'low' } } : {}),
       system,
       messages: [{ role: 'user', content: user }],
     }),
