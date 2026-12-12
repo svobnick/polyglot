@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "其他模型…"
+  },
+  "historyTitle": {
+    "message": "Polyglot 历史记录"
+  },
+  "historyHeading": {
+    "message": "历史记录"
+  },
+  "historySearch": {
+    "message": "搜索"
+  },
+  "historyClear": {
+    "message": "清除历史记录"
+  },
+  "historyClearConfirm": {
+    "message": "要删除所有已保存的翻译吗？此操作无法撤销。"
+  },
+  "historyEmpty": {
+    "message": "你的翻译会显示在这里"
+  },
+  "historyNothingFound": {
+    "message": "未找到结果"
+  },
+  "historyDelete": {
+    "message": "删除"
   }
 }

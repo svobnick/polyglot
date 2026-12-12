@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Annan modell…"
+  },
+  "historyTitle": {
+    "message": "Polyglot-historik"
+  },
+  "historyHeading": {
+    "message": "historik"
+  },
+  "historySearch": {
+    "message": "Sök"
+  },
+  "historyClear": {
+    "message": "Rensa historik"
+  },
+  "historyClearConfirm": {
+    "message": "Radera alla sparade översättningar? Det går inte att ångra."
+  },
+  "historyEmpty": {
+    "message": "Dina översättningar visas här"
+  },
+  "historyNothingFound": {
+    "message": "Inget hittades"
+  },
+  "historyDelete": {
+    "message": "Radera"
   }
 }

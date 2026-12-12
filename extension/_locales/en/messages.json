@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Other model…"
+  },
+  "historyTitle": {
+    "message": "Polyglot history"
+  },
+  "historyHeading": {
+    "message": "history"
+  },
+  "historySearch": {
+    "message": "Search"
+  },
+  "historyClear": {
+    "message": "Clear history"
+  },
+  "historyClearConfirm": {
+    "message": "Delete every saved translation? This cannot be undone."
+  },
+  "historyEmpty": {
+    "message": "Your translations will appear here"
+  },
+  "historyNothingFound": {
+    "message": "Nothing found"
+  },
+  "historyDelete": {
+    "message": "Delete"
   }
 }

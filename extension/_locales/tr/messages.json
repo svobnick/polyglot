@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Başka bir model…"
+  },
+  "historyTitle": {
+    "message": "Polyglot geçmişi"
+  },
+  "historyHeading": {
+    "message": "geçmiş"
+  },
+  "historySearch": {
+    "message": "Ara"
+  },
+  "historyClear": {
+    "message": "Geçmişi temizle"
+  },
+  "historyClearConfirm": {
+    "message": "Kaydedilen tüm çeviriler silinsin mi? Bu işlem geri alınamaz."
+  },
+  "historyEmpty": {
+    "message": "Çevirileriniz burada görünecek"
+  },
+  "historyNothingFound": {
+    "message": "Hiçbir şey bulunamadı"
+  },
+  "historyDelete": {
+    "message": "Sil"
   }
 }

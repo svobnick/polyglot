@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Autre modèle…"
+  },
+  "historyTitle": {
+    "message": "Historique Polyglot"
+  },
+  "historyHeading": {
+    "message": "historique"
+  },
+  "historySearch": {
+    "message": "Rechercher"
+  },
+  "historyClear": {
+    "message": "Effacer l’historique"
+  },
+  "historyClearConfirm": {
+    "message": "Supprimer toutes les traductions enregistrées ? Cette action est irréversible."
+  },
+  "historyEmpty": {
+    "message": "Vos traductions apparaîtront ici"
+  },
+  "historyNothingFound": {
+    "message": "Aucun résultat"
+  },
+  "historyDelete": {
+    "message": "Supprimer"
   }
 }

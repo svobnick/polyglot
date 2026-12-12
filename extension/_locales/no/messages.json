@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Annen modell…"
+  },
+  "historyTitle": {
+    "message": "Polyglot-historikk"
+  },
+  "historyHeading": {
+    "message": "historikk"
+  },
+  "historySearch": {
+    "message": "Søk"
+  },
+  "historyClear": {
+    "message": "Tøm historikken"
+  },
+  "historyClearConfirm": {
+    "message": "Slette alle lagrede oversettelser? Dette kan ikke angres."
+  },
+  "historyEmpty": {
+    "message": "Oversettelsene dine vises her"
+  },
+  "historyNothingFound": {
+    "message": "Fant ingenting"
+  },
+  "historyDelete": {
+    "message": "Slett"
   }
 }

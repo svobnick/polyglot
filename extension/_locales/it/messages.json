@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Altro modello…"
+  },
+  "historyTitle": {
+    "message": "Cronologia di Polyglot"
+  },
+  "historyHeading": {
+    "message": "cronologia"
+  },
+  "historySearch": {
+    "message": "Cerca"
+  },
+  "historyClear": {
+    "message": "Cancella cronologia"
+  },
+  "historyClearConfirm": {
+    "message": "Eliminare tutte le traduzioni salvate? L’operazione non si può annullare."
+  },
+  "historyEmpty": {
+    "message": "Qui compariranno le tue traduzioni"
+  },
+  "historyNothingFound": {
+    "message": "Nessun risultato"
+  },
+  "historyDelete": {
+    "message": "Elimina"
   }
 }

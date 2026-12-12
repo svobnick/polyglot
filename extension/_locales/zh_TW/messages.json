@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "其他模型…"
+  },
+  "historyTitle": {
+    "message": "Polyglot 記錄"
+  },
+  "historyHeading": {
+    "message": "記錄"
+  },
+  "historySearch": {
+    "message": "搜尋"
+  },
+  "historyClear": {
+    "message": "清除記錄"
+  },
+  "historyClearConfirm": {
+    "message": "要刪除所有已儲存的翻譯嗎？此動作無法復原。"
+  },
+  "historyEmpty": {
+    "message": "你的翻譯會顯示在這裡"
+  },
+  "historyNothingFound": {
+    "message": "找不到結果"
+  },
+  "historyDelete": {
+    "message": "刪除"
   }
 }

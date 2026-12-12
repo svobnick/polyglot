@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Ander model…"
+  },
+  "historyTitle": {
+    "message": "Polyglot-geschiedenis"
+  },
+  "historyHeading": {
+    "message": "geschiedenis"
+  },
+  "historySearch": {
+    "message": "Zoeken"
+  },
+  "historyClear": {
+    "message": "Geschiedenis wissen"
+  },
+  "historyClearConfirm": {
+    "message": "Alle opgeslagen vertalingen verwijderen? Dit kan niet ongedaan worden gemaakt."
+  },
+  "historyEmpty": {
+    "message": "Je vertalingen verschijnen hier"
+  },
+  "historyNothingFound": {
+    "message": "Niets gevonden"
+  },
+  "historyDelete": {
+    "message": "Verwijderen"
   }
 }

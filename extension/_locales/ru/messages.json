@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Другая модель…"
+  },
+  "historyTitle": {
+    "message": "История Polyglot"
+  },
+  "historyHeading": {
+    "message": "история"
+  },
+  "historySearch": {
+    "message": "Поиск"
+  },
+  "historyClear": {
+    "message": "Очистить историю"
+  },
+  "historyClearConfirm": {
+    "message": "Удалить все сохранённые переводы? Это нельзя отменить."
+  },
+  "historyEmpty": {
+    "message": "Здесь появятся ваши переводы"
+  },
+  "historyNothingFound": {
+    "message": "Ничего не найдено"
+  },
+  "historyDelete": {
+    "message": "Удалить"
   }
 }

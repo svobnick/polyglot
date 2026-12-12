@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Inny model…"
+  },
+  "historyTitle": {
+    "message": "Historia Polyglot"
+  },
+  "historyHeading": {
+    "message": "historia"
+  },
+  "historySearch": {
+    "message": "Szukaj"
+  },
+  "historyClear": {
+    "message": "Wyczyść historię"
+  },
+  "historyClearConfirm": {
+    "message": "Usunąć wszystkie zapisane tłumaczenia? Tej operacji nie można cofnąć."
+  },
+  "historyEmpty": {
+    "message": "Tutaj pojawią się twoje tłumaczenia"
+  },
+  "historyNothingFound": {
+    "message": "Nic nie znaleziono"
+  },
+  "historyDelete": {
+    "message": "Usuń"
   }
 }

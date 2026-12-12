@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Muu malli…"
+  },
+  "historyTitle": {
+    "message": "Polyglot-historia"
+  },
+  "historyHeading": {
+    "message": "historia"
+  },
+  "historySearch": {
+    "message": "Hae"
+  },
+  "historyClear": {
+    "message": "Tyhjennä historia"
+  },
+  "historyClearConfirm": {
+    "message": "Poistetaanko kaikki tallennetut käännökset? Toimintoa ei voi kumota."
+  },
+  "historyEmpty": {
+    "message": "Käännöksesi näkyvät täällä"
+  },
+  "historyNothingFound": {
+    "message": "Mitään ei löytynyt"
+  },
+  "historyDelete": {
+    "message": "Poista"
   }
 }

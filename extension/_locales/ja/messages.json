@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "別のモデル…"
+  },
+  "historyTitle": {
+    "message": "Polyglot の履歴"
+  },
+  "historyHeading": {
+    "message": "履歴"
+  },
+  "historySearch": {
+    "message": "検索"
+  },
+  "historyClear": {
+    "message": "履歴を消去"
+  },
+  "historyClearConfirm": {
+    "message": "保存したすべての翻訳を削除しますか？元に戻せません。"
+  },
+  "historyEmpty": {
+    "message": "ここに翻訳が表示されます"
+  },
+  "historyNothingFound": {
+    "message": "見つかりませんでした"
+  },
+  "historyDelete": {
+    "message": "削除"
   }
 }

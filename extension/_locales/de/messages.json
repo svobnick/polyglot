@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Anderes Modell…"
+  },
+  "historyTitle": {
+    "message": "Polyglot-Verlauf"
+  },
+  "historyHeading": {
+    "message": "Verlauf"
+  },
+  "historySearch": {
+    "message": "Suchen"
+  },
+  "historyClear": {
+    "message": "Verlauf löschen"
+  },
+  "historyClearConfirm": {
+    "message": "Alle gespeicherten Übersetzungen löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "historyEmpty": {
+    "message": "Hier erscheinen deine Übersetzungen"
+  },
+  "historyNothingFound": {
+    "message": "Nichts gefunden"
+  },
+  "historyDelete": {
+    "message": "Löschen"
   }
 }

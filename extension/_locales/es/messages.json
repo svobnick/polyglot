@@ -332,5 +332,29 @@
   },
   "modelOther": {
     "message": "Otro modelo…"
+  },
+  "historyTitle": {
+    "message": "Historial de Polyglot"
+  },
+  "historyHeading": {
+    "message": "historial"
+  },
+  "historySearch": {
+    "message": "Buscar"
+  },
+  "historyClear": {
+    "message": "Borrar historial"
+  },
+  "historyClearConfirm": {
+    "message": "¿Eliminar todas las traducciones guardadas? No se puede deshacer."
+  },
+  "historyEmpty": {
+    "message": "Aquí aparecerán tus traducciones"
+  },
+  "historyNothingFound": {
+    "message": "No se encontró nada"
+  },
+  "historyDelete": {
+    "message": "Eliminar"
   }
 }
