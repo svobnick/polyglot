@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Altro modello…"
   },
+  "historyRecent": {
+    "message": "Recenti"
+  },
+  "historyAll": {
+    "message": "Tutta la cronologia"
+  },
   "historyTitle": {
     "message": "Cronologia di Polyglot"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Elimina"
   },
-  "historyRecent": {
-    "message": "Recenti"
+  "sectionHistory": {
+    "message": "Cronologia"
   },
-  "historyAll": {
-    "message": "Tutta la cronologia"
+  "keepHistory": {
+    "message": "Salva la cronologia delle traduzioni in questo browser"
+  },
+  "historyOpen": {
+    "message": "Apri la cronologia"
   }
 }

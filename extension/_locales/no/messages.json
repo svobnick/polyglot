@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Annen modell…"
   },
+  "historyRecent": {
+    "message": "Nylige"
+  },
+  "historyAll": {
+    "message": "All historikk"
+  },
   "historyTitle": {
     "message": "Polyglot-historikk"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Slett"
   },
-  "historyRecent": {
-    "message": "Nylige"
+  "sectionHistory": {
+    "message": "Historikk"
   },
-  "historyAll": {
-    "message": "All historikk"
+  "keepHistory": {
+    "message": "Lagre oversettelseshistorikk i denne nettleseren"
+  },
+  "historyOpen": {
+    "message": "Åpne historikken"
   }
 }

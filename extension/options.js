@@ -341,6 +341,8 @@ $('hideSource').checked = settings.hideSourceLang;
 $('hideSource').addEventListener('change', (e) => update({ hideSourceLang: e.target.checked }));
 $('dictionary').checked = settings.dictionary;
 $('dictionary').addEventListener('change', (e) => update({ dictionary: e.target.checked }));
+$('keepHistory').checked = settings.history;
+$('keepHistory').addEventListener('change', (e) => update({ history: e.target.checked }));
 for (const r of document.querySelectorAll('input[name=trigger]')) {
   r.checked = r.value === settings.trigger;
   r.addEventListener('change', () => update({ trigger: r.value }));

@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "別のモデル…"
   },
+  "historyRecent": {
+    "message": "最近の翻訳"
+  },
+  "historyAll": {
+    "message": "すべての履歴"
+  },
   "historyTitle": {
     "message": "Polyglot の履歴"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "削除"
   },
-  "historyRecent": {
-    "message": "最近の翻訳"
+  "sectionHistory": {
+    "message": "履歴"
   },
-  "historyAll": {
-    "message": "すべての履歴"
+  "keepHistory": {
+    "message": "このブラウザに翻訳の履歴を保存する"
+  },
+  "historyOpen": {
+    "message": "履歴を開く"
   }
 }

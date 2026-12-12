@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Anden model…"
   },
+  "historyRecent": {
+    "message": "Seneste"
+  },
+  "historyAll": {
+    "message": "Hele historikken"
+  },
   "historyTitle": {
     "message": "Polyglot-historik"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Slet"
   },
-  "historyRecent": {
-    "message": "Seneste"
+  "sectionHistory": {
+    "message": "Historik"
   },
-  "historyAll": {
-    "message": "Hele historikken"
+  "keepHistory": {
+    "message": "Gem oversættelseshistorik i denne browser"
+  },
+  "historyOpen": {
+    "message": "Åbn historikken"
   }
 }

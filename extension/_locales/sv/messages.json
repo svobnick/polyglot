@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Annan modell…"
   },
+  "historyRecent": {
+    "message": "Senaste"
+  },
+  "historyAll": {
+    "message": "Hela historiken"
+  },
   "historyTitle": {
     "message": "Polyglot-historik"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Radera"
   },
-  "historyRecent": {
-    "message": "Senaste"
+  "sectionHistory": {
+    "message": "Historik"
   },
-  "historyAll": {
-    "message": "Hela historiken"
+  "keepHistory": {
+    "message": "Spara översättningshistorik i den här webbläsaren"
+  },
+  "historyOpen": {
+    "message": "Öppna historiken"
   }
 }

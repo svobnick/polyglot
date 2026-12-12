@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Other model…"
   },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyAll": {
+    "message": "All history"
+  },
   "historyTitle": {
     "message": "Polyglot history"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Delete"
   },
-  "historyRecent": {
-    "message": "Recent"
+  "sectionHistory": {
+    "message": "History"
   },
-  "historyAll": {
-    "message": "All history"
+  "keepHistory": {
+    "message": "Keep a history of translations in this browser"
+  },
+  "historyOpen": {
+    "message": "Open the history"
   }
 }

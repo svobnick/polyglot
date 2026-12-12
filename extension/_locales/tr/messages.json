@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Başka bir model…"
   },
+  "historyRecent": {
+    "message": "Son çeviriler"
+  },
+  "historyAll": {
+    "message": "Tüm geçmiş"
+  },
   "historyTitle": {
     "message": "Polyglot geçmişi"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Sil"
   },
-  "historyRecent": {
-    "message": "Son çeviriler"
+  "sectionHistory": {
+    "message": "Geçmiş"
   },
-  "historyAll": {
-    "message": "Tüm geçmiş"
+  "keepHistory": {
+    "message": "Çeviri geçmişini bu tarayıcıda sakla"
+  },
+  "historyOpen": {
+    "message": "Geçmişi aç"
   }
 }

@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Ander model…"
   },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyAll": {
+    "message": "Volledige geschiedenis"
+  },
   "historyTitle": {
     "message": "Polyglot-geschiedenis"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Verwijderen"
   },
-  "historyRecent": {
-    "message": "Recent"
+  "sectionHistory": {
+    "message": "Geschiedenis"
   },
-  "historyAll": {
-    "message": "Volledige geschiedenis"
+  "keepHistory": {
+    "message": "Vertaalgeschiedenis bewaren in deze browser"
+  },
+  "historyOpen": {
+    "message": "Geschiedenis openen"
   }
 }

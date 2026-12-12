@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Outro modelo…"
   },
+  "historyRecent": {
+    "message": "Recentes"
+  },
+  "historyAll": {
+    "message": "Todo o histórico"
+  },
   "historyTitle": {
     "message": "Histórico do Polyglot"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Excluir"
   },
-  "historyRecent": {
-    "message": "Recentes"
+  "sectionHistory": {
+    "message": "Histórico"
   },
-  "historyAll": {
-    "message": "Todo o histórico"
+  "keepHistory": {
+    "message": "Guardar o histórico de traduções neste navegador"
+  },
+  "historyOpen": {
+    "message": "Abrir o histórico"
   }
 }

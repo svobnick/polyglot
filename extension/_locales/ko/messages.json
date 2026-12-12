@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "다른 모델…"
   },
+  "historyRecent": {
+    "message": "최근 번역"
+  },
+  "historyAll": {
+    "message": "전체 기록"
+  },
   "historyTitle": {
     "message": "Polyglot 기록"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "삭제"
   },
-  "historyRecent": {
-    "message": "최근 번역"
+  "sectionHistory": {
+    "message": "기록"
   },
-  "historyAll": {
-    "message": "전체 기록"
+  "keepHistory": {
+    "message": "이 브라우저에 번역 기록 저장"
+  },
+  "historyOpen": {
+    "message": "기록 열기"
   }
 }

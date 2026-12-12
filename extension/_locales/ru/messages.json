@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Другая модель…"
   },
+  "historyRecent": {
+    "message": "Недавние"
+  },
+  "historyAll": {
+    "message": "Вся история"
+  },
   "historyTitle": {
     "message": "История Polyglot"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Удалить"
   },
-  "historyRecent": {
-    "message": "Недавние"
+  "sectionHistory": {
+    "message": "История"
   },
-  "historyAll": {
-    "message": "Вся история"
+  "keepHistory": {
+    "message": "Сохранять историю переводов в этом браузере"
+  },
+  "historyOpen": {
+    "message": "Открыть историю"
   }
 }

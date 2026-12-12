@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Anderes Modell…"
   },
+  "historyRecent": {
+    "message": "Zuletzt"
+  },
+  "historyAll": {
+    "message": "Gesamter Verlauf"
+  },
   "historyTitle": {
     "message": "Polyglot-Verlauf"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Löschen"
   },
-  "historyRecent": {
-    "message": "Zuletzt"
+  "sectionHistory": {
+    "message": "Verlauf"
   },
-  "historyAll": {
-    "message": "Gesamter Verlauf"
+  "keepHistory": {
+    "message": "Verlauf der Übersetzungen in diesem Browser speichern"
+  },
+  "historyOpen": {
+    "message": "Verlauf öffnen"
   }
 }

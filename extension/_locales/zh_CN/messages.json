@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "其他模型…"
   },
+  "historyRecent": {
+    "message": "最近"
+  },
+  "historyAll": {
+    "message": "全部历史"
+  },
   "historyTitle": {
     "message": "Polyglot 历史记录"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "删除"
   },
-  "historyRecent": {
-    "message": "最近"
+  "sectionHistory": {
+    "message": "历史记录"
   },
-  "historyAll": {
-    "message": "全部历史"
+  "keepHistory": {
+    "message": "在此浏览器中保存翻译历史"
+  },
+  "historyOpen": {
+    "message": "打开历史记录"
   }
 }

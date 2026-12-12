@@ -333,6 +333,12 @@
   "modelOther": {
     "message": "Muu malli…"
   },
+  "historyRecent": {
+    "message": "Viimeisimmät"
+  },
+  "historyAll": {
+    "message": "Koko historia"
+  },
   "historyTitle": {
     "message": "Polyglot-historia"
   },
@@ -357,10 +363,13 @@
   "historyDelete": {
     "message": "Poista"
   },
-  "historyRecent": {
-    "message": "Viimeisimmät"
+  "sectionHistory": {
+    "message": "Historia"
   },
-  "historyAll": {
-    "message": "Koko historia"
+  "keepHistory": {
+    "message": "Tallenna käännöshistoria tähän selaimeen"
+  },
+  "historyOpen": {
+    "message": "Avaa historia"
   }
 }
