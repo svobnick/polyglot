@@ -191,13 +191,13 @@ async function dragSelect(selector) {
   await page.mouse.up();
   pos = b;
 }
-// The button sits 4px right of the selection end and 6px below its line.
-async function fabPoint(selector) {
-  return page.evaluate((sel) => {
-    const r = getSelection().getRangeAt(0).getClientRects();
-    const last = r[r.length - 1];
-    return { x: Math.min(last.right + 4, document.documentElement.clientWidth - 32) + 14, y: last.bottom + 6 + 14 };
-  }, selector);
+// The button sits above the start of the selection: 28px, with a 4px gap.
+async function fabPoint() {
+  return page.evaluate(() => {
+    const first = getSelection().getRangeAt(0).getClientRects()[0];
+    const x = Math.max(4, Math.min(first.left, document.documentElement.clientWidth - 32));
+    return { x: x + 14, y: first.top - 32 + 14 };
+  });
 }
 async function clickOff() {
   await clickAt(W - 60, 120);

@@ -66,12 +66,12 @@ page.on('console', (m) => m.type() === 'error' && errors.push('[page] ' + m.text
 await page.goto(BASE + '/');
 await page.waitForTimeout(500);
 
-async function selRect() {
+// The center of the button, which sits above the start of the selection (28px, 4px gap).
+async function fabPoint() {
   return page.evaluate(() => {
-    const r = getSelection().getRangeAt(0);
-    const rs = r.getClientRects();
-    const last = rs[rs.length - 1];
-    return { right: last.right, bottom: last.bottom };
+    const first = getSelection().getRangeAt(0).getClientRects()[0];
+    const x = Math.max(4, Math.min(first.left, document.documentElement.clientWidth - 32));
+    return { x: x + 14, y: first.top - 32 + 14 };
   });
 }
 
@@ -79,8 +79,8 @@ async function selRect() {
 await page.click('#p1', { clickCount: 3 });
 await page.waitForTimeout(200);
 await page.screenshot({ path: OUT + '1-fab.png' });
-let r = await selRect();
-await page.mouse.click(r.right + 4 + 14, r.bottom + 6 + 14);
+let f = await fabPoint();
+await page.mouse.click(f.x, f.y);
 await page.waitForTimeout(800);
 await page.screenshot({ path: OUT + '2-bubble-sentence.png' });
 
@@ -88,8 +88,8 @@ await page.screenshot({ path: OUT + '2-bubble-sentence.png' });
 await page.mouse.click(10, 10);
 await page.dblclick('#w');
 await page.waitForTimeout(200);
-r = await selRect();
-await page.mouse.click(Math.min(r.right + 18, 900 - 18), r.bottom + 20);
+f = await fabPoint();
+await page.mouse.click(f.x, f.y);
 await page.waitForTimeout(800);
 await page.screenshot({ path: OUT + '3-bubble-word.png' });
 
@@ -108,8 +108,8 @@ await page.emulateMedia({ colorScheme: 'dark' });
 await page.mouse.click(10, 10);
 await page.click('#p1', { clickCount: 3 });
 await page.waitForTimeout(200);
-r = await selRect();
-await page.mouse.click(r.right + 18, r.bottom + 20);
+f = await fabPoint();
+await page.mouse.click(f.x, f.y);
 await page.waitForTimeout(800);
 await page.screenshot({ path: OUT + '5-dark.png' });
 await page.emulateMedia({ colorScheme: 'light' });
@@ -135,6 +135,22 @@ const shownCodes = await popup.$$eval('.pg-row:not(.pg-orig) .pg-code', (ns) => 
 if (!shownCodes.includes('en')) errors.push(`after picking German, rows are ${shownCodes}`);
 await popup.click('.pg-orig button[aria-label]:last-child');
 if (await popup.isHidden('#form')) errors.push('the pencil did not bring the input back');
+
+// 5a) the popup opened over a page with a selection translates it once, without reloading
+const selPopup = await ctx.newPage();
+selPopup.on('console', (m) => m.type() === 'error' && errors.push('[popup] ' + m.text()));
+await selPopup.addInitScript(() => {
+  chrome.tabs.query = async () => [{ id: 1 }];
+  chrome.scripting.executeScript = async () => [{ result: 'Hello' }];
+});
+let loads = 0;
+selPopup.on('load', () => loads++);
+await selPopup.setViewportSize({ width: 380, height: 520 });
+await selPopup.goto(`chrome-extension://${id}/popup.html`);
+await selPopup.waitForTimeout(800);
+if (loads !== 1) errors.push(`popup with a selection loaded ${loads} times`);
+if (await selPopup.isHidden('#out')) errors.push('popup did not translate the page selection');
+await selPopup.close();
 
 // 5b) history: a fresh popup lists the recent translations and opens one without a new request;
 // the history page shows them all and searches through the translations too
