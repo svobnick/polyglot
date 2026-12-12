@@ -264,7 +264,7 @@ $('test').addEventListener('click', async () => {
     if (!(await granted)) return status(t('noServerAccess'), 'err');
     await flushFields();
     const t0 = performance.now();
-    const res = await chrome.runtime.sendMessage({ type: 'translate', text: 'The quick brown fox jumps over the lazy dog.' });
+    const res = await chrome.runtime.sendMessage({ type: 'translate', text: 'The quick brown fox jumps over the lazy dog.', noHistory: true });
     const ms = Math.round(performance.now() - t0);
     if (!res?.ok) return status([res?.error, res?.hint].filter(Boolean).join('\n'), 'err');
     const sample = res.items.map((i) => `${i.code}: ${i.text}`).join('\n');

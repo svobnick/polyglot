@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS = {
   hideSourceLang: true,
   dictionary: true,
   trigger: 'icon', // 'icon' | 'instant' | 'off'
+  history: true,
 };
 
 export const DEFAULT_KEYS = { gemini: '', openai: '', anthropic: '', custom: '' };

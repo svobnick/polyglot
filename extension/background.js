@@ -1,5 +1,6 @@
 import { loadSettings, loadKeys, langName } from './shared/settings.js';
 import { complete, listModels, ProviderError } from './shared/providers.js';
+import { addEntry } from './shared/history.js';
 import { GOOGLE_OAUTH, accessToken, GoogleAuthError } from './shared/google-auth.js';
 
 const MAX_CHARS = 5000;
@@ -123,7 +124,14 @@ function toError(e) {
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg?.type === 'translate') {
-    translate(msg.text, msg.source).then((r) => sendResponse({ ok: true, ...r }), (e) => sendResponse(toError(e)));
+    translate(msg.text, msg.source).then(
+      async (r) => {
+        // The settings page's "Check" sends a sample sentence: not something the person translated.
+        if (!msg.noHistory && (await loadSettings()).history) await addEntry(r).catch(() => {});
+        sendResponse({ ok: true, ...r });
+      },
+      (e) => sendResponse(toError(e)),
+    );
     return true;
   }
   if (msg?.type === 'list-models') {
