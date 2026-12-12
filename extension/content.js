@@ -120,12 +120,16 @@
     if (!text) return null;
     const range = sel.getRangeAt(0);
     const rects = range.getClientRects();
+    const first = rects[0] || range.getBoundingClientRect();
     const last = rects[rects.length - 1] || range.getBoundingClientRect();
     const all = range.getBoundingClientRect();
     if (!all.width && !all.height && mouse) {
       return { text, anchor: { left: mouse.x, right: mouse.x, top: mouse.y - 10, bottom: mouse.y + 4 } };
     }
-    return { text, anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom } };
+    return {
+      text,
+      anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom, startLeft: first.left, startTop: first.top },
+    };
   }
 
   function insideUs(e) {
@@ -175,9 +179,13 @@
     ensureHost();
     pending = s;
     bubble.hidden = true;
+    // Above the start of the selection, as Google Translate does; below it when the line is at
+    // the very top of the window.
     const vw = document.documentElement.clientWidth;
-    const x = Math.min(s.anchor.right + 4, vw - FAB_SIZE - 4);
-    const y = s.anchor.bottom + 6;
+    const a = s.anchor;
+    const x = Math.max(4, Math.min(a.startLeft ?? a.left, vw - FAB_SIZE - 4));
+    const above = (a.startTop ?? a.top) - FAB_SIZE - 4;
+    const y = above >= 4 ? above : a.bottom + 6;
     fab.style.left = `${x + sx()}px`;
     fab.style.top = `${y + sy()}px`;
     fab.hidden = false;
