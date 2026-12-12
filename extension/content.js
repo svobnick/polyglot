@@ -36,7 +36,7 @@
     fab.className = 'pg-fab';
     fab.title = t('translate');
     fab.setAttribute('aria-label', t('translateSelection'));
-    fab.innerHTML = UI.ICONS.translate;
+    fab.innerHTML = UI.ICONS.bubbles;
     fab.hidden = true;
     fab.addEventListener('mousedown', (e) => e.preventDefault()); // keep the page selection
     fab.addEventListener('click', () => {

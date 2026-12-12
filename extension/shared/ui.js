@@ -113,7 +113,8 @@
     chevron: svg('<path d="m6 9 6 6 6-6"/>'),
     up: svg('<path d="m18 15-6-6-6 6"/>'),
     down: svg('<path d="m6 9 6 6 6-6"/>'),
-    translate: svg('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
+    // Two overlapping speech bubbles, the extension's own mark: many languages, not one pair.
+    bubbles: svg('<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'),
   };
 
   // Languages offered in the settings and in the source language picker.
