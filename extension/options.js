@@ -7,10 +7,6 @@ UI.localize();
 document.documentElement.lang = t('locale');
 const $ = (id) => document.getElementById(id);
 
-const style = document.createElement('style');
-style.textContent = UI.CSS;
-document.head.prepend(style);
-
 const PROVIDER_INFO = {
   gemini: { tag: t('tagFree'), hint: t('hintGemini') },
   openai: { tag: t('tagPaid'), hint: t('hintOpenai') },

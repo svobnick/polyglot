@@ -329,5 +329,12 @@
     container.append(box);
   }
 
+  // Extension pages load this script in <head>: the colors are there before the first paint.
+  if (location.protocol === 'chrome-extension:' && document.head) {
+    const style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.prepend(style);
+  }
+
   globalThis.PolyUI = { CSS, ICONS, LANGUAGE_CODES, t, localize, langName, renderLoading, renderResult, renderError, iconButton };
 })();

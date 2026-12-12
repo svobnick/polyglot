@@ -7,10 +7,6 @@ UI.localize();
 document.documentElement.lang = t('locale');
 const $ = (id) => document.getElementById(id);
 
-const style = document.createElement('style');
-style.textContent = UI.CSS;
-document.head.prepend(style);
-
 $('settings').innerHTML = UI.ICONS.gear;
 $('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
 

@@ -7,10 +7,6 @@ const locale = t('locale');
 document.documentElement.lang = locale;
 const $ = (id) => document.getElementById(id);
 
-const style = document.createElement('style');
-style.textContent = UI.CSS;
-document.head.prepend(style);
-
 const dayFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const timeFormat = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
 const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
