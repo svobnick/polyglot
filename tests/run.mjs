@@ -135,6 +135,34 @@ const shownCodes = await popup.$$eval('.pg-row:not(.pg-orig) .pg-code', (ns) => 
 if (!shownCodes.includes('en')) errors.push(`after picking German, rows are ${shownCodes}`);
 await popup.click('.pg-orig button[aria-label]:last-child');
 if (await popup.isHidden('#form')) errors.push('the pencil did not bring the input back');
+
+// 5b) history: a fresh popup lists the recent translations and opens one without a new request;
+// the history page shows them all and searches through the translations too
+const requestsSoFar = () => fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').length;
+const recentPopup = await ctx.newPage();
+await recentPopup.setViewportSize({ width: 380, height: 520 });
+await recentPopup.goto(`chrome-extension://${id}/popup.html`);
+await recentPopup.waitForTimeout(300);
+await recentPopup.screenshot({ path: OUT + '6b-recent.png' });
+const recentCount = await recentPopup.locator('#recentList li').count();
+if (recentCount < 3) errors.push(`popup lists ${recentCount} recent translations`);
+const before = requestsSoFar();
+await recentPopup.click('#recentList button >> nth=0');
+await recentPopup.waitForTimeout(200);
+if (await recentPopup.isHidden('#out')) errors.push('a recent translation did not open');
+if (requestsSoFar() !== before) errors.push('opening a recent translation asked the model again');
+await recentPopup.close();
+const hist = await ctx.newPage();
+hist.on('console', (m) => m.type() === 'error' && errors.push('[history] ' + m.text()));
+await hist.setViewportSize({ width: 800, height: 900 });
+await hist.goto(`chrome-extension://${id}/history.html`);
+await hist.waitForTimeout(300);
+await hist.screenshot({ path: OUT + '6c-history.png' });
+if ((await hist.locator('.entry').count()) !== recentCount) errors.push('history page and popup disagree');
+await hist.fill('#search', 'привет');
+await hist.waitForTimeout(200);
+if ((await hist.locator('.entry').count()) !== 1) errors.push('history search does not look at translations');
+await hist.close();
 await setSettings(base);
 
 // 6) options page: list models + test
