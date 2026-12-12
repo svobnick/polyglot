@@ -7,6 +7,7 @@
   const t = UI.t;
   const MAX_CHARS = 5000;
   const FAB_SIZE = 28;
+  const FAB_GAP = 8; // from the pointer to the button
   const BUBBLE_WIDTH = 360;
 
   let settings = { trigger: 'icon', targetLangs: ['ru', 'en'] };
@@ -109,7 +110,7 @@
         const r = active.getBoundingClientRect();
         const x = mouse?.x ?? r.left;
         const y = mouse?.y ?? r.bottom;
-        return { text, anchor: { left: x, right: x, top: y - 10, bottom: y + 4 } };
+        return { text, mouse, anchor: { left: x, right: x, top: y - 10, bottom: y + 4 } };
       } catch {
         return null;
       }
@@ -120,16 +121,12 @@
     if (!text) return null;
     const range = sel.getRangeAt(0);
     const rects = range.getClientRects();
-    const first = rects[0] || range.getBoundingClientRect();
     const last = rects[rects.length - 1] || range.getBoundingClientRect();
     const all = range.getBoundingClientRect();
     if (!all.width && !all.height && mouse) {
-      return { text, anchor: { left: mouse.x, right: mouse.x, top: mouse.y - 10, bottom: mouse.y + 4 } };
+      return { text, mouse, anchor: { left: mouse.x, right: mouse.x, top: mouse.y - 10, bottom: mouse.y + 4 } };
     }
-    return {
-      text,
-      anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom, startLeft: first.left, startTop: first.top },
-    };
+    return { text, mouse, anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom } };
   }
 
   function insideUs(e) {
@@ -179,13 +176,14 @@
     ensureHost();
     pending = s;
     bubble.hidden = true;
-    // Above the start of the selection, as Google Translate does; below it when the line is at
-    // the very top of the window.
+    // Where the mouse let go of the selection, just below and right of the pointer, as Google
+    // Translate does; above the pointer when there is no room below.
     const vw = document.documentElement.clientWidth;
-    const a = s.anchor;
-    const x = Math.max(4, Math.min(a.startLeft ?? a.left, vw - FAB_SIZE - 4));
-    const above = (a.startTop ?? a.top) - FAB_SIZE - 4;
-    const y = above >= 4 ? above : a.bottom + 6;
+    const vh = window.innerHeight;
+    const p = s.mouse ?? { x: s.anchor.right, y: s.anchor.bottom };
+    const x = Math.max(4, Math.min(p.x + FAB_GAP, vw - FAB_SIZE - 4));
+    const below = p.y + FAB_GAP;
+    const y = below + FAB_SIZE <= vh - 4 ? below : Math.max(4, p.y - FAB_GAP - FAB_SIZE);
     fab.style.left = `${x + sx()}px`;
     fab.style.top = `${y + sy()}px`;
     fab.hidden = false;

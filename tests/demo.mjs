@@ -136,6 +136,7 @@ await sw.evaluate(async () => {
 });
 for (const p of ctx.pages()) if (p.url().includes('options.html')) await p.close();
 const page = ctx.pages()[0] || (await ctx.newPage());
+await page.addInitScript(() => addEventListener('mouseup', (e) => (window.__up = { x: e.clientX, y: e.clientY }), true));
 for (const p of ctx.pages()) if (p !== page) await p.close();
 
 // Frames come from the DevTools screencast (Playwright's own recorder needs a separate ffmpeg build).
@@ -191,12 +192,13 @@ async function dragSelect(selector) {
   await page.mouse.up();
   pos = b;
 }
-// The button sits above the start of the selection: 28px, with a 4px gap.
+// Where the mouse let go of the selection; the button sits 8px right and below it (28px).
 async function fabPoint() {
   return page.evaluate(() => {
-    const first = getSelection().getRangeAt(0).getClientRects()[0];
-    const x = Math.max(4, Math.min(first.left, document.documentElement.clientWidth - 32));
-    return { x: x + 14, y: first.top - 32 + 14 };
+    const p = window.__up;
+    const x = Math.max(4, Math.min(p.x + 8, document.documentElement.clientWidth - 32));
+    const y = p.y + 8 + 28 <= innerHeight - 4 ? p.y + 8 : p.y - 8 - 28;
+    return { x: x + 14, y: y + 14 };
   });
 }
 async function clickOff() {
@@ -214,7 +216,7 @@ await wait(2600);
 await caption(CAPTIONS.select);
 await dragSelect('#p1');
 await wait(900);
-let f = await fabPoint('#p1');
+let f = await fabPoint();
 await clickAt(f.x, f.y);
 await caption(CAPTIONS.bubble);
 await wait(3800);
@@ -227,7 +229,7 @@ await moveTo(w.x + w.width / 2, w.y + w.height / 2);
 await wait(200);
 await page.mouse.dblclick(w.x + w.width / 2, w.y + w.height / 2);
 await wait(700);
-f = await fabPoint('#word');
+f = await fabPoint();
 await clickAt(f.x, f.y);
 await wait(3800);
 
@@ -236,7 +238,7 @@ await clickOff();
 await caption(CAPTIONS.source);
 await dragSelect('#p3');
 await wait(700);
-f = await fabPoint('#p3');
+f = await fabPoint();
 await clickAt(f.x, f.y);
 await wait(3800);
 
@@ -278,7 +280,7 @@ await page.goto(`${BASE}/demo/article.html`);
 await caption(CAPTIONS.again);
 await dragSelect('#p1');
 await wait(700);
-f = await fabPoint('#p1');
+f = await fabPoint();
 await clickAt(f.x, f.y);
 await wait(4000);
 

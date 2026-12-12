@@ -63,15 +63,17 @@ for (const p of ctx.pages()) if (p.url().includes('options.html')) await p.close
 
 const page = await ctx.newPage();
 page.on('console', (m) => m.type() === 'error' && errors.push('[page] ' + m.text()));
+await page.addInitScript(() => addEventListener('mouseup', (e) => (window.__up = { x: e.clientX, y: e.clientY }), true));
 await page.goto(BASE + '/');
 await page.waitForTimeout(500);
 
-// The center of the button, which sits above the start of the selection (28px, 4px gap).
+// Where the mouse let go of the selection; the button sits 8px right and below it (28px).
 async function fabPoint() {
   return page.evaluate(() => {
-    const first = getSelection().getRangeAt(0).getClientRects()[0];
-    const x = Math.max(4, Math.min(first.left, document.documentElement.clientWidth - 32));
-    return { x: x + 14, y: first.top - 32 + 14 };
+    const p = window.__up;
+    const x = Math.max(4, Math.min(p.x + 8, document.documentElement.clientWidth - 32));
+    const y = p.y + 8 + 28 <= innerHeight - 4 ? p.y + 8 : p.y - 8 - 28;
+    return { x: x + 14, y: y + 14 };
   });
 }
 
