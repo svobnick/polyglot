@@ -219,7 +219,7 @@
     "message": "Geen toegang tot het serveradres."
   },
   "modelsFound": {
-    "message": "Modellen gevonden: $ARG1$. Klik op het veld Model om er een te kiezen.",
+    "message": "Modellen gevonden: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Open de instellingen en log opnieuw in met Google."
+  },
+  "modelOther": {
+    "message": "Ander model…"
   }
 }

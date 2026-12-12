@@ -219,7 +219,7 @@
     "message": "无权访问该服务器地址。"
   },
   "modelsFound": {
-    "message": "找到 $ARG1$ 个模型。点击“模型”字段即可选择。",
+    "message": "找到 $ARG1$ 个模型",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "请打开设置，重新使用 Google 登录。"
+  },
+  "modelOther": {
+    "message": "其他模型…"
   }
 }

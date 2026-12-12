@@ -219,7 +219,7 @@
     "message": "無法存取伺服器位址。"
   },
   "modelsFound": {
-    "message": "找到 $ARG1$ 個模型。按一下「模型」欄位即可選擇。",
+    "message": "找到 $ARG1$ 個模型",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "請開啟設定，再次使用 Google 登入。"
+  },
+  "modelOther": {
+    "message": "其他模型…"
   }
 }

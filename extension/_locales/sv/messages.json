@@ -219,7 +219,7 @@
     "message": "Ingen åtkomst till serveradressen."
   },
   "modelsFound": {
-    "message": "Hittade modeller: $ARG1$. Klicka i fältet Modell för att välja en.",
+    "message": "Hittade modeller: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Öppna inställningarna och logga in med Google igen."
+  },
+  "modelOther": {
+    "message": "Annan modell…"
   }
 }

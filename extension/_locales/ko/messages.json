@@ -219,7 +219,7 @@
     "message": "서버 주소에 접근할 수 없어요."
   },
   "modelsFound": {
-    "message": "모델 $ARG1$개를 찾았어요. “모델” 입력란을 클릭해 선택하세요.",
+    "message": "모델 $ARG1$개를 찾았어요",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "설정을 열고 Google로 다시 로그인해 주세요."
+  },
+  "modelOther": {
+    "message": "다른 모델…"
   }
 }

@@ -83,7 +83,7 @@ function renderProviderFields() {
   $('apiKey').placeholder = p.needsKey ? t('keyPlaceholder') : t('keyNotNeeded');
   $('model').value = settings.models[id] || '';
   $('model').placeholder = id === 'custom' ? t('modelExample') : p.defaultModel;
-  $('modelList').replaceChildren();
+  showModelInput();
   status('');
   renderGoogle();
 }
@@ -167,6 +167,42 @@ $('toggleKey').addEventListener('click', () => {
   $('toggleKey').textContent = show ? t('hide') : t('show');
 });
 
+// ---------- model ----------
+
+// Typed by hand until the provider's list is loaded, then picked from a select: a datalist would
+// filter its options by the name already in the field and show only that one.
+const OTHER_MODEL = '\u0000other';
+
+function showModelInput() {
+  $('modelSelect').hidden = true;
+  $('modelSelect').replaceChildren();
+  $('model').hidden = false;
+}
+
+function showModelSelect(models) {
+  if (!models.length) return showModelInput();
+  const current = $('model').value.trim();
+  const select = $('modelSelect');
+  const names = current && !models.includes(current) ? [current, ...models] : models;
+  select.replaceChildren(...names.map((m) => new Option(m, m, false, m === current)));
+  select.append(new Option(t('modelOther'), OTHER_MODEL));
+  if (!current) select.selectedIndex = 0;
+  select.hidden = false;
+  $('model').hidden = true;
+  if (!current) select.dispatchEvent(new Event('change'));
+}
+
+$('modelSelect').addEventListener('change', () => {
+  const value = $('modelSelect').value;
+  if (value === OTHER_MODEL) {
+    showModelInput();
+    $('model').focus();
+    return;
+  }
+  $('model').value = value;
+  $('model').dispatchEvent(new Event('change'));
+});
+
 $('model').addEventListener('change', async () => {
   await update({ models: { ...settings.models, [settings.provider]: $('model').value.trim() } });
 });
@@ -212,8 +248,7 @@ $('loadModels').addEventListener('click', async () => {
       baseUrl: settings.customBaseUrl,
     });
     if (!res?.ok) return status([res?.error, res?.hint].filter(Boolean).join('\n'), 'err');
-    const list = $('modelList');
-    list.replaceChildren(...res.models.map((m) => Object.assign(document.createElement('option'), { value: m })));
+    showModelSelect(res.models);
     status(t('modelsFound', res.models.length), 'ok');
   } finally {
     btn.disabled = false;

@@ -219,7 +219,7 @@
     "message": "サーバーのアドレスにアクセスできません。"
   },
   "modelsFound": {
-    "message": "$ARG1$ 件のモデルが見つかりました。「モデル」欄をクリックして選択してください。",
+    "message": "$ARG1$ 件のモデルが見つかりました",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "設定を開いて、もう一度 Google でログインしてください。"
+  },
+  "modelOther": {
+    "message": "別のモデル…"
   }
 }

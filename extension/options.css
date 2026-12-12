@@ -40,7 +40,7 @@ input[type=url], input[type=password], input[type=text], input:not([type]), sele
   border: 1px solid var(--pg-line); border-radius: 8px; padding: 0 12px; outline: none;
   transition: border-color .12s var(--pg-ease), box-shadow .12s var(--pg-ease);
 }
-#apiKey, #model, #baseUrl { font-family: var(--pg-mono); font-size: 13px; }
+#apiKey, #model, #modelSelect, #baseUrl { font-family: var(--pg-mono); font-size: 13px; }
 input::placeholder { color: var(--pg-muted); font-family: var(--pg-sans); font-size: 14px; }
 .field > input { width: 100%; }
 input:focus, select:focus { border-color: var(--pg-accent); box-shadow: 0 0 0 3px var(--pg-ring); }

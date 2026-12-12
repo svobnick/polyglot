@@ -219,7 +219,7 @@
     "message": "Ei pääsyä palvelimen osoitteeseen."
   },
   "modelsFound": {
-    "message": "Malleja löytyi: $ARG1$. Valitse malli napsauttamalla Malli-kenttää.",
+    "message": "Malleja löytyi: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Avaa asetukset ja kirjaudu uudelleen Googlella."
+  },
+  "modelOther": {
+    "message": "Muu malli…"
   }
 }

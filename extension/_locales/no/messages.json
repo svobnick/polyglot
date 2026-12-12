@@ -219,7 +219,7 @@
     "message": "Ingen tilgang til serveradressen."
   },
   "modelsFound": {
-    "message": "Fant modeller: $ARG1$. Klikk i feltet Modell for å velge en.",
+    "message": "Fant modeller: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Åpne innstillingene og logg på med Google igjen."
+  },
+  "modelOther": {
+    "message": "Annen modell…"
   }
 }

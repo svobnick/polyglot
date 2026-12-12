@@ -219,7 +219,7 @@
     "message": "Pas d’accès à l’adresse du serveur."
   },
   "modelsFound": {
-    "message": "Modèles trouvés : $ARG1$. Cliquez sur le champ « Modèle » pour en choisir un.",
+    "message": "Modèles trouvés : $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Ouvrez les paramètres et reconnectez-vous avec Google."
+  },
+  "modelOther": {
+    "message": "Autre modèle…"
   }
 }

@@ -219,7 +219,7 @@
     "message": "Sunucu adresine erişim yok."
   },
   "modelsFound": {
-    "message": "Bulunan model sayısı: $ARG1$. Seçmek için Model alanına tıklayın.",
+    "message": "Bulunan model sayısı: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Ayarları açın ve Google ile yeniden oturum açın."
+  },
+  "modelOther": {
+    "message": "Başka bir model…"
   }
 }

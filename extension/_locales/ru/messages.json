@@ -219,7 +219,7 @@
     "message": "Нет доступа к адресу сервера."
   },
   "modelsFound": {
-    "message": "Найдено моделей: $ARG1$. Кликните в поле «Модель», чтобы выбрать.",
+    "message": "Найдено моделей: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Откройте настройки и снова войдите через Google."
+  },
+  "modelOther": {
+    "message": "Другая модель…"
   }
 }

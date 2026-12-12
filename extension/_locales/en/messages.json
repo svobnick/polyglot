@@ -219,7 +219,7 @@
     "message": "No access to the server address."
   },
   "modelsFound": {
-    "message": "Models found: $ARG1$. Click the Model field to pick one.",
+    "message": "Models found: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Open the settings and sign in with Google again."
+  },
+  "modelOther": {
+    "message": "Other model…"
   }
 }

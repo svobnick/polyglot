@@ -219,7 +219,7 @@
     "message": "Brak dostępu do adresu serwera."
   },
   "modelsFound": {
-    "message": "Znalezione modele: $ARG1$. Kliknij pole Model, aby wybrać.",
+    "message": "Znalezione modele: $ARG1$",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -329,5 +329,8 @@
   },
   "hintGoogleSession": {
     "message": "Otwórz ustawienia i zaloguj się ponownie przez Google."
+  },
+  "modelOther": {
+    "message": "Inny model…"
   }
 }
