@@ -67,13 +67,17 @@ await page.addInitScript(() => addEventListener('mouseup', (e) => (window.__up =
 await page.goto(BASE + '/');
 await page.waitForTimeout(500);
 
-// Where the mouse let go of the selection; the button sits 8px right and below it (28px).
+// Where the mouse let go of the selection: the button sits 8px right and below the pointer, or
+// above the line when that would come within 16px of the bottom of the window (28px button).
 async function fabPoint() {
   return page.evaluate(() => {
     const p = window.__up;
+    const rs = getSelection().getRangeAt(0).getClientRects();
+    const vh = Math.min(innerHeight, document.documentElement.clientHeight);
     const x = Math.max(4, Math.min(p.x + 8, document.documentElement.clientWidth - 32));
-    const y = p.y + 8 + 28 <= innerHeight - 4 ? p.y + 8 : p.y - 8 - 28;
-    return { x: x + 14, y: y + 14 };
+    const lineTop = Math.min(p.y, rs[rs.length - 1].top);
+    const y = p.y + 8 + 28 + 16 <= vh ? p.y + 8 : lineTop - 8 - 28;
+    return { x: x + 14, y: Math.max(4, Math.min(y, vh - 28 - 16)) + 14 };
   });
 }
 
@@ -85,6 +89,19 @@ let f = await fabPoint();
 await page.mouse.click(f.x, f.y);
 await page.waitForTimeout(800);
 await page.screenshot({ path: OUT + '2-bubble-sentence.png' });
+
+// 1b) a selection at the bottom edge of the window keeps the button on screen, above the line
+await page.mouse.click(10, 10);
+const vp = page.viewportSize();
+const p1 = await page.locator('#p1').boundingBox();
+await page.setViewportSize({ width: vp.width, height: Math.round(p1.y + p1.height + 6) });
+await page.click('#p1', { clickCount: 3 });
+await page.waitForTimeout(200);
+f = await fabPoint();
+const onFab = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName, f);
+if (onFab !== 'POLYGLOT-TRANSLATE') errors.push(`no button at the bottom edge (found ${onFab} at ${f.x},${f.y})`);
+await page.screenshot({ path: OUT + '1b-fab-edge.png' });
+await page.setViewportSize(vp);
 
 // 2) single word -> alternatives
 await page.mouse.click(10, 10);

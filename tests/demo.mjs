@@ -192,13 +192,17 @@ async function dragSelect(selector) {
   await page.mouse.up();
   pos = b;
 }
-// Where the mouse let go of the selection; the button sits 8px right and below it (28px).
+// Where the mouse let go of the selection: the button sits 8px right and below the pointer, or
+// above the line when that would come within 16px of the bottom of the window (28px button).
 async function fabPoint() {
   return page.evaluate(() => {
     const p = window.__up;
+    const rs = getSelection().getRangeAt(0).getClientRects();
+    const vh = Math.min(innerHeight, document.documentElement.clientHeight);
     const x = Math.max(4, Math.min(p.x + 8, document.documentElement.clientWidth - 32));
-    const y = p.y + 8 + 28 <= innerHeight - 4 ? p.y + 8 : p.y - 8 - 28;
-    return { x: x + 14, y: y + 14 };
+    const lineTop = Math.min(p.y, rs[rs.length - 1].top);
+    const y = p.y + 8 + 28 + 16 <= vh ? p.y + 8 : lineTop - 8 - 28;
+    return { x: x + 14, y: Math.max(4, Math.min(y, vh - 28 - 16)) + 14 };
   });
 }
 async function clickOff() {

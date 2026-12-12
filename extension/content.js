@@ -8,6 +8,7 @@
   const MAX_CHARS = 5000;
   const FAB_SIZE = 28;
   const FAB_GAP = 8; // from the pointer to the button
+  const FAB_EDGE = 16; // room the button keeps from the bottom of the window, shadow included
   const BUBBLE_WIDTH = 360;
 
   let settings = { trigger: 'icon', targetLangs: ['ru', 'en'] };
@@ -126,7 +127,7 @@
     if (!all.width && !all.height && mouse) {
       return { text, mouse, anchor: { left: mouse.x, right: mouse.x, top: mouse.y - 10, bottom: mouse.y + 4 } };
     }
-    return { text, mouse, anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom } };
+    return { text, mouse, anchor: { left: all.left, right: last.right, top: all.top, bottom: last.bottom, lastTop: last.top } };
   }
 
   function insideUs(e) {
@@ -177,15 +178,19 @@
     pending = s;
     bubble.hidden = true;
     // Where the mouse let go of the selection, just below and right of the pointer, as Google
-    // Translate does; above the pointer when there is no room below.
+    // Translate does. Near the bottom of the window it goes above the line instead, and it never
+    // leaves the visible area (clientHeight leaves out a horizontal scrollbar).
     const vw = document.documentElement.clientWidth;
-    const vh = window.innerHeight;
-    const p = s.mouse ?? { x: s.anchor.right, y: s.anchor.bottom };
+    const vh = Math.min(window.innerHeight, document.documentElement.clientHeight || window.innerHeight);
+    const a = s.anchor;
+    const p = s.mouse ?? { x: a.right, y: a.bottom };
     const x = Math.max(4, Math.min(p.x + FAB_GAP, vw - FAB_SIZE - 4));
     const below = p.y + FAB_GAP;
-    const y = below + FAB_SIZE <= vh - 4 ? below : Math.max(4, p.y - FAB_GAP - FAB_SIZE);
+    const lineTop = Math.min(p.y, a.lastTop ?? a.top);
+    const y = below + FAB_SIZE + FAB_EDGE <= vh ? below : lineTop - FAB_GAP - FAB_SIZE;
+    const top = Math.max(4, Math.min(y, vh - FAB_SIZE - FAB_EDGE));
     fab.style.left = `${x + sx()}px`;
-    fab.style.top = `${y + sy()}px`;
+    fab.style.top = `${top + sy()}px`;
     fab.hidden = false;
   }
 
