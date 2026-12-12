@@ -356,5 +356,11 @@
   },
   "historyDelete": {
     "message": "Slett"
+  },
+  "historyRecent": {
+    "message": "Nylige"
+  },
+  "historyAll": {
+    "message": "All historikk"
   }
 }

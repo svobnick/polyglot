@@ -356,5 +356,11 @@
   },
   "historyDelete": {
     "message": "Delete"
+  },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyAll": {
+    "message": "All history"
   }
 }

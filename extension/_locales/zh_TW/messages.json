@@ -356,5 +356,11 @@
   },
   "historyDelete": {
     "message": "刪除"
+  },
+  "historyRecent": {
+    "message": "最近"
+  },
+  "historyAll": {
+    "message": "所有記錄"
   }
 }

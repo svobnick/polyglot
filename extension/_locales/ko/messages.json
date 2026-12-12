@@ -356,5 +356,11 @@
   },
   "historyDelete": {
     "message": "삭제"
+  },
+  "historyRecent": {
+    "message": "최근 번역"
+  },
+  "historyAll": {
+    "message": "전체 기록"
   }
 }

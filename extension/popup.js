@@ -1,4 +1,5 @@
 import { loadSettings } from './shared/settings.js';
+import { loadHistory } from './shared/history.js';
 
 const UI = globalThis.PolyUI;
 const t = UI.t;
@@ -46,13 +47,31 @@ try {
 }
 
 let req = 0;
+const RECENT = 5;
 
 // After a translation the input folds into the source row above the results, as in a
-// dictionary; the pencil there brings it back.
+// dictionary; the pencil there brings it back, with the recent translations under it.
+function show(text, result) {
+  $('form').hidden = true;
+  $('out').hidden = false;
+  $('recent').hidden = true;
+  UI.renderResult($('out'), result, {
+    onSource: (code) => run(text, code),
+    onEdit: () => {
+      $('form').hidden = false;
+      $('out').hidden = true;
+      renderRecent();
+      input.focus();
+      input.select();
+    },
+  });
+}
+
 async function run(text, source = '') {
   const id = ++req;
   const out = $('out');
   out.hidden = false;
+  $('recent').hidden = true;
   $('go').disabled = true;
   $('src').textContent = t('translating');
   UI.renderLoading(out, settings.targetLangs);
@@ -61,19 +80,39 @@ async function run(text, source = '') {
   $('go').disabled = false;
   $('src').textContent = '';
   if (res?.ok) {
-    $('form').hidden = true;
-    UI.renderResult(out, res, {
-      onSource: (code) => run(text, code),
-      onEdit: () => {
-        $('form').hidden = false;
-        input.focus();
-        input.select();
-      },
-    });
+    show(text, res);
   } else {
     $('form').hidden = false;
     UI.renderError(out, res || { error: t('errNoResponse') }, () => chrome.runtime.openOptionsPage());
   }
+}
+
+// The last few translations, one click to open again without asking the model.
+async function renderRecent() {
+  const entries = (await loadHistory()).slice(0, RECENT);
+  const list = $('recentList');
+  list.replaceChildren();
+  for (const entry of entries) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    const code = document.createElement('span');
+    code.className = 'pg-code';
+    code.textContent = entry.result.source || '?';
+    const text = document.createElement('span');
+    text.className = 'recent-text';
+    text.textContent = entry.text.replace(/\s+/g, ' ');
+    b.title = entry.text;
+    b.append(code, text);
+    b.addEventListener('click', () => {
+      req++;
+      input.value = entry.text;
+      show(entry.text, entry.result);
+    });
+    li.append(b);
+    list.append(li);
+  }
+  $('recent').hidden = !entries.length || !$('out').hidden;
 }
 
 $('form').addEventListener('submit', (e) => {
@@ -81,6 +120,8 @@ $('form').addEventListener('submit', (e) => {
   const text = input.value.trim();
   if (text) run(text);
 });
+
+renderRecent();
 
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'sync' && changes.settings) {
