@@ -145,7 +145,9 @@ await opt.goto(`chrome-extension://${id}/options.html`);
 await opt.waitForTimeout(300);
 await opt.click('#loadModels');
 await opt.waitForTimeout(600);
-const models = await opt.$$eval('#modelList option', (os) => os.map((o) => o.value));
+// the loaded list replaces the field with a select that offers every model, not only the current one
+const models = await opt.$$eval('#modelSelect option', (os) => os.map((o) => o.value).filter((v) => !v.startsWith('\u0000')));
+if ((await opt.inputValue('#modelSelect')) !== 'mock-1' || (await opt.isHidden('#modelSelect'))) errors.push('model select does not show the current model');
 await opt.click('#test');
 await opt.waitForTimeout(800);
 await opt.screenshot({ path: OUT + '7-options.png', fullPage: true });
