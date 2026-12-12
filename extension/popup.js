@@ -24,24 +24,6 @@ input.addEventListener('keydown', (e) => {
   }
 });
 
-// Pre-fill with the page selection, if any.
-try {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab?.id != null) {
-    const [res] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: () => window.getSelection()?.toString() || '',
-    });
-    const text = (res?.result || '').trim();
-    if (text) {
-      input.value = text.slice(0, 5000);
-      $('form').requestSubmit();
-    }
-  }
-} catch {
-  /* restricted page (chrome://, Web Store) */
-}
-
 let req = 0;
 const RECENT = 5;
 
@@ -116,6 +98,25 @@ $('form').addEventListener('submit', (e) => {
   const text = input.value.trim();
   if (text) run(text);
 });
+
+// Pre-fill with the page selection, if any, and translate it. This runs last: with the form's
+// submit handler not yet attached, a submit would reload the popup, again and again.
+try {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab?.id != null) {
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: () => window.getSelection()?.toString() || '',
+    });
+    const text = (res?.result || '').trim();
+    if (text) {
+      input.value = text.slice(0, 5000);
+      run(input.value);
+    }
+  }
+} catch {
+  /* restricted page (chrome://, Web Store) */
+}
 
 renderRecent();
 
