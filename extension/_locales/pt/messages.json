@@ -1,0 +1,375 @@
+{
+  "locale": {
+    "message": "pt-PT"
+  },
+  "extName": {
+    "message": "Polyglot — tradutor com LLM"
+  },
+  "extDescription": {
+    "message": "Selecione um texto e veja a tradução para todos os seus idiomas de uma vez com Gemini, ChatGPT, Claude ou qualquer modelo compatível com OpenAI."
+  },
+  "actionTitle": {
+    "message": "Polyglot — traduzir"
+  },
+  "commandTranslate": {
+    "message": "Traduzir o texto selecionado"
+  },
+  "contextMenu": {
+    "message": "Traduzir “%s”"
+  },
+  "errTimeout": {
+    "message": "O modelo não respondeu em 45 segundos."
+  },
+  "errConnect": {
+    "message": "Não foi possível ligar a $ARG1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintConnect": {
+    "message": "Verifique o endereço do servidor e a rede. Inicie o Ollama com OLLAMA_ORIGINS=\"chrome-extension://*\"."
+  },
+  "hintAuth": {
+    "message": "A chave de API parece incorreta ou não tem acesso a este modelo."
+  },
+  "hintRateLimit": {
+    "message": "Demasiados pedidos (o plano gratuito permite poucos). Aguarde um minuto."
+  },
+  "hintNotFound": {
+    "message": "Modelo não encontrado. Clique em “Carregar lista” nas definições e escolha outro."
+  },
+  "errGeminiNoText": {
+    "message": "O Gemini não devolveu texto ($ARG1$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonEmpty": {
+    "message": "resposta vazia"
+  },
+  "errEmptyReply": {
+    "message": "O modelo devolveu uma resposta vazia."
+  },
+  "errNoModel": {
+    "message": "Nenhum modelo selecionado."
+  },
+  "hintNoModel": {
+    "message": "Defina um modelo nas definições."
+  },
+  "errNoKey": {
+    "message": "Sem chave de API."
+  },
+  "hintNoKey": {
+    "message": "Abra as definições e cole a chave."
+  },
+  "errNoServer": {
+    "message": "Sem endereço do servidor."
+  },
+  "errUnknownProvider": {
+    "message": "Fornecedor desconhecido: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNotJson": {
+    "message": "O modelo não respondeu em JSON."
+  },
+  "hintOtherModel": {
+    "message": "Tente outro modelo."
+  },
+  "errBadJson": {
+    "message": "O modelo devolveu um JSON inválido."
+  },
+  "hintRetry": {
+    "message": "Tente novamente ou escolha outro modelo."
+  },
+  "errNoText": {
+    "message": "Nada para traduzir."
+  },
+  "speak": {
+    "message": "Ouvir"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "errTranslation": {
+    "message": "Falha na tradução"
+  },
+  "openSettings": {
+    "message": "Abrir definições"
+  },
+  "translate": {
+    "message": "Traduzir"
+  },
+  "translateSelection": {
+    "message": "Traduzir a seleção"
+  },
+  "settings": {
+    "message": "Definições"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "translating": {
+    "message": "A traduzir…"
+  },
+  "errExtensionUpdated": {
+    "message": "A extensão foi atualizada."
+  },
+  "hintReloadPage": {
+    "message": "Recarregue a página."
+  },
+  "errNoResponse": {
+    "message": "Sem resposta da extensão."
+  },
+  "translationTitle": {
+    "message": "Tradução"
+  },
+  "failed": {
+    "message": "Algo correu mal"
+  },
+  "popupPlaceholder": {
+    "message": "Escreva ou cole um texto…"
+  },
+  "optionsTitle": {
+    "message": "Polyglot — definições"
+  },
+  "optionsHeading": {
+    "message": "definições"
+  },
+  "sectionModel": {
+    "message": "Modelo"
+  },
+  "providerGroup": {
+    "message": "Fornecedor"
+  },
+  "providerCustom": {
+    "message": "Outro servidor"
+  },
+  "tagFree": {
+    "message": "grátis"
+  },
+  "tagPaid": {
+    "message": "API paga"
+  },
+  "tagCustom": {
+    "message": "OpenRouter, Groq, Ollama"
+  },
+  "hintGemini": {
+    "message": "Chave grátis: inicie sessão no Google AI Studio com a sua conta Google e clique em “Create API key”. Não é preciso cartão."
+  },
+  "hintOpenai": {
+    "message": "A subscrição do ChatGPT (Free ou Plus) não inclui chave de API: a API exige saldo próprio em platform.openai.com."
+  },
+  "hintAnthropic": {
+    "message": "A subscrição do Claude (Free ou Pro) não inclui chave de API: a API exige saldo próprio em console.anthropic.com."
+  },
+  "hintCustom": {
+    "message": "Qualquer servidor com API compatível com OpenAI. O OpenRouter tem modelos grátis (terminados em :free), o Groq tem um plano gratuito, o Ollama e o LM Studio funcionam localmente sem chave."
+  },
+  "baseUrlLabel": {
+    "message": "Endereço do servidor (API compatível com OpenAI)"
+  },
+  "apiKeyLabel": {
+    "message": "Chave de API"
+  },
+  "getKey": {
+    "message": "obter uma chave"
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "hide": {
+    "message": "Ocultar"
+  },
+  "keyPlaceholder": {
+    "message": "Cole a chave"
+  },
+  "keyNotNeeded": {
+    "message": "Não é necessária para servidores locais"
+  },
+  "keyNote": {
+    "message": "A chave fica guardada apenas neste navegador e é enviada apenas ao fornecedor escolhido."
+  },
+  "modelLabel": {
+    "message": "Modelo"
+  },
+  "modelExample": {
+    "message": "ex.: meta-llama/llama-3.3-70b-instruct:free"
+  },
+  "loadList": {
+    "message": "Carregar lista"
+  },
+  "check": {
+    "message": "Verificar"
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "loadingModels": {
+    "message": "A carregar modelos…"
+  },
+  "noServerAccess": {
+    "message": "Sem acesso ao endereço do servidor."
+  },
+  "modelsFound": {
+    "message": "Modelos encontrados: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "A verificar…"
+  },
+  "works": {
+    "message": "Funciona ($ARG1$ s)",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionLangs": {
+    "message": "Idiomas de tradução"
+  },
+  "langsNote": {
+    "message": "O texto é traduzido para todos os idiomas da lista, nesta ordem."
+  },
+  "addLang": {
+    "message": "Adicionar um idioma"
+  },
+  "add": {
+    "message": "Adicionar"
+  },
+  "langsEmpty": {
+    "message": "Adicione pelo menos um idioma"
+  },
+  "moveUp": {
+    "message": "Subir"
+  },
+  "moveDown": {
+    "message": "Descer"
+  },
+  "remove": {
+    "message": "Remover"
+  },
+  "hideSource": {
+    "message": "Ocultar a tradução para o idioma de origem"
+  },
+  "dictionary": {
+    "message": "Mostrar outras traduções para palavras e frases curtas"
+  },
+  "sectionTrigger": {
+    "message": "Quando mostrar a tradução"
+  },
+  "triggerIcon": {
+    "message": "Um botão ao lado do texto selecionado"
+  },
+  "triggerInstant": {
+    "message": "Logo após selecionar"
+  },
+  "triggerOff": {
+    "message": "Só pelo menu de contexto e pelo atalho"
+  },
+  "shortcutDefault": {
+    "message": "Atalho predefinido:"
+  },
+  "change": {
+    "message": "Alterar"
+  },
+  "sourceLangPick": {
+    "message": "Idioma de origem: $ARG1$. Escolha outro se foi detetado errado",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "editText": {
+    "message": "Editar o texto"
+  },
+  "googleSignIn": {
+    "message": "Iniciar sessão com o Google"
+  },
+  "googleSignedIn": {
+    "message": "Sessão iniciada como $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "googleSignOut": {
+    "message": "Terminar sessão"
+  },
+  "googleOrKey": {
+    "message": "Ou cole uma chave de API abaixo"
+  },
+  "googleNotConfigured": {
+    "message": "O início de sessão com o Google ainda não está configurado nesta versão, veja docs/google-sign-in.md"
+  },
+  "googleSignInFailed": {
+    "message": "Não foi possível iniciar sessão: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGoogleSession": {
+    "message": "A sessão do Google expirou"
+  },
+  "hintGoogleSession": {
+    "message": "Abra as definições e inicie sessão com o Google novamente."
+  },
+  "modelOther": {
+    "message": "Outro modelo…"
+  },
+  "historyRecent": {
+    "message": "Recentes"
+  },
+  "historyAll": {
+    "message": "Todo o histórico"
+  },
+  "historyTitle": {
+    "message": "Histórico do Polyglot"
+  },
+  "historyHeading": {
+    "message": "histórico"
+  },
+  "historySearch": {
+    "message": "Pesquisar"
+  },
+  "historyClear": {
+    "message": "Limpar histórico"
+  },
+  "historyClearConfirm": {
+    "message": "Eliminar todas as traduções guardadas? Não é possível desfazer."
+  },
+  "historyEmpty": {
+    "message": "As suas traduções vão aparecer aqui"
+  },
+  "historyNothingFound": {
+    "message": "Nada encontrado"
+  },
+  "historyDelete": {
+    "message": "Eliminar"
+  },
+  "sectionHistory": {
+    "message": "Histórico"
+  },
+  "keepHistory": {
+    "message": "Guardar o histórico de traduções neste navegador"
+  },
+  "historyOpen": {
+    "message": "Abrir o histórico"
+  }
+}
