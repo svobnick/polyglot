@@ -92,7 +92,7 @@ that provider. Nothing is sent to the developer; no analytics.
 Certify: not sold to third parties; not used for unrelated purposes; not used for creditworthiness
 or lending.
 
-**Privacy policy:** https://polyglot.svobnick.com/privacy
+**Privacy policy:** https://gist.github.com/svobnick/0de5a94e47adb480e26e76c426623fa1 (public gist of `store/privacy.md`; edit both together)
 
 ## Distribution
 
