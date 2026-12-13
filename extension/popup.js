@@ -1,5 +1,5 @@
 import { loadSettings } from './shared/settings.js';
-import { loadHistory } from './shared/history.js';
+import { loadHistory, removeEntry } from './shared/history.js';
 
 const UI = globalThis.PolyUI;
 const t = UI.t;
@@ -74,6 +74,7 @@ async function renderRecent() {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
+    b.className = 'recent-open';
     const code = document.createElement('span');
     code.className = 'pg-code';
     code.textContent = entry.result.source || '?';
@@ -87,7 +88,13 @@ async function renderRecent() {
       input.value = entry.text;
       show(entry.text, entry.result);
     });
-    li.append(b);
+    // Removes the entry at once, no confirmation: for something that landed there by accident.
+    const del = UI.iconButton('close', t('historyDelete'), async () => {
+      await removeEntry(entry.id);
+      renderRecent();
+    });
+    del.classList.add('recent-del');
+    li.append(b, del);
     list.append(li);
   }
   $('recent').hidden = !entries.length || !$('out').hidden;

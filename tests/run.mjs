@@ -198,6 +198,19 @@ await hist.fill('#search', 'привет');
 await hist.waitForTimeout(200);
 if ((await hist.locator('.entry').count()) !== 1) errors.push('history search does not look at translations');
 await hist.close();
+// the cross on a recent row removes it at once, without asking
+const delPopup = await ctx.newPage();
+await delPopup.setViewportSize({ width: 380, height: 520 });
+await delPopup.goto(`chrome-extension://${id}/popup.html`);
+await delPopup.waitForTimeout(300);
+const rows = await delPopup.locator('#recentList li').count();
+await delPopup.hover('#recentList li >> nth=0');
+await delPopup.screenshot({ path: OUT + '6d-recent-delete.png' });
+delPopup.on('dialog', (d) => (errors.push('deleting a recent entry asked to confirm'), d.dismiss()));
+await delPopup.click('#recentList .recent-del >> nth=0');
+await delPopup.waitForTimeout(200);
+if ((await delPopup.locator('#recentList li').count()) !== rows - 1) errors.push('the cross did not remove the recent entry');
+await delPopup.close();
 await setSettings(base);
 
 // 6) options page: list models + test
