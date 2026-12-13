@@ -21,7 +21,7 @@
     "message": "模型未在 45 秒內回應。"
   },
   "errConnect": {
-    "message": "無法連線到 $ARG1$。",
+    "message": "無法連接到 $ARG1$。",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -29,13 +29,13 @@
     }
   },
   "hintConnect": {
-    "message": "請檢查伺服器位址和網路。啟動 Ollama 時請設定 OLLAMA_ORIGINS=\"chrome-extension://*\"。"
+    "message": "請檢查伺服器地址和網絡。啟動 Ollama 時請設定 OLLAMA_ORIGINS=\"chrome-extension://*\"。"
   },
   "hintAuth": {
     "message": "API 金鑰可能有誤，或沒有存取此模型的權限。"
   },
   "hintRateLimit": {
-    "message": "要求次數過多（免費方案的限制較低）。請稍候一分鐘。"
+    "message": "請求次數過多（免費方案的限制較低）。請稍候一分鐘。"
   },
   "hintNotFound": {
     "message": "找不到模型。請在設定中按下「載入清單」，再選擇其他模型。"
@@ -67,7 +67,7 @@
     "message": "請開啟設定並貼上金鑰。"
   },
   "errNoServer": {
-    "message": "未提供伺服器位址。"
+    "message": "未提供伺服器地址。"
   },
   "errUnknownProvider": {
     "message": "不明的供應商：$ARG1$",
@@ -174,7 +174,7 @@
     "message": "任何提供相容 OpenAI API 的伺服器皆可。OpenRouter 有免費模型（名稱以 :free 結尾），Groq 有免費方案，Ollama 和 LM Studio 可在本機執行，不需要金鑰。"
   },
   "baseUrlLabel": {
-    "message": "伺服器位址（相容 OpenAI 的 API）"
+    "message": "伺服器地址（相容 OpenAI 的 API）"
   },
   "apiKeyLabel": {
     "message": "API 金鑰"
@@ -216,7 +216,7 @@
     "message": "正在載入模型…"
   },
   "noServerAccess": {
-    "message": "無法存取伺服器位址。"
+    "message": "無法存取伺服器地址。"
   },
   "modelsFound": {
     "message": "找到 $ARG1$ 個模型",
@@ -277,10 +277,10 @@
     "message": "選取後立即顯示"
   },
   "triggerOff": {
-    "message": "僅透過右鍵選單和快速鍵"
+    "message": "僅透過右鍵選單和快捷鍵"
   },
   "shortcutDefault": {
-    "message": "預設快速鍵："
+    "message": "預設快捷鍵："
   },
   "change": {
     "message": "變更"
