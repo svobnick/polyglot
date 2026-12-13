@@ -88,8 +88,9 @@ function renderProviderFields() {
 
 async function renderGoogle() {
   const gemini = settings.provider === 'gemini';
-  $('googleBlock').hidden = !gemini;
   const session = gemini ? await loadSession() : null;
+  // Without an OAuth client in this build there is nothing to sign in with: no block at all.
+  $('googleBlock').hidden = !gemini || (!isConfigured() && !session);
   $('googleOut').hidden = !!session;
   $('googleIn').hidden = !session;
   $('keyField').hidden = !!session;
@@ -102,8 +103,8 @@ async function renderGoogle() {
     who.append(before, b, after ?? '');
     return;
   }
-  $('googleSignIn').disabled = !isConfigured();
-  $('googleNote').textContent = isConfigured() ? t('googleOrKey') : t('googleNotConfigured');
+  $('googleSignIn').disabled = false;
+  $('googleNote').textContent = t('googleOrKey');
   $('googleNote').classList.remove('err');
 }
 

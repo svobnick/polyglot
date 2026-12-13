@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Oder füge unten einen API-Schlüssel ein"
   },
-  "googleNotConfigured": {
-    "message": "Die Google-Anmeldung ist in diesem Build noch nicht eingerichtet, siehe docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Anmeldung fehlgeschlagen: $ARG1$",
     "placeholders": {

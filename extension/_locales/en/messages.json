@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Or paste an API key below"
   },
-  "googleNotConfigured": {
-    "message": "Google sign-in is not set up in this build yet, see docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Could not sign in: $ARG1$",
     "placeholders": {

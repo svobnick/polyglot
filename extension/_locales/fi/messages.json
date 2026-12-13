@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Tai liitä API-avain alle"
   },
-  "googleNotConfigured": {
-    "message": "Google-kirjautumista ei ole vielä määritetty tähän versioon, katso docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Kirjautuminen epäonnistui: $ARG1$",
     "placeholders": {

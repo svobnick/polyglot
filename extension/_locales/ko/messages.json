@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "또는 아래에 API 키를 붙여 넣으세요"
   },
-  "googleNotConfigured": {
-    "message": "이 빌드에는 아직 Google 로그인이 설정되지 않았어요. docs/google-sign-in.md를 확인해 주세요"
-  },
   "googleSignInFailed": {
     "message": "로그인하지 못했어요: $ARG1$",
     "placeholders": {

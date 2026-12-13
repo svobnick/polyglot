@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Ou cole uma chave de API abaixo"
   },
-  "googleNotConfigured": {
-    "message": "O início de sessão com o Google ainda não está configurado nesta versão, veja docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Não foi possível iniciar sessão: $ARG1$",
     "placeholders": {

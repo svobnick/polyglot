@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Of plak hieronder een API-sleutel"
   },
-  "googleNotConfigured": {
-    "message": "Inloggen met Google is in deze versie nog niet ingesteld, zie docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Inloggen mislukt: $ARG1$",
     "placeholders": {

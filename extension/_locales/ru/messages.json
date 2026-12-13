@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Или вставьте API-ключ ниже"
   },
-  "googleNotConfigured": {
-    "message": "Вход через Google в этой сборке ещё не настроен, см. docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Не удалось войти: $ARG1$",
     "placeholders": {

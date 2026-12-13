@@ -16,7 +16,16 @@ for (const l of fs.readdirSync(path.join(EXT, '_locales'))) {
   if (l !== LOCALE) fs.rmSync(path.join(EXT, '_locales', l), { recursive: true });
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
-fs.writeFileSync(path.join(EXT, 'manifest.json'), JSON.stringify({ ...manifest, default_locale: LOCALE }));
+// A fake OAuth client and the permission it needs, so the Google sign-in block shows.
+fs.writeFileSync(
+  path.join(EXT, 'manifest.json'),
+  JSON.stringify({ ...manifest, default_locale: LOCALE, permissions: [...manifest.permissions, 'identity'] }),
+);
+const authFile = path.join(EXT, 'shared', 'google-auth.js');
+fs.writeFileSync(
+  authFile,
+  fs.readFileSync(authFile, 'utf8').replace("clientId: ''", "clientId: 'test.apps.googleusercontent.com'").replace("projectId: ''", "projectId: 'polyglot-test'"),
+);
 const EXPECT = {
   en: { check: 'Check', placeholder: 'Type or paste text…' },
   ru: { check: 'Проверить', placeholder: 'Введите или вставьте текст…' },
@@ -234,8 +243,8 @@ await opt.click('#langAddBtn');
 await opt.waitForTimeout(200);
 const langs = await sw.evaluate(async () => (await chrome.storage.sync.get('settings')).settings.targetLangs);
 
-// 7) Gemini: the Google sign-in block; signed out it is greyed out until an OAuth client is set up,
-// signed in it replaces the key field
+// 7) Gemini: the Google sign-in block (the copy has a fake OAuth client); signed in it replaces the
+// key field
 await opt.click('.provider >> nth=0');
 await opt.waitForTimeout(200);
 await opt.screenshot({ path: OUT + '8-google.png' });

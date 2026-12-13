@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "或在下方粘贴 API 密钥"
   },
-  "googleNotConfigured": {
-    "message": "此版本尚未配置 Google 登录，请参阅 docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "无法登录：$ARG1$",
     "placeholders": {

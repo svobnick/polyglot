@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Ya da aşağıya bir API anahtarı yapıştırın"
   },
-  "googleNotConfigured": {
-    "message": "Google ile oturum açma bu sürümde henüz ayarlanmadı, bkz. docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Oturum açılamadı: $ARG1$",
     "placeholders": {

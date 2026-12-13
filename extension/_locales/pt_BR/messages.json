@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Ou cole uma chave de API abaixo"
   },
-  "googleNotConfigured": {
-    "message": "O login com o Google ainda não está configurado nesta versão, veja docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Não foi possível entrar: $ARG1$",
     "placeholders": {

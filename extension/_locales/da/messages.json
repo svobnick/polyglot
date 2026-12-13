@@ -313,9 +313,6 @@
   "googleOrKey": {
     "message": "Eller indsæt en API-nøgle nedenfor"
   },
-  "googleNotConfigured": {
-    "message": "Login med Google er endnu ikke sat op i denne version, se docs/google-sign-in.md"
-  },
   "googleSignInFailed": {
     "message": "Kunne ikke logge ind: $ARG1$",
     "placeholders": {
