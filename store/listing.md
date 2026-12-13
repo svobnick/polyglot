@@ -1,5 +1,7 @@
 # Chrome Web Store listing
 
+Item ID: `mnnmkdhbbidbidcdnniknpjnckajmlbl`. Version 1.0.0 was submitted for review on 2026-12-13.
+
 Everything the developer console asks for, in the order of its tabs. The name and the short
 description come from `extension/_locales/*/messages.json` (`extName`, `extDescription`).
 

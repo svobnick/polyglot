@@ -37,7 +37,7 @@ the API key keeps working as before.
    `manifest.json`: the store build leaves it out while there is no client, and the settings page
    shows no Google block until both are there.
    The Web Store gives the published extension its own ID, so its redirect URI is
-   `https://<store item ID>.chromiumapp.org/`: add it to the same client.
+   `https://mnnmkdhbbidbidcdnniknpjnckajmlbl.chromiumapp.org/`: add it to the same client.
 6. Reload the extension on `chrome://extensions`. The pinned ID differs from the one an unpacked
    copy had before, so Chrome installs it as a new extension: settings and keys start over once.
 
