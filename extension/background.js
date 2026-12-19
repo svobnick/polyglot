@@ -118,7 +118,7 @@ function toError(e) {
     ok: false,
     error: e?.message || String(e),
     hint: e?.hint || '',
-    needsSetup: e?.status === 'config' || e?.status === 401 || e?.status === 403,
+    needsSetup: ['config', 'timeout', 401, 403].includes(e?.status),
   };
 }
 

@@ -22,7 +22,7 @@ async function request(url, init) {
   try {
     res = await fetch(url, { ...init, signal: ctrl.signal });
   } catch (e) {
-    if (e.name === 'AbortError') throw new ProviderError(t('errTimeout'));
+    if (e.name === 'AbortError') throw new ProviderError(t('errTimeout'), { hint: t('hintTimeout'), status: 'timeout' });
     throw new ProviderError(t('errConnect', new URL(url).host), { hint: t('hintConnect') });
   } finally {
     clearTimeout(timer);

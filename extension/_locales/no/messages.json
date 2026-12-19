@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "Modellen svarte ikke innen 45 sekunder."
   },
+  "hintTimeout": {
+    "message": "Modeller som resonnerer før de svarer, for eksempel Opus eller Gemini Pro, kan være så trege. Velg en raskere modell i innstillingene, eller sjekk nettverket."
+  },
   "errConnect": {
     "message": "Kunne ikke koble til $ARG1$.",
     "placeholders": {

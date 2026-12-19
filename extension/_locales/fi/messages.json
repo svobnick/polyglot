@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "Malli ei vastannut 45 sekunnin kuluessa."
   },
+  "hintTimeout": {
+    "message": "Ennen vastaamista päättelevät mallit, kuten Opus tai Gemini Pro, voivat olla näin hitaita. Valitse asetuksista nopeampi malli tai tarkista verkkoyhteys."
+  },
   "errConnect": {
     "message": "Yhteys kohteeseen $ARG1$ epäonnistui.",
     "placeholders": {

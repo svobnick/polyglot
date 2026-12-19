@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "The model did not answer within 45 seconds."
   },
+  "hintTimeout": {
+    "message": "Models that reason before answering, such as Opus or Gemini Pro, can be this slow. Pick a faster model in the settings, or check the network."
+  },
   "errConnect": {
     "message": "Could not connect to $ARG1$.",
     "placeholders": {

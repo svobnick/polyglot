@@ -64,6 +64,8 @@ class H(BaseHTTPRequestHandler):
         codes = re.findall(r'(\b[a-z]{2}(?:-[A-Za-z]+)?) \(', user.split('\n')[0])
         text = user.split('<<<\n', 1)[1].rsplit('\n>>>', 1)[0]
         time.sleep(FIXTURES.get('delay_ms', 0) / 1000)
+        if text == 'Take your time.':  # slower than the test's shortened timeout
+            time.sleep(3)
         fixture = FIXTURES.get('translations', {}).get(text)
         if fixture:
             tr = {c: fixture['langs'].get(c, {'text': f'[{c}] {text}', 'alts': []}) for c in codes}

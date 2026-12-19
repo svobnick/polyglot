@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "Model 45 saniye içinde yanıt vermedi."
   },
+  "hintTimeout": {
+    "message": "Yanıt vermeden önce akıl yürüten modeller, örneğin Opus veya Gemini Pro, bu kadar yavaş olabilir. Ayarlardan daha hızlı bir model seçin veya bağlantıyı kontrol edin."
+  },
   "errConnect": {
     "message": "$ARG1$ adresine bağlanılamadı.",
     "placeholders": {

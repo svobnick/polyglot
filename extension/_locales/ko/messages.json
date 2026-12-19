@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "모델이 45초 안에 응답하지 않았어요."
   },
+  "hintTimeout": {
+    "message": "Opus나 Gemini Pro처럼 답하기 전에 추론하는 모델은 이만큼 느릴 수 있습니다. 설정에서 더 빠른 모델을 선택하거나 네트워크를 확인하세요."
+  },
   "errConnect": {
     "message": "$ARG1$에 연결할 수 없어요.",
     "placeholders": {

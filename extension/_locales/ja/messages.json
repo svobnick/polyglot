@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "モデルから 45 秒以内に応答がありませんでした。"
   },
+  "hintTimeout": {
+    "message": "Opus や Gemini Pro のように回答前に推論するモデルは、この程度時間がかかることがあります。設定でより速いモデルを選ぶか、ネットワークを確認してください。"
+  },
   "errConnect": {
     "message": "$ARG1$ に接続できませんでした。",
     "placeholders": {

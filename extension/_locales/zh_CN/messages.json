@@ -20,6 +20,9 @@
   "errTimeout": {
     "message": "模型在 45 秒内没有响应。"
   },
+  "hintTimeout": {
+    "message": "像 Opus 或 Gemini Pro 这样先推理再回答的模型可能会这么慢。请在设置中选择更快的模型，或检查网络。"
+  },
   "errConnect": {
     "message": "无法连接到 $ARG1$。",
     "placeholders": {

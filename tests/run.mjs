@@ -21,6 +21,9 @@ fs.writeFileSync(
   path.join(EXT, 'manifest.json'),
   JSON.stringify({ ...manifest, default_locale: LOCALE, permissions: [...manifest.permissions, 'identity'] }),
 );
+// A 1.5 s timeout instead of 45 s, so the timeout error can be tested.
+const providersFile = path.join(EXT, 'shared', 'providers.js');
+fs.writeFileSync(providersFile, fs.readFileSync(providersFile, 'utf8').replace('const TIMEOUT_MS = 45_000;', 'const TIMEOUT_MS = 1_500;'));
 const authFile = path.join(EXT, 'shared', 'google-auth.js');
 fs.writeFileSync(
   authFile,
@@ -179,6 +182,17 @@ await selPopup.waitForTimeout(800);
 if (loads !== 1) errors.push(`popup with a selection loaded ${loads} times`);
 if (await selPopup.isHidden('#out')) errors.push('popup did not translate the page selection');
 await selPopup.close();
+
+// 5c) a model that does not answer in time: the error says what to do and offers the settings
+const slow = await ctx.newPage();
+await slow.setViewportSize({ width: 380, height: 520 });
+await slow.goto(`chrome-extension://${id}/popup.html`);
+await slow.fill('#input', 'Take your time.');
+await slow.keyboard.press('Meta+Enter');
+await slow.waitForTimeout(2500);
+await slow.screenshot({ path: OUT + '6e-timeout.png' });
+if (!(await slow.isVisible('.pg-error-hint')) || !(await slow.isVisible('.pg-error .pg-link-btn'))) errors.push('timeout error has no hint or settings button');
+await slow.close();
 
 // 5b) history: a fresh popup lists the recent translations and opens one without a new request;
 // the history page shows them all and searches through the translations too
