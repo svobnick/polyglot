@@ -19,3 +19,6 @@ dist/
 *.zip
 *.crx
 *.pem
+
+# Working notes for the coding agent, kept local only
+CLAUDE.md
