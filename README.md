@@ -3,7 +3,13 @@
 A Chrome extension that translates the selected text on a page through an LLM, into every saved
 language at once — the old Google Translate bubble, with your own model behind it.
 
-> "Polyglot" is a working name.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/mnnmkdhbbidbidcdnniknpjnckajmlbl)**
+— works in Chrome, Brave, Edge and other Chromium browsers.
+
+[![A minute of Polyglot: a paragraph and a word translated into several languages at once, the settings, the toolbar window](docs/demo.gif)](docs/demo.mp4)
+
+*The full minute: [docs/demo.mp4](docs/demo.mp4). It runs on a mock model; in use, the model you
+choose answers.*
 
 ## Features
 
@@ -54,6 +60,5 @@ extension against a mock OpenAI-compatible server, walks through the bubble, the
 settings page in English and in Russian, and saves screenshots to `tests/shots/<locale>/`.
 
 `npm run demo` records a short captioned video of the extension on the same mock to
-`tests/shots/demo/polyglot-demo.mp4` (needs `ffmpeg`; `LOCALE=en` for English).
-
-The layout of the repo and the working rules are in `CLAUDE.md`.
+`tests/shots/demo/polyglot-demo.mp4` (needs `ffmpeg`; `LOCALE=en` for English). The one in
+`docs/` is that video in English, with `docs/demo.gif` cut from its first scenes.
