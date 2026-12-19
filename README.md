@@ -11,6 +11,17 @@ language at once — the old Google Translate bubble, with your own model behind
 *The full minute: [docs/demo.mp4](docs/demo.mp4). It runs on a mock model; in use, the model you
 choose answers.*
 
+## Why
+
+Polyglot is inspired by Google's own Google Translate extension for Chrome: select a word, click,
+read the translation in a bubble. That extension has gone years without real updates and still
+translates into one language at a time. Polyglot keeps the gesture and puts a language model of
+your choice behind it, answering in all your languages at once.
+
+It is a non-commercial project: free, with no ads, no accounts, no tracking and no server of its
+own. You bring the model and the key; the text goes from your browser straight to that provider.
+Polyglot is not affiliated with Google.
+
 ## Features
 
 - Select text and a button appears beside it; click it for a bubble with the translations into
@@ -62,3 +73,7 @@ settings page in English and in Russian, and saves screenshots to `tests/shots/<
 `npm run demo` records a short captioned video of the extension on the same mock to
 `tests/shots/demo/polyglot-demo.mp4` (needs `ffmpeg`; `LOCALE=en` for English). The one in
 `docs/` is that video in English, with `docs/demo.gif` cut from its first scenes.
+
+## License
+
+[MIT](LICENSE). The Chrome Web Store build is the same code, packaged by `scripts/package.py`.
