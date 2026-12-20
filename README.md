@@ -6,9 +6,9 @@ language at once — the old Google Translate bubble, with your own model behind
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/mnnmkdhbbidbidcdnniknpjnckajmlbl)**
 — works in Chrome, Brave, Edge and other Chromium browsers.
 
-[![A minute of Polyglot: a paragraph and a word translated into several languages at once, the settings, the toolbar window](docs/demo.gif)](docs/demo.mp4)
+[![Polyglot in 75 seconds: a paragraph and a word translated into several languages at once, the settings, the toolbar window](docs/demo.gif)](docs/demo.mp4)
 
-*The full minute: [docs/demo.mp4](docs/demo.mp4). It runs on a mock model; in use, the model you
+*The full video: [docs/demo.mp4](docs/demo.mp4). It runs on a mock model; in use, the model you
 choose answers.*
 
 ## Why
