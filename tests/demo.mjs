@@ -17,7 +17,11 @@ const H = 800;
 
 const CAPTIONS = {
   ru: {
-    intro: 'Polyglot — перевод выделенного текста через LLM, сразу на все ваши языки',
+    intro: 'Перевод выделенного текста через LLM — сразу на все ваши языки',
+    chPage: ['Перевод на странице', 'Выделите текст и нажмите на кнопку'],
+    chSettings: ['Настройки', 'Свой провайдер, ключ и список языков'],
+    chAgain: ['Результат', 'Тот же абзац — с новым списком языков'],
+    chPopup: ['Окно расширения', 'Перевод текста, вставленного вручную'],
     select: 'Выделите текст — рядом появится кнопка',
     bubble: 'Один запрос к модели — перевод на все сохранённые языки',
     word: 'Для слова или короткой фразы — ещё и варианты, как в словаре',
@@ -29,7 +33,11 @@ const CAPTIONS = {
     outro: 'Это демо на подставной модели: в работе ответы даст выбранная LLM',
   },
   en: {
-    intro: 'Polyglot — translate the selection through an LLM, into all your languages at once',
+    intro: 'Translate the selection through an LLM, into all your languages at once',
+    chPage: ['On the page', 'Select text and press the button'],
+    chSettings: ['Settings', 'Your own provider, key and languages'],
+    chAgain: ['The result', 'The same paragraph, with the new languages'],
+    chPopup: ['The toolbar popup', 'Translate text you type or paste'],
     select: 'Select text and a button appears beside it',
     bubble: 'One request to the model — every saved language',
     word: 'For a word or a short phrase, dictionary-style alternatives too',
@@ -64,7 +72,9 @@ const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.t
   deviceScaleFactor: 1,
 });
 
-// A visible cursor with a click ripple, and a caption bar: headless video shows neither by itself.
+// A visible cursor with a click ripple, a caption bar, and a full-window card between the sections:
+// headless video shows none of them by itself. A page opened with #__demo=<card> starts under that
+// card (the hash is dropped before the page's own scripts run), so a navigation never shows a cut.
 await ctx.addInitScript(() => {
   const install = () => {
     if (document.getElementById('__demo_cursor')) return;
@@ -74,28 +84,58 @@ await ctx.addInitScript(() => {
         pointer-events: none; transform: translate(-100px, -100px); transition: none; }
       #__demo_cursor svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
       .__demo_ripple { position: fixed; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-        border: 2px solid rgba(15,118,110,.8); pointer-events: none; z-index: 2147483646;
+        border: 2px solid rgba(15,118,110,.8); pointer-events: none; z-index: 2147483645;
         animation: __demo_r .45s ease-out forwards; }
       @keyframes __demo_r { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
       #__demo_caption { position: fixed; left: 50%; top: 10px; transform: translateX(-50%);
-        max-width: 1000px; padding: 12px 22px; border-radius: 12px; z-index: 2147483645;
+        max-width: 1000px; padding: 12px 22px; border-radius: 12px; z-index: 2147483644;
         background: rgba(20,24,28,.88); color: #fff; pointer-events: none; text-align: center;
         font: 500 20px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         opacity: 0; transition: opacity .25s ease; }
-      #__demo_caption.on { opacity: 1; }`;
+      #__demo_caption.on { opacity: 1; }
+      #__demo_cover { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: radial-gradient(120% 120% at 30% 20%, #134e4a 0%, #0f2a2a 45%, #111518 100%);
+        color: #fff; text-align: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        opacity: 0; transition: opacity .45s ease; }
+      #__demo_cover.on { opacity: 1; }
+      #__demo_cover.instant { transition: none; }
+      #__demo_cover > * { transform: translateY(10px); opacity: 0; transition: transform .6s ease, opacity .6s ease; }
+      #__demo_cover.on > * { transform: none; opacity: 1; }
+      #__demo_cover.on.swap > * { transform: translateY(-10px); opacity: 0; transition-duration: .25s; transition-delay: 0s; }
+      #__demo_cover.on > :nth-child(2) { transition-delay: .08s; }
+      #__demo_cover.on > :nth-child(3) { transition-delay: .16s; }
+      #__demo_cover .step { font-weight: 600; font-size: 15px; line-height: 1; letter-spacing: .12em; color: #5eead4; min-height: 15px; }
+      #__demo_cover .title { font-weight: 700; font-size: 58px; line-height: 1.1; letter-spacing: -.01em; }
+      #__demo_cover .sub { font-size: 24px; line-height: 1.4; color: rgba(255,255,255,.78); max-width: 900px; }`;
     const cursor = document.createElement('div');
     cursor.id = '__demo_cursor';
     cursor.innerHTML =
       '<svg viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9 3.9 7.4-2.9 1.5-3.9-7.5L4 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
     const caption = document.createElement('div');
     caption.id = '__demo_caption';
-    document.documentElement.append(style, caption, cursor);
+    const cover = document.createElement('div');
+    cover.id = '__demo_cover';
+    cover.innerHTML = '<div class="step"></div><div class="title"></div><div class="sub"></div>';
+    const fill = (card) => {
+      cover.querySelector('.step').textContent = card.step || '';
+      cover.querySelector('.title').textContent = card.title || '';
+      cover.querySelector('.sub').textContent = card.sub || '';
+    };
+    if (location.hash.startsWith('#__demo=')) {
+      fill(JSON.parse(decodeURIComponent(location.hash.slice(8))));
+      cover.classList.add('on', 'instant');
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    document.documentElement.append(style, caption, cursor, cover);
     const last = JSON.parse(sessionStorage.getItem('__demo_pos') || 'null');
     if (last) cursor.style.transform = `translate(${last[0] - 4}px, ${last[1] - 2}px)`;
     addEventListener('mousemove', (e) => {
       cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 2}px)`;
       sessionStorage.setItem('__demo_pos', JSON.stringify([e.clientX, e.clientY]));
-      if (document.documentElement.lastElementChild !== cursor) document.documentElement.append(cursor);
+      // The bubble's host has the same z-index, so the cursor and then the card stay last in the DOM.
+      const root = document.documentElement;
+      if (root.lastElementChild !== cover || cover.previousElementSibling !== cursor) root.append(cursor, cover);
     }, true);
     addEventListener('mousedown', (e) => {
       const r = document.createElement('div');
@@ -105,6 +145,24 @@ await ctx.addInitScript(() => {
       document.documentElement.append(r);
       setTimeout(() => r.remove(), 500);
     }, true);
+    window.__cover = (card) => {
+      cover.classList.remove('instant');
+      if (!cover.classList.contains('on')) {
+        fill(card);
+        cover.classList.add('on');
+        return;
+      }
+      // Already showing a card: the old text slides away, the new one comes in.
+      cover.classList.add('swap');
+      setTimeout(() => {
+        fill(card);
+        cover.classList.remove('swap');
+      }, 300);
+    };
+    window.__uncover = () => {
+      cover.classList.remove('instant');
+      cover.classList.remove('on');
+    };
     window.__caption = (text) => {
       caption.classList.remove('on');
       if (!text) return;
@@ -156,17 +214,60 @@ await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 
 
 const wait = (ms) => page.waitForTimeout(ms);
 const caption = (text) => page.evaluate((t) => window.__caption?.(t), text);
+// Runs step(e) as often as the browser takes it for ms, e going from 0 to 1 eased by the clock:
+// every rendered frame gets a new position, and a slow step only makes the next one larger.
+async function animate(ms, step) {
+  const t0 = performance.now();
+  for (;;) {
+    const t = Math.min(1, (performance.now() - t0) / ms);
+    await step(easeInOut(t));
+    if (t === 1) return;
+    await new Promise((r) => setTimeout(r, 4));
+  }
+}
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 let pos = { x: W / 2, y: H / 2 };
-async function moveTo(x, y, steps = 28) {
-  await page.mouse.move(x, y, { steps });
+// Glides the real mouse there; the time grows with the distance.
+async function moveTo(x, y, ms) {
+  const from = pos;
+  const dist = Math.hypot(x - from.x, y - from.y);
+  ms ??= Math.min(1000, Math.max(380, 280 + dist * 0.8));
+  await animate(ms, (e) => page.mouse.move(from.x + (x - from.x) * e, from.y + (y - from.y) * e));
   pos = { x, y };
 }
 async function clickAt(x, y) {
   await moveTo(x, y);
-  await wait(150);
+  await wait(180);
   await page.mouse.down();
+  await wait(60);
   await page.mouse.up();
 }
+async function clickOn(locator) {
+  const b = await locator.boundingBox();
+  await clickAt(b.x + b.width / 2, b.y + b.height / 2);
+}
+// Scrolls by dy over about half a second, a little every frame.
+async function scrollBy(dy, ms = 600) {
+  let done = 0;
+  await animate(ms, async (e) => {
+    const to = Math.round(dy * e);
+    if (to !== done) await page.mouse.wheel(0, to - done);
+    done = to;
+  });
+}
+// Fades the window to a section card, opens url under the same card, then fades it away.
+async function section(url, card, prepare) {
+  await caption('');
+  await page.evaluate((c) => window.__cover?.(c), card);
+  await wait(650);
+  await page.goto(`${url}#__demo=${encodeURIComponent(JSON.stringify(card))}`);
+  if (prepare) await prepare();
+  await page.mouse.move(pos.x, pos.y); // the new page draws the cursor where it was
+  await wait(1500);
+  await page.evaluate(() => window.__uncover());
+  await wait(500);
+}
+const card = ([title, sub], step) => ({ step: step ? `${step} / 4` : '', title, sub });
 // Viewport point of a character offset in the first text node of an element (end: true = after the last char).
 function textPoint(selector, end = false) {
   return page.evaluate(
@@ -186,11 +287,10 @@ async function dragSelect(selector) {
   const a = await textPoint(selector);
   const b = await textPoint(selector, true);
   await moveTo(a.x, a.y);
-  await wait(200);
+  await wait(220);
   await page.mouse.down();
-  await page.mouse.move(b.x, b.y, { steps: 45 });
+  await moveTo(b.x, b.y, 1100);
   await page.mouse.up();
-  pos = b;
 }
 // Where the mouse let go of the selection: the button sits 8px right and below the pointer, or
 // above the line when that would come within 16px of the bottom of the window (28px button).
@@ -205,23 +305,31 @@ async function fabPoint() {
     return { x: x + 14, y: Math.max(4, Math.min(y, vh - 28 - 16)) + 14 };
   });
 }
+async function clickFab() {
+  const f = await fabPoint();
+  await clickAt(f.x, f.y);
+}
 async function clickOff() {
   await clickAt(W - 60, 120);
 }
 
 // ---------- scenes ----------
 
-await page.goto(`${BASE}/demo/article.html`);
-await moveTo(W / 2 + 200, 160, 1);
-await caption(CAPTIONS.intro);
-await wait(2600);
+const ARTICLE = `${BASE}/demo/article.html`;
+pos = { x: W / 2 + 200, y: 170 };
+await page.goto(`${ARTICLE}#__demo=${encodeURIComponent(JSON.stringify({ title: 'Polyglot', sub: CAPTIONS.intro }))}`);
+await page.mouse.move(pos.x, pos.y);
+await wait(2400);
+await page.evaluate((c) => window.__cover(c), card(CAPTIONS.chPage, 1));
+await wait(2000);
+await page.evaluate(() => window.__uncover());
+await wait(500);
 
 // 1. select a paragraph, click the button
 await caption(CAPTIONS.select);
 await dragSelect('#p1');
-await wait(900);
-let f = await fabPoint();
-await clickAt(f.x, f.y);
+await wait(800);
+await clickFab();
 await caption(CAPTIONS.bubble);
 await wait(3800);
 
@@ -230,11 +338,10 @@ await clickOff();
 await caption(CAPTIONS.word);
 const w = await page.locator('#word').boundingBox();
 await moveTo(w.x + w.width / 2, w.y + w.height / 2);
-await wait(200);
+await wait(250);
 await page.mouse.dblclick(w.x + w.width / 2, w.y + w.height / 2);
 await wait(700);
-f = await fabPoint();
-await clickAt(f.x, f.y);
+await clickFab();
 await wait(3800);
 
 // 3. German quote: source hidden
@@ -242,70 +349,58 @@ await clickOff();
 await caption(CAPTIONS.source);
 await dragSelect('#p3');
 await wait(700);
-f = await fabPoint();
-await clickAt(f.x, f.y);
+await clickFab();
 await wait(3800);
 
 // 4. settings
 await clickOff();
-await caption('');
-await page.goto(`chrome-extension://${id}/options.html`);
-await page.addStyleTag({ content: 'main { padding-top: 84px; }' }); // room for the caption
+await section(`chrome-extension://${id}/options.html`, card(CAPTIONS.chSettings, 2), () =>
+  page.addStyleTag({ content: 'main { padding-top: 84px; }' }), // room for the caption
+);
 await caption(CAPTIONS.settings);
-await wait(600);
-const gemini = await page.locator('.provider').first().boundingBox();
-await clickAt(gemini.x + gemini.width / 2, gemini.y + gemini.height / 2);
+await wait(500);
+await clickOn(page.locator('.provider').first());
 await wait(2600);
-const custom = await page.locator('.provider').nth(3).boundingBox();
-await clickAt(custom.x + custom.width / 2, custom.y + custom.height / 2);
+await clickOn(page.locator('.provider').nth(3));
 await wait(1500);
-const check = await page.locator('#test').boundingBox();
-await clickAt(check.x + check.width / 2, check.y + check.height / 2);
+await clickOn(page.locator('#test'));
 await wait(2600);
 
 await caption(CAPTIONS.langs);
-for (let i = 0; i < 8; i++) {
-  await page.mouse.wheel(0, 60);
-  await wait(35);
-}
+await scrollBy(480, 900);
 await wait(600);
 await page.selectOption('#langAdd', 'es');
-const add = await page.locator('#langAddBtn').boundingBox();
-await clickAt(add.x + add.width / 2, add.y + add.height / 2);
+await clickOn(page.locator('#langAddBtn'));
 await wait(1200);
-const enRow = page.locator('#langList li', { hasText: 'en' }).locator('button').nth(2);
-const del = await enRow.boundingBox();
-await clickAt(del.x + del.width / 2, del.y + del.height / 2);
+await clickOn(page.locator('#langList li', { hasText: 'en' }).locator('button').nth(2));
 await wait(2000);
 
 // 5. back to the article: three languages now
-await caption('');
-await page.goto(`${BASE}/demo/article.html`);
+await section(ARTICLE, card(CAPTIONS.chAgain, 3));
 await caption(CAPTIONS.again);
 await dragSelect('#p1');
 await wait(700);
-f = await fabPoint();
-await clickAt(f.x, f.y);
+await clickFab();
 await wait(4000);
 
 // 6. popup
 await clickOff();
-await caption('');
-await page.goto(`chrome-extension://${id}/popup.html`);
-await page.addStyleTag({
-  content: 'html{background:#e9ecef;min-height:100%} body{margin:96px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.18)}',
-});
+await section(`chrome-extension://${id}/popup.html`, card(CAPTIONS.chPopup, 4), () =>
+  page.addStyleTag({
+    content: 'html{background:#e9ecef;min-height:100%} body{margin:96px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.18)}',
+  }),
+);
 await caption(CAPTIONS.popup);
 const input = await page.locator('#input').boundingBox();
 await clickAt(input.x + 60, input.y + 30);
 await page.keyboard.type('See you at the station at nine.', { delay: 55 });
 await wait(300);
-const go = await page.locator('#go').boundingBox();
-await clickAt(go.x + go.width / 2, go.y + go.height / 2);
+await clickOn(page.locator('#go'));
 await wait(3500);
 
-await caption(CAPTIONS.outro);
-await wait(3200);
+await caption('');
+await page.evaluate((c) => window.__cover(c), { title: 'Polyglot', sub: CAPTIONS.outro });
+await wait(3400);
 
 await cdp.send('Page.stopScreencast');
 const end = Date.now() / 1000;
@@ -322,7 +417,7 @@ fs.writeFileSync(concat, list.join('\n') + '\n');
 const mp4 = path.join(OUT, 'polyglot-demo.mp4');
 execFileSync('ffmpeg', [
   '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', concat,
-  '-vf', `fps=30,scale=${W}:${H}:flags=lanczos,format=yuv420p`,
+  '-vf', `fps=60,scale=${W}:${H}:flags=lanczos,format=yuv420p`,
   '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', mp4,
 ]);
 fs.rmSync(FRAMES, { recursive: true });
