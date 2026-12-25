@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mockSentry } from './mock-sentry.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -18,6 +19,7 @@ const H = 800;
 const EXT = fs.mkdtempSync(path.join(os.tmpdir(), 'polyglot-store-ext-'));
 fs.cpSync(path.join(ROOT, 'extension'), EXT, { recursive: true });
 for (const l of fs.readdirSync(path.join(EXT, '_locales'))) if (l !== 'en') fs.rmSync(path.join(EXT, '_locales', l), { recursive: true });
+mockSentry(EXT, 8765);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });

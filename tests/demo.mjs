@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mockSentry } from './mock-sentry.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LOCALE = process.env.LOCALE || 'ru';
@@ -58,6 +59,7 @@ for (const l of fs.readdirSync(path.join(EXT, '_locales'))) {
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
 fs.writeFileSync(path.join(EXT, 'manifest.json'), JSON.stringify({ ...manifest, default_locale: LOCALE }));
+mockSentry(EXT, 8765);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });

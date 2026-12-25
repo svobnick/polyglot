@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mockSentry } from './mock-sentry.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HERE, '..', 'extension');
@@ -16,12 +17,7 @@ for (const l of fs.readdirSync(path.join(EXT, '_locales'))) {
   if (l !== LOCALE) fs.rmSync(path.join(EXT, '_locales', l), { recursive: true });
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
-// Error reports go to the mock, as to a Sentry project.
-const reportFile = path.join(EXT, 'shared', 'report.js');
-fs.writeFileSync(
-  reportFile,
-  fs.readFileSync(reportFile, 'utf8').replace("SENTRY_DSN = ''", "SENTRY_DSN = 'http://testkey@127.0.0.1:8765/42'"),
-);
+mockSentry(EXT, 8765);
 // A fake OAuth client and the permission it needs, so the Google sign-in block shows.
 fs.writeFileSync(
   path.join(EXT, 'manifest.json'),
