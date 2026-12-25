@@ -1,6 +1,6 @@
 # Polyglot — privacy policy
 
-*Effective December 25, 2026*
+*Effective December 26, 2026*
 
 Polyglot is a Chrome extension that translates the text you select. It has no server of its own:
 the developer receives nothing you translate, no keys, no usage statistics and no analytics. The
