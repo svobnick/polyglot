@@ -322,6 +322,7 @@ for (const want of ['warning BadReply bad-json', 'error BadReply bad-json', 'war
 if (/readable|привет|once|schema here|chrome-extension:/i.test(JSON.stringify(reported.map((r) => ({ ...r, exception: 0 }))))) {
   errors.push('a report carries the text or an address');
 }
+if (reported.some((r) => r.user?.ip_address !== '0.0.0.0')) errors.push('a report lets Sentry keep the IP address');
 for (const x of [mangled, once, never, plain]) await x.page.close();
 await opt.reload();
 await opt.waitForTimeout(300);

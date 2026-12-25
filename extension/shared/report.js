@@ -45,6 +45,8 @@ export async function report({ type, value, stack, level = 'error', tags = {}, e
       extra,
       fingerprint,
       request: { headers: { 'User-Agent': navigator.userAgent } },
+      // Without an address of its own an event gets the sender's, and the city that goes with it.
+      user: { ip_address: '0.0.0.0' },
       exception: { values: [{ type, value, stacktrace: trace.length ? { frames: trace } : undefined }] },
     };
     const dsn = new URL(SENTRY_DSN);

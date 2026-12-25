@@ -36,7 +36,8 @@ the answer format the extension asks for, or when the extension itself breaks, a
 - the versions of the extension and the browser, your operating system and interface language.
 
 It never carries the text you translate, the translations, your API keys or the address of the
-page. Sentry receives your IP address with the request, as any server does. Reports are on by
+page. Sentry receives your IP address with the request, as any server does; the report carries a
+blank address in its place, so neither yours nor your city is recorded with it. Reports are on by
 default; turn them off in the settings.
 
 ## What stays in your browser
