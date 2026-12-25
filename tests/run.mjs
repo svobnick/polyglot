@@ -276,6 +276,32 @@ await opt.click('#googleSignOut');
 await opt.waitForTimeout(200);
 if (await sw.evaluate(async () => (await chrome.storage.local.get('googleAuth')).googleAuth)) errors.push('sign out kept the session');
 
+// 8) replies a model gets wrong: mended where they can be, asked again where not
+await setSettings({ ...base, targetLangs: ['ru'] });
+const sent = () => fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+if (sent()[0].response_format?.type !== 'json_schema') errors.push('the reply was not asked for by a schema');
+async function popupTranslate(text) {
+  const p = await ctx.newPage();
+  await p.setViewportSize({ width: 380, height: 520 });
+  await p.goto(`chrome-extension://${id}/popup.html`);
+  const before = sent().length;
+  await p.fill('#input', text);
+  await p.keyboard.press('Meta+Enter');
+  await p.waitForTimeout(800);
+  return { page: p, requests: sent().slice(before), error: await p.locator('.pg-error-title').count() };
+}
+const mangled = await popupTranslate('Mangle the reply.');
+if (mangled.error || mangled.requests.length !== 1) errors.push('a mangled reply was not mended');
+else if (!(await mangled.page.textContent('.pg-row:not(.pg-orig) .pg-text')).includes('"привет"')) errors.push('the mended reply lost its quotes');
+const once = await popupTranslate('Fail only once.');
+if (once.error || once.requests.length !== 2) errors.push(`an unreadable reply was not asked for again (${once.requests.length} requests)`);
+const never = await popupTranslate('Never readable.');
+if (!never.error || never.requests.length !== 2) errors.push(`a reply that stays unreadable: ${never.error} errors, ${never.requests.length} requests`);
+await never.page.screenshot({ path: OUT + '10-unreadable.png' });
+const plain = await popupTranslate('No schema here.');
+if (plain.error || plain.requests.length !== 2 || plain.requests[1].response_format) errors.push('a server refusing the schema was not asked without it');
+for (const x of [mangled, once, never, plain]) await x.page.close();
+
 console.log('models:', models);
 console.log('test status:', JSON.stringify(statusText));
 console.log('langs after add:', langs);

@@ -1,5 +1,6 @@
 import { loadSettings, loadKeys, langName } from './shared/settings.js';
-import { complete, listModels, ProviderError } from './shared/providers.js';
+import { complete, listModels, ProviderError, ReplyError } from './shared/providers.js';
+import { parseReply, replySchema } from './shared/reply.js';
 import { addEntry } from './shared/history.js';
 import { GOOGLE_OAUTH, accessToken, GoogleAuthError } from './shared/google-auth.js';
 
@@ -40,18 +41,6 @@ function buildPrompt(text, targets, dictionary, source) {
   return { system, user };
 }
 
-export function parseReply(raw) {
-  let s = String(raw).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-  const start = s.indexOf('{');
-  const end = s.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new ProviderError(t('errNotJson'), { hint: t('hintOtherModel') });
-  try {
-    return JSON.parse(s.slice(start, end + 1));
-  } catch {
-    throw new ProviderError(t('errBadJson'), { hint: t('hintRetry') });
-  }
-}
-
 const base = (code) => String(code || '').toLowerCase().split(/[-_]/)[0];
 
 // ---------- translate ----------
@@ -70,6 +59,19 @@ async function googleAuth(provider) {
   }
 }
 
+// One unusable reply is worth a second try: the same request usually comes back whole.
+async function ask(settings, keys, request) {
+  const google = await googleAuth(settings.provider);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const reply = await complete(settings, keys, request, google);
+      return parseReply(reply.text);
+    } catch (e) {
+      if (!(e instanceof ReplyError) || attempt === 2) throw e;
+    }
+  }
+}
+
 async function translate(text, forcedSource = '') {
   text = String(text || '').trim();
   if (!text) throw new ProviderError(t('errNoText'));
@@ -83,8 +85,8 @@ async function translate(text, forcedSource = '') {
 
   let parsed = cache.get(cacheKey);
   if (!parsed) {
-    const { system, user } = buildPrompt(text, targets, settings.dictionary, forcedSource);
-    parsed = parseReply(await complete(settings, keys, system, user, await googleAuth(settings.provider)));
+    const prompt = buildPrompt(text, targets, settings.dictionary, forcedSource);
+    parsed = await ask(settings, keys, { ...prompt, schema: replySchema(targets) });
     cache.set(cacheKey, parsed);
     if (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value);
   }

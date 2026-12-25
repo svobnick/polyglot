@@ -22,6 +22,11 @@ ROMAN = {
 }
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = json.load(open(sys.argv[2], encoding='utf-8')) if len(sys.argv) > 2 else {}
+SEEN = set()  # texts answered badly and not yet asked again
+
+# Replies a model gets wrong, by the text asked for.
+MANGLED = '<think>a {draft}</think>{"source": "en", "translations": {"ru": {"text": "Он сказал "привет" мне", "alts": [],},},}}'
+UNREADABLE = '{"source": "en", "translations": {"ru": {"te'
 
 PAGE = b"""<!doctype html><html><head><meta charset=utf-8><title>Test</title>
 <style>body{font:18px Georgia;max-width:640px;margin:60px auto;line-height:1.6}</style></head><body>
@@ -66,11 +71,21 @@ class H(BaseHTTPRequestHandler):
         time.sleep(FIXTURES.get('delay_ms', 0) / 1000)
         if text == 'Take your time.':  # slower than the test's shortened timeout
             time.sleep(3)
+        if text == 'Mangle the reply.':
+            return self.reply(MANGLED)
+        if text == 'Fail only once.':
+            SEEN.symmetric_difference_update([text])  # every other request, so a second run works too
+            if text in SEEN:
+                return self.reply(UNREADABLE)
+        if text == 'Never readable.':
+            return self.reply(UNREADABLE)
+        if text == 'No schema here.' and 'response_format' in body:
+            return self.send(400, json.dumps({'error': {'message': 'response_format is not supported'}}).encode())
         fixture = FIXTURES.get('translations', {}).get(text)
         if fixture:
             tr = {c: fixture['langs'].get(c, {'text': f'[{c}] {text}', 'alts': []}) for c in codes}
             content = json.dumps({'source': forced and source or fixture['source'], 'translations': tr}, ensure_ascii=False)
-            return self.send(200, json.dumps({'choices': [{'message': {'role': 'assistant', 'content': content}}]}).encode())
+            return self.reply(content)
         single = len(text.split()) <= 3
         tr = {}
         for c in codes:
@@ -78,6 +93,9 @@ class H(BaseHTTPRequestHandler):
             t = d.get(text) or d.get('default') or f'[{c}] {text}'
             tr[c] = {'text': t, 'alts': ([t + ' (alt1)', t + ' (alt2)'] if single else []), 'roman': ROMAN.get(t, '')}
         content = '```json\n' + json.dumps({'source': source, 'source_roman': '', 'translations': tr}, ensure_ascii=False) + '\n```'
+        self.reply(content)
+
+    def reply(self, content):
         self.send(200, json.dumps({'choices': [{'message': {'role': 'assistant', 'content': content}}]}).encode())
 
 
