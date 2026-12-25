@@ -5,7 +5,7 @@ import { loadSettings } from './settings.js';
 
 // From Sentry → project settings → Client Keys. Empty: nothing is sent, and the settings page
 // offers no switch.
-export const SENTRY_DSN = '';
+export const SENTRY_DSN = 'https://d1282d091c69898d03e975b45233042f@o4511356274671616.ingest.de.sentry.io/4512661550465104';
 
 const MAX_REPORTS = 10; // in the life of the worker: one broken thing must not flood the project
 const sent = new Set();
