@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Åpne historikken"
+  },
+  "sectionReports": {
+    "message": "Feilrapporter"
+  },
+  "errorReports": {
+    "message": "Send feilrapporter til utvikleren"
+  },
+  "errorReportsNote": {
+    "message": "Hva som gikk galt, hos hvilken leverandør og modell, og versjonene av utvidelsen og nettleseren. Aldri teksten din, oversettelsene eller nøklene."
   }
 }

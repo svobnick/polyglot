@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Otwórz historię"
+  },
+  "sectionReports": {
+    "message": "Raporty o błędach"
+  },
+  "errorReports": {
+    "message": "Wysyłaj programiście raporty o błędach"
+  },
+  "errorReportsNote": {
+    "message": "Co się nie udało, u którego dostawcy i z jakim modelem oraz wersje rozszerzenia i przeglądarki. Nigdy Twój tekst, tłumaczenia ani klucze."
   }
 }

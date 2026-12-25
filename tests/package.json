@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "e2e": "node check-locales.mjs || exit 1; python3 mock_llm.py 8765 & PID=$!; sleep 1; rm -f requests.log; LOCALE=en node run.mjs && LOCALE=ru node run.mjs; STATUS=$?; kill $PID; exit $STATUS",
+    "e2e": "node check-locales.mjs || exit 1; python3 mock_llm.py 8765 & PID=$!; sleep 1; rm -f requests.log reports.log; LOCALE=en node run.mjs && LOCALE=ru node run.mjs; STATUS=$?; kill $PID; exit $STATUS",
     "demo": "python3 mock_llm.py 8765 demo/fixtures.json & PID=$!; sleep 1; node demo.mjs; STATUS=$?; kill $PID; exit $STATUS",
     "store": "python3 mock_llm.py 8765 store/fixtures.json & PID=$!; sleep 1; node store.mjs; STATUS=$?; kill $PID; exit $STATUS"
   },

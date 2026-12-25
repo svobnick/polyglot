@@ -13,6 +13,7 @@ node_modules/
 # End-to-end test output
 tests/shots/
 tests/requests.log
+tests/reports.log
 
 # Packaged extension and its signing key
 dist/

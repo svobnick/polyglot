@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Ouvrir l’historique"
+  },
+  "sectionReports": {
+    "message": "Rapports d’erreur"
+  },
+  "errorReports": {
+    "message": "Envoyer les rapports d’erreur au développeur"
+  },
+  "errorReportsNote": {
+    "message": "Ce qui a échoué, avec quel fournisseur et quel modèle, et les versions de l’extension et du navigateur. Jamais votre texte, vos traductions ni vos clés."
   }
 }

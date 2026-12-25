@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "打开历史记录"
+  },
+  "sectionReports": {
+    "message": "错误报告"
+  },
+  "errorReports": {
+    "message": "向开发者发送错误报告"
+  },
+  "errorReportsNote": {
+    "message": "出错的内容、所用的服务商和模型，以及扩展程序和浏览器的版本。绝不包含您的文本、译文或密钥。"
   }
 }

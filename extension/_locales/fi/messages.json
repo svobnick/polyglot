@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Avaa historia"
+  },
+  "sectionReports": {
+    "message": "Virheraportit"
+  },
+  "errorReports": {
+    "message": "Lähetä virheraportit kehittäjälle"
+  },
+  "errorReportsNote": {
+    "message": "Mikä epäonnistui, millä palveluntarjoajalla ja mallilla, sekä laajennuksen ja selaimen versiot. Ei koskaan tekstiäsi, käännöksiä tai avaimia."
   }
 }

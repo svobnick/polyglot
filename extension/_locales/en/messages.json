@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Open the history"
+  },
+  "sectionReports": {
+    "message": "Error reports"
+  },
+  "errorReports": {
+    "message": "Send error reports to the developer"
+  },
+  "errorReportsNote": {
+    "message": "What failed, with which provider and model, and the versions of the extension and the browser. Never your text, translations or keys."
   }
 }

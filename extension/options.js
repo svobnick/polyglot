@@ -1,5 +1,6 @@
 import { PROVIDERS, loadSettings, saveSettings, loadKeys, saveKeys } from './shared/settings.js';
 import { isConfigured, loadSession, signIn, signOut } from './shared/google-auth.js';
+import { SENTRY_DSN } from './shared/report.js';
 
 const UI = globalThis.PolyUI;
 const t = UI.t;
@@ -340,6 +341,9 @@ $('dictionary').checked = settings.dictionary;
 $('dictionary').addEventListener('change', (e) => update({ dictionary: e.target.checked }));
 $('keepHistory').checked = settings.history;
 $('keepHistory').addEventListener('change', (e) => update({ history: e.target.checked }));
+$('reportsSection').hidden = !SENTRY_DSN;
+$('errorReports').checked = settings.errorReports;
+$('errorReports').addEventListener('change', (e) => update({ errorReports: e.target.checked }));
 for (const r of document.querySelectorAll('input[name=trigger]')) {
   r.checked = r.value === settings.trigger;
   r.addEventListener('change', () => update({ trigger: r.value }));

@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "開啟記錄"
+  },
+  "sectionReports": {
+    "message": "錯誤報告"
+  },
+  "errorReports": {
+    "message": "向開發者傳送錯誤報告"
+  },
+  "errorReportsNote": {
+    "message": "出錯的內容、所用的供應商和模型，以及擴充功能和瀏覽器的版本。絕不包含您的文字、譯文或密鑰。"
   }
 }

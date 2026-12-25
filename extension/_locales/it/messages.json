@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Apri la cronologia"
+  },
+  "sectionReports": {
+    "message": "Segnalazioni di errori"
+  },
+  "errorReports": {
+    "message": "Invia le segnalazioni di errori allo sviluppatore"
+  },
+  "errorReportsNote": {
+    "message": "Che cosa non ha funzionato, con quale provider e modello, e le versioni dell’estensione e del browser. Mai il testo, le traduzioni o le chiavi."
   }
 }

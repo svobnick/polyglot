@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Verlauf öffnen"
+  },
+  "sectionReports": {
+    "message": "Fehlerberichte"
+  },
+  "errorReports": {
+    "message": "Fehlerberichte an den Entwickler senden"
+  },
+  "errorReportsNote": {
+    "message": "Was fehlgeschlagen ist, bei welchem Anbieter und Modell, sowie die Versionen der Erweiterung und des Browsers. Niemals Ihr Text, Übersetzungen oder Schlüssel."
   }
 }

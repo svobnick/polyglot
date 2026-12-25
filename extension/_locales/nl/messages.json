@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Geschiedenis openen"
+  },
+  "sectionReports": {
+    "message": "Foutrapporten"
+  },
+  "errorReports": {
+    "message": "Foutrapporten naar de ontwikkelaar sturen"
+  },
+  "errorReportsNote": {
+    "message": "Wat er misging, bij welke aanbieder en welk model, en de versies van de extensie en de browser. Nooit je tekst, vertalingen of sleutels."
   }
 }

@@ -1,6 +1,7 @@
 import { loadSettings, loadKeys, langName } from './shared/settings.js';
 import { complete, listModels, ProviderError, ReplyError } from './shared/providers.js';
 import { parseReply, replySchema } from './shared/reply.js';
+import { report, reportError, shapeOf } from './shared/report.js';
 import { addEntry } from './shared/history.js';
 import { GOOGLE_OAUTH, accessToken, GoogleAuthError } from './shared/google-auth.js';
 
@@ -59,17 +60,66 @@ async function googleAuth(provider) {
   }
 }
 
+// ---------- error reports ----------
+
+// Which server a custom address is, without telling the address: it may be the person's own.
+function serverOf(url) {
+  try {
+    const host = new URL(url).hostname;
+    if (host === 'openrouter.ai' || host === 'api.groq.com') return host;
+    return host === 'localhost' || host === '127.0.0.1' ? 'local' : 'other';
+  } catch {
+    return 'other';
+  }
+}
+
+const modelTags = (settings) => ({
+  area: 'translate',
+  provider: settings.provider,
+  model: settings.models[settings.provider],
+  ...(settings.provider === 'custom' ? { server: serverOf(settings.customBaseUrl) } : {}),
+});
+
+// A warning when the second try got through, an error when the person saw one.
+function reportReply(e, settings, level) {
+  report({
+    type: 'BadReply',
+    value: e.reason,
+    level,
+    tags: { ...modelTags(settings), finish: e.finish || '' },
+    extra: { length: e.raw.length, shape: shapeOf(e.raw) },
+    fingerprint: ['bad-reply', e.reason, settings.provider],
+  });
+}
+
+self.addEventListener('error', (e) => reportError(e.error || e.message, { area: 'background' }));
+self.addEventListener('unhandledrejection', (e) => reportError(e.reason, { area: 'background' }));
+
+// ---------- asking ----------
+
 // One unusable reply is worth a second try: the same request usually comes back whole.
 async function ask(settings, keys, request) {
   const google = await googleAuth(settings.provider);
-  for (let attempt = 1; ; attempt++) {
+  let unusable;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let finish = '';
     try {
       const reply = await complete(settings, keys, request, google);
-      return parseReply(reply.text);
+      finish = reply.finish;
+      if (reply.schemaRefused) {
+        report({ type: 'SchemaRefused', value: String(reply.schemaRefused), level: 'warning', tags: modelTags(settings) });
+      }
+      const parsed = parseReply(reply.text);
+      if (unusable) reportReply(unusable, settings, 'warning');
+      return parsed;
     } catch (e) {
-      if (!(e instanceof ReplyError) || attempt === 2) throw e;
+      if (!(e instanceof ReplyError)) throw e;
+      e.finish ||= finish;
+      unusable = e;
     }
   }
+  reportReply(unusable, settings, 'error');
+  throw unusable;
 }
 
 async function translate(text, forcedSource = '') {
@@ -116,6 +166,8 @@ async function translate(text, forcedSource = '') {
 // ---------- messaging ----------
 
 function toError(e) {
+  // A ProviderError is something foreseen, with its own words for the person; the rest are bugs.
+  if (!(e instanceof ProviderError)) reportError(e, { area: 'background' });
   return {
     ok: false,
     error: e?.message || String(e),
@@ -144,6 +196,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         (e) => sendResponse(toError(e)),
       );
     return true;
+  }
+  if (msg?.type === 'report-error') {
+    reportError({ name: msg.name, message: msg.message, stack: msg.stack }, { area: msg.area });
+    return false;
   }
   if (msg?.type === 'open-options') {
     chrome.runtime.openOptionsPage();

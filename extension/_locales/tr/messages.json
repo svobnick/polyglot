@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Geçmişi aç"
+  },
+  "sectionReports": {
+    "message": "Hata raporları"
+  },
+  "errorReports": {
+    "message": "Hata raporlarını geliştiriciye gönder"
+  },
+  "errorReportsNote": {
+    "message": "Neyin başarısız olduğu, hangi sağlayıcı ve modelle olduğu, uzantının ve tarayıcının sürümleri. Metniniz, çevirileriniz veya anahtarlarınız asla gönderilmez."
   }
 }

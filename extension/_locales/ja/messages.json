@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "履歴を開く"
+  },
+  "sectionReports": {
+    "message": "エラーレポート"
+  },
+  "errorReports": {
+    "message": "エラーレポートを開発者に送信する"
+  },
+  "errorReportsNote": {
+    "message": "失敗した内容、使用したプロバイダとモデル、拡張機能とブラウザのバージョン。テキスト、翻訳、キーは送信されません。"
   }
 }

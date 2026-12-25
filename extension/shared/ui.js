@@ -330,6 +330,26 @@
     container.append(box);
   }
 
+  // Uncaught errors of the extension's own code go to the worker to be reported. This script also
+  // runs inside web pages, whose errors are not ours: only what points into the extension is sent.
+  function watchErrors() {
+    const own = chrome.runtime.getURL('');
+    const area = location.protocol === 'chrome-extension:' ? location.pathname.slice(1).replace('.html', '') : 'bubble';
+    const pass = (error, file) => {
+      if (!`${file || ''}\n${error?.stack || ''}`.includes(own)) return;
+      const { name, message = String(error), stack } = error || {};
+      // After a reload of the extension an old page has no worker left to tell.
+      try {
+        chrome.runtime.sendMessage({ type: 'report-error', name, message, stack, area })?.catch(() => {});
+      } catch {
+        /* context invalidated */
+      }
+    };
+    addEventListener('error', (e) => pass(e.error, e.filename));
+    addEventListener('unhandledrejection', (e) => pass(e.reason));
+  }
+  watchErrors();
+
   // Extension pages load this script in <head>: the colors are there before the first paint.
   if (location.protocol === 'chrome-extension:' && document.head) {
     const style = document.createElement('style');

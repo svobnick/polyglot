@@ -16,6 +16,12 @@ for (const l of fs.readdirSync(path.join(EXT, '_locales'))) {
   if (l !== LOCALE) fs.rmSync(path.join(EXT, '_locales', l), { recursive: true });
 }
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8'));
+// Error reports go to the mock, as to a Sentry project.
+const reportFile = path.join(EXT, 'shared', 'report.js');
+fs.writeFileSync(
+  reportFile,
+  fs.readFileSync(reportFile, 'utf8').replace("SENTRY_DSN = ''", "SENTRY_DSN = 'http://testkey@127.0.0.1:8765/42'"),
+);
 // A fake OAuth client and the permission it needs, so the Google sign-in block shows.
 fs.writeFileSync(
   path.join(EXT, 'manifest.json'),
@@ -277,7 +283,11 @@ await opt.waitForTimeout(200);
 if (await sw.evaluate(async () => (await chrome.storage.local.get('googleAuth')).googleAuth)) errors.push('sign out kept the session');
 
 // 8) replies a model gets wrong: mended where they can be, asked again where not
-await setSettings({ ...base, targetLangs: ['ru'] });
+// The same cases are reported to Sentry, without the text, and not at all when switched off.
+const reportLog = path.join(HERE, 'reports.log');
+const reports = () => (fs.existsSync(reportLog) ? fs.readFileSync(reportLog, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : []);
+const reportedBefore = reports().length;
+await setSettings({ ...base, targetLangs: ['ru'], errorReports: false });
 const sent = () => fs.readFileSync(path.join(HERE, 'requests.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 if (sent()[0].response_format?.type !== 'json_schema') errors.push('the reply was not asked for by a schema');
 async function popupTranslate(text) {
@@ -290,6 +300,9 @@ async function popupTranslate(text) {
   await p.waitForTimeout(800);
   return { page: p, requests: sent().slice(before), error: await p.locator('.pg-error-title').count() };
 }
+await (await popupTranslate('Never readable.')).page.close();
+if (reports().length !== reportedBefore) errors.push('an error was reported with reports switched off');
+await setSettings({ ...base, targetLangs: ['ru'] });
 const mangled = await popupTranslate('Mangle the reply.');
 if (mangled.error || mangled.requests.length !== 1) errors.push('a mangled reply was not mended');
 else if (!(await mangled.page.textContent('.pg-row:not(.pg-orig) .pg-text')).includes('"привет"')) errors.push('the mended reply lost its quotes');
@@ -300,7 +313,24 @@ if (!never.error || never.requests.length !== 2) errors.push(`a reply that stays
 await never.page.screenshot({ path: OUT + '10-unreadable.png' });
 const plain = await popupTranslate('No schema here.');
 if (plain.error || plain.requests.length !== 2 || plain.requests[1].response_format) errors.push('a server refusing the schema was not asked without it');
+// an uncaught error in one of the extension's own scripts
+await plain.page.evaluate(() =>
+  dispatchEvent(new ErrorEvent('error', { filename: chrome.runtime.getURL('popup.js'), error: new TypeError('probe') })),
+);
+await plain.page.waitForTimeout(500);
+const reported = reports().slice(reportedBefore);
+const seen = reported.map((r) => `${r.level} ${r.exception.values[0].type} ${r.exception.values[0].value}`);
+for (const want of ['warning BadReply bad-json', 'error BadReply bad-json', 'warning SchemaRefused 400', 'error TypeError probe']) {
+  if (!seen.includes(want)) errors.push(`no report "${want}" among ${JSON.stringify(seen)}`);
+}
+if (/readable|привет|once|schema here|chrome-extension:/i.test(JSON.stringify(reported.map((r) => ({ ...r, exception: 0 }))))) {
+  errors.push('a report carries the text or an address');
+}
 for (const x of [mangled, once, never, plain]) await x.page.close();
+await opt.reload();
+await opt.waitForTimeout(300);
+if (await opt.isHidden('#errorReports')) errors.push('no switch for error reports');
+await opt.locator('#reportsSection').screenshot({ path: OUT + '11-reports-switch.png' });
 
 console.log('models:', models);
 console.log('test status:', JSON.stringify(statusText));

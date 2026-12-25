@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Abrir el historial"
+  },
+  "sectionReports": {
+    "message": "Informes de errores"
+  },
+  "errorReports": {
+    "message": "Enviar informes de errores al desarrollador"
+  },
+  "errorReportsNote": {
+    "message": "Qué ha fallado, con qué proveedor y modelo, y las versiones de la extensión y del navegador. Nunca tu texto, tus traducciones ni tus claves."
   }
 }

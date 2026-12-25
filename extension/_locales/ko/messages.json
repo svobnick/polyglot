@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "기록 열기"
+  },
+  "sectionReports": {
+    "message": "오류 보고"
+  },
+  "errorReports": {
+    "message": "개발자에게 오류 보고 보내기"
+  },
+  "errorReportsNote": {
+    "message": "실패한 작업, 사용한 제공업체와 모델, 확장 프로그램과 브라우저의 버전. 텍스트, 번역, 키는 보내지 않습니다."
   }
 }

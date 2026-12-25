@@ -38,6 +38,7 @@ export const DEFAULT_SETTINGS = {
   dictionary: true,
   trigger: 'icon', // 'icon' | 'instant' | 'off'
   history: true,
+  errorReports: true,
 };
 
 export const DEFAULT_KEYS = { gemini: '', openai: '', anthropic: '', custom: '' };

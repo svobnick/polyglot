@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Åbn historikken"
+  },
+  "sectionReports": {
+    "message": "Fejlrapporter"
+  },
+  "errorReports": {
+    "message": "Send fejlrapporter til udvikleren"
+  },
+  "errorReportsNote": {
+    "message": "Hvad der gik galt, hos hvilken udbyder og model, samt versionerne af udvidelsen og browseren. Aldrig din tekst, dine oversættelser eller nøgler."
   }
 }

@@ -1,4 +1,5 @@
-"""Mock OpenAI-compatible server + a test page. Logs requests to requests.log.
+"""Mock OpenAI-compatible server + a test page. Logs requests to requests.log, and the events sent
+to it as to Sentry to reports.log.
 
     python3 mock_llm.py PORT [FIXTURES.json]
 
@@ -60,7 +61,12 @@ class H(BaseHTTPRequestHandler):
         return self.send(200, PAGE, 'text/html; charset=utf-8')
 
     def do_POST(self):
-        body = json.loads(self.rfile.read(int(self.headers['content-length'])))
+        raw = self.rfile.read(int(self.headers['content-length']))
+        if '/envelope/' in self.path:  # Sentry: envelope header, item header, event
+            with open(os.path.join(HERE, 'reports.log'), 'ab') as f:
+                f.write(raw.split(b'\n')[2] + b'\n')
+            return self.send(200, b'{}')
+        body = json.loads(raw)
         with open(os.path.join(HERE, 'requests.log'), 'a') as f:
             f.write(json.dumps(body, ensure_ascii=False) + '\n')
         system, user = body['messages'][0]['content'], body['messages'][1]['content']

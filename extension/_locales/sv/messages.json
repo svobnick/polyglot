@@ -371,5 +371,14 @@
   },
   "historyOpen": {
     "message": "Öppna historiken"
+  },
+  "sectionReports": {
+    "message": "Felrapporter"
+  },
+  "errorReports": {
+    "message": "Skicka felrapporter till utvecklaren"
+  },
+  "errorReportsNote": {
+    "message": "Vad som gick fel, hos vilken leverantör och modell, samt versionerna av tillägget och webbläsaren. Aldrig din text, dina översättningar eller nycklar."
   }
 }
