@@ -30,7 +30,8 @@ order you set. The language the text is already in is left out.
   OpenAI-compatible server: OpenRouter, Groq, Ollama, LM Studio.
 
 Private by design: there is no Polyglot server. Your key stays in this browser and goes only to the
-provider you picked; the text you translate goes only there too.
+provider you picked; the text you translate goes only there too. Error reports, without your text,
+can be turned off.
 
 The interface speaks English, Russian, German, French, Spanish, Italian, Portuguese, Dutch, Polish,
 Turkish, Swedish, Danish, Norwegian, Finnish, Japanese, Korean and Chinese.
@@ -54,7 +55,8 @@ Polyglot отправляет выделенное в выбранную вам�
   OpenAI-совместимый сервер: OpenRouter, Groq, Ollama, LM Studio.
 
 Никакого сервера Polyglot нет. Ключ хранится в этом браузере и уходит только выбранному
-провайдеру; текст для перевода — тоже только ему.
+провайдеру; текст для перевода — тоже только ему. Отчёты об ошибках — без вашего текста, их можно
+отключить.
 
 ### Images
 
@@ -89,7 +91,8 @@ languages through the language model the user chooses.
 
 **Data usage:** Website content — the selected text, sent to the model provider the user chose, to
 translate it. Authentication information — the user's API key, kept in the browser and sent only to
-that provider. Nothing is sent to the developer; no analytics.
+that provider. Error reports (what failed, provider, model, versions; never the text, translations
+or keys) go to the developer's Sentry project and can be turned off; no analytics.
 
 Certify: not sold to third parties; not used for unrelated purposes; not used for creditworthiness
 or lending.

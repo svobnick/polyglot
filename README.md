@@ -20,6 +20,8 @@ your choice behind it, answering in all your languages at once.
 
 It is a non-commercial project: free, with no ads, no accounts, no tracking and no server of its
 own. You bring the model and the key; the text goes from your browser straight to that provider.
+When something breaks, an error report without your text goes to the developer's Sentry project;
+the settings turn it off ([privacy policy](store/privacy.md)).
 Polyglot is not affiliated with Google.
 
 ## Features

@@ -1,9 +1,10 @@
 # Polyglot — privacy policy
 
-*Effective December 13, 2026*
+*Effective December 25, 2026*
 
-Polyglot is a Chrome extension that translates the text you select. It has no server: the
-developer receives nothing you translate, no keys, no usage statistics and no analytics.
+Polyglot is a Chrome extension that translates the text you select. It has no server of its own:
+the developer receives nothing you translate, no keys, no usage statistics and no analytics. The
+one thing that does reach the developer is a report when something fails, described below.
 
 ## What leaves your browser
 
@@ -20,6 +21,23 @@ one else:
 That provider handles the request under its own terms and privacy policy. Nothing is sent until
 you click the translate button, use the menu or the shortcut, or turn on translating right after
 selecting.
+
+## Error reports
+
+When the model's answer cannot be used (even if a second try then works), when a provider refuses
+the answer format the extension asks for, or when the extension itself breaks, a report is sent to
+[Sentry](https://sentry.io), the service the developer reads errors in. It carries:
+
+- what failed, and the place in the extension's code;
+- the provider and the model, and for a server you entered yourself only whether it is
+  OpenRouter, Groq, one on your computer or another;
+- for an unreadable answer, its length and its punctuation, with every word replaced by the
+  letter "a";
+- the versions of the extension and the browser, your operating system and interface language.
+
+It never carries the text you translate, the translations, your API keys or the address of the
+page. Sentry receives your IP address with the request, as any server does. Reports are on by
+default; turn them off in the settings.
 
 ## What stays in your browser
 
